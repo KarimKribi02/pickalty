@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ConflictException, InternalServerErrorException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import { Brand } from './brand.entity';
 import { CreateBrandDto, UpdateBrandDto } from './dto/create-brand.dto';
 
@@ -9,6 +9,7 @@ export class BrandsService {
     constructor(
         @InjectRepository(Brand)
         private readonly brandRepository: Repository<Brand>,
+        private readonly dataSource: DataSource,
     ) { }
 
     findAll(): Promise<Brand[]> {
@@ -20,6 +21,17 @@ export class BrandsService {
             where: { isActive: true },
             order: { name: 'ASC' },
         });
+    }
+
+    async findWithProducts(): Promise<Brand[]> {
+        const brandsWithProducts = await this.dataSource.query(`
+            SELECT DISTINCT b.*
+            FROM brands b
+            INNER JOIN products p ON p.brandId = b.id
+            WHERE b.isActive = 1
+            ORDER BY b.name ASC
+        `);
+        return brandsWithProducts as Brand[];
     }
 
     async findOne(id: number): Promise<Brand | null> {

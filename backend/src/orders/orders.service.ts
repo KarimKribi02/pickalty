@@ -89,6 +89,14 @@ export class OrdersService {
         return order;
     }
 
+    async findByReference(reference: string): Promise<Order> {
+        const order = await this.orderRepository.findOne({ where: { invoiceReference: reference } });
+        if (!order) {
+            throw new NotFoundException(`Commande avec la référence ${reference} introuvable.`);
+        }
+        return order;
+    }
+
     async create(orderData: CreateOrderDto): Promise<Order> {
         const order = this.orderRepository.create(orderData);
         // Default to PENDING if not provided

@@ -40,11 +40,11 @@ const faqs = [
         items: [
             {
                 q: 'Les produits sont-ils garantis ?',
-                a: "Tous nos équipements et outils électriques bénéficient d'une garantie constructeur. La durée de la garantie varie selon la marque et le produit."
+                a: "Toutes nos trottinettes électriques et accessoires bénéficient d'une garantie premium. La durée de la garantie varie selon la marque et le modèle."
             },
             {
-                q: 'Proposez-vous des prix pour les professionnels ?',
-                a: "Absolument. Si vous êtes un professionnel du bâtiment ou un revendeur, contactez notre service commercial pour obtenir des tarifs préférentiels sur les commandes en gros."
+                q: 'Proposez-vous des prix pour les flottes d\'entreprises ?',
+                a: "Absolument. Si vous souhaitez équiper vos collaborateurs ou créer une flotte de mobilité urbaine, contactez notre service commercial pour obtenir des tarifs préférentiels."
             }
         ]
     }
@@ -59,26 +59,26 @@ export default function FAQsPage() {
     };
 
     return (
-        <div className="flex-1 bg-slate-50 min-h-screen">
+        <div className="flex-1 bg-[#070707] min-h-screen">
             {/* Header Section */}
-            <div className="bg-white border-b border-slate-200 pt-20 pb-16">
+            <div className="bg-[#070707] border-b border-white/5 pt-20 pb-16">
                 <div className="max-w-4xl mx-auto px-4 text-center">
-                    <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight uppercase italic">
-                        Questions <span className="text-[#BF1737]">Fréquentes</span>
+                    <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
+                        Questions <span className="text-[#99cc00]">Fréquentes</span>
                     </h1>
-                    <p className="text-lg text-slate-500 font-medium mb-10 max-w-2xl mx-auto">
-                        Trouvez rapidement des réponses à vos questions sur nos produits, la livraison et nos services.
+                    <p className="text-lg text-slate-500 font-medium mb-10 max-w-2xl mx-auto italic">
+                        Trouvez rapidement des réponses à vos questions sur nos trottinettes, la livraison et nos services.
                     </p>
                     
                     {/* Search Bar */}
                     <div className="relative max-w-xl mx-auto">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 w-5 h-5" />
                         <input 
                             type="text" 
                             placeholder="Rechercher une réponse..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full h-14 pl-12 pr-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:border-[#BF1737] focus:ring-4 focus:ring-[#BF1737]/5 transition-all outline-none font-medium"
+                            className="w-full h-14 pl-12 pr-4 bg-white/5 border border-white/10 rounded-2xl text-white focus:bg-white/10 focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all outline-none font-medium placeholder:text-white/20"
                         />
                     </div>
                 </div>
@@ -97,8 +97,8 @@ export default function FAQsPage() {
 
                         return (
                             <div key={groupIdx}>
-                                <h2 className="text-xl font-black text-slate-900 uppercase tracking-wider mb-6 flex items-center gap-3">
-                                    <div className="w-8 h-1 bg-[#BF1737] rounded-full"></div>
+                                <h2 className="text-xl font-black text-white uppercase tracking-wider mb-6 flex items-center gap-3 italic">
+                                    <div className="w-8 h-1 bg-[#99cc00] rounded-full"></div>
                                     {group.category}
                                 </h2>
                                 <div className="space-y-4">
@@ -111,22 +111,22 @@ export default function FAQsPage() {
                                         return (
                                             <div 
                                                 key={id} 
-                                                className={`bg-white rounded-2xl border transition-all duration-300 ${isOpen ? 'border-[#BF1737] shadow-lg shadow-[#BF1737]/5' : 'border-slate-200 hover:border-slate-300 shadow-sm'}`}
+                                                className={`bg-[#111] rounded-2xl border transition-all duration-300 ${isOpen ? 'border-[#99cc00] shadow-lg shadow-[#99cc00]/5' : 'border-white/5 hover:border-white/10 shadow-sm'}`}
                                             >
                                                 <button 
                                                     onClick={() => !isSearchActive && toggleFaq(id)}
                                                     className={`w-full px-6 py-5 flex items-center justify-between text-left ${isSearchActive ? 'cursor-default' : 'cursor-pointer'}`}
                                                     aria-expanded={isOpen}
                                                 >
-                                                    <span className={`text-[16px] font-bold ${isOpen ? 'text-[#BF1737]' : 'text-slate-800'}`}>
+                                                    <span className={`text-[16px] font-bold ${isOpen ? 'text-[#99cc00]' : 'text-white/80'}`}>
                                                         {item.q}
                                                     </span>
                                                     {!isSearchActive && (
-                                                        isOpen ? <ChevronUp className="w-5 h-5 text-[#BF1737]" /> : <ChevronDown className="w-5 h-5 text-slate-400" />
+                                                        isOpen ? <ChevronUp className="w-5 h-5 text-[#99cc00]" /> : <ChevronDown className="w-5 h-5 text-white/20" />
                                                     )}
                                                 </button>
                                                 {isOpen && (
-                                                    <div className="px-6 pb-6 text-slate-600 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                                                    <div className="px-6 pb-6 text-slate-500 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
                                                         {item.a}
                                                     </div>
                                                 )}
@@ -145,10 +145,10 @@ export default function FAQsPage() {
                         ).length === 0
                     ) && (
                         <div className="text-center py-12">
-                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
-                                <Search className="w-8 h-8 text-slate-400" />
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
+                                <Search className="w-8 h-8 text-white/20" />
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900 mb-2">Aucun résultat trouvé</h3>
+                            <h3 className="text-xl font-bold text-white mb-2 italic uppercase">Aucun résultat trouvé</h3>
                             <p className="text-slate-500 font-medium max-w-md mx-auto">
                                 Nous n'avons trouvé aucune réponse pour &quot;{searchQuery}&quot;. Essayez d'utiliser des termes différents.
                             </p>
@@ -156,15 +156,15 @@ export default function FAQsPage() {
                     )}
                 </div>
 
-                <div className="mt-16 py-10 px-6 bg-[#BF1737] shadow-xl shadow-[#BF1737]/10 rounded-2xl text-center text-white">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3 tracking-wide">
-                        Vous avez d'autres questions ?
+                <div className="mt-16 py-10 px-6 bg-[#99cc00] shadow-xl shadow-[#99cc00]/10 rounded-[32px] text-center text-black">
+                    <h3 className="text-2xl md:text-3xl font-black mb-3 tracking-wide uppercase italic">
+                        D'autres questions ?
                     </h3>
-                    <p className="text-[15px] md:text-base font-medium mb-6 opacity-90">
-                        Notre équipe est là pour vous aider
+                    <p className="text-[15px] md:text-base font-black mb-6 uppercase tracking-widest opacity-60">
+                        Notre équipe est disponible 7j/7 sur WhatsApp
                     </p>
-                    <div className="text-[15px] md:text-base font-medium tracking-wide">
-                        +212 5 22 00 00 00 <span className="mx-2 opacity-50">|</span> contact@drogueriemaroc.com
+                    <div className="text-[15px] md:text-base font-black tracking-widest uppercase">
+                        +212 6 00 00 00 00 <span className="mx-2 opacity-30">|</span> support@moltrottinette.ma
                     </div>
                 </div>
             </div>

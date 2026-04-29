@@ -21,6 +21,9 @@ export class Setting {
   logoUrl: string;
 
   @Column({ type: 'text', nullable: true })
+  workingHours: string;
+
+  @Column({ type: 'text', nullable: true })
   description: string;
 
   @UpdateDateColumn()

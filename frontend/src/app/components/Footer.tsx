@@ -11,19 +11,13 @@ export default function Footer() {
     const { settings, loading: settingsLoading } = useSettings();
     const [categories, setCategories] = useState<Category[]>([]);
     const [tags, setTags] = useState<string[]>([]);
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        api.getCategories(true).then(res => {
-            const prioritizedNames = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux'];
-            const filtered = res.filter(c =>
-                c.parentId === null &&
-                prioritizedNames.some(name => c.name.toLowerCase().includes(name.toLowerCase()))
-            ).sort((a, b) => {
-                const indexA = prioritizedNames.findIndex(name => a.name.toLowerCase().includes(name.toLowerCase()));
-                const indexB = prioritizedNames.findIndex(name => b.name.toLowerCase().includes(name.toLowerCase()));
-                return indexA - indexB;
-            });
-            setCategories(filtered.slice(0, 6));
+        setMounted(true);
+        api.getCategoriesWithProducts().then(res => {
+            // Take the first 6 main categories or subcategories that have products
+            setCategories(res.slice(0, 6));
         }).catch(err => console.error('Footer categories fetch error:', err));
 
         api.getTags().then(res => {
@@ -35,8 +29,8 @@ export default function Footer() {
 
     const cleanTag = (t: string) => t.replace(/[\[\]"]+/g, '').trim();
     const defaultTags = [
-        'Outillage Maroc', 'Peinture Maroc', 'Perceuse Bosch',
-        'Perceuse Visseuse', 'Quincaillerie Maroc', 'Robinetterie', 'Visserie'
+        'Trottinette Électrique', 'Mobilité Douce', 'Dualtron',
+        'Kugoo Kirin', 'Xiaomi Scooter', 'Batterie 48V', 'Accessoires Premium'
     ];
 
     // Filter and clean tags, ensuring uniqueness
@@ -50,19 +44,19 @@ export default function Footer() {
     const displayTags = allAvailableTags.slice(0, 10);
 
     return (
-        <footer className="border-t border-slate-200 bg-white pt-10 sm:pt-20 pb-10 mt-auto">
+        <footer className="border-t border-white/5 bg-[#070707] pt-10 sm:pt-20 pb-10 mt-auto">
             <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-8 mb-12 sm:mb-20">
                     {/* Brand Section */}
                     <div className="lg:col-span-2 pr-0 lg:pr-12">
                         <Link href="/" className="inline-block mb-6 group">
                             <div className="relative" style={{ width: 180, height: 72 }}>
-                                {settingsLoading ? (
-                                    <div className="w-full h-full bg-slate-50 animate-pulse rounded-lg" />
+                                {(!mounted || settingsLoading) ? (
+                                    <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
                                 ) : (
                                     <Image
                                         src={settings?.logoUrl || "/mol2.jpeg"}
-                                        alt={settings?.storeName || "MOL Droguerie – Meilleur Prix"}
+                                        alt={settings?.storeName || "MOL Trottinette – Mobilité Urbaine"}
                                         fill
                                         style={{ objectFit: 'contain', mixBlendMode: settings?.logoUrl ? 'normal' : 'multiply' }}
                                         unoptimized={true}
@@ -72,65 +66,65 @@ export default function Footer() {
                             </div>
                         </Link>
                         <div className="text-[14px] font-medium leading-relaxed text-slate-500 mb-8 max-w-sm">
-                            {settingsLoading ? (
+                            {(!mounted || settingsLoading) ? (
                                 <div className="space-y-2">
-                                    <div className="w-full h-4 bg-slate-50 animate-pulse rounded" />
-                                    <div className="w-full h-4 bg-slate-50 animate-pulse rounded" />
-                                    <div className="w-[80%] h-4 bg-slate-50 animate-pulse rounded" />
+                                    <div className="w-full h-4 bg-white/5 animate-pulse rounded" />
+                                    <div className="w-full h-4 bg-white/5 animate-pulse rounded" />
+                                    <div className="w-[80%] h-4 bg-white/5 animate-pulse rounded" />
                                 </div>
                             ) : (
-                                settings?.description || "MOL Droguerie est votre partenaire de confiance pour tout l'outillage professionnel, la quincaillerie et les matériaux de construction au Maroc. Nous nous engageons à vous fournir la meilleure qualité au meilleur prix."
+                                settings?.description || "MOL Trottinette est votre partenaire de confiance pour la mobilité électrique urbaine au Maroc. Nous sélectionnons les meilleurs modèles et accessoires pour révolutionner vos trajets quotidiens."
                             )}
                         </div>
                         <div className="flex items-center gap-4">
-                            <a href="#" className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-[#BF1737] hover:text-white transition-all">
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
                                 <Facebook size={18} />
                             </a>
-                            <a href="#" className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-[#BF1737] hover:text-white transition-all">
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
                                 <Instagram size={18} />
                             </a>
-                            <a href="#" className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-[#BF1737] hover:text-white transition-all">
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
                                 <Twitter size={18} />
                             </a>
                         </div>
                     </div>
 
-                    {/* Service Client Section */}
                     <div className="lg:col-span-1">
-                        <h4 className="text-[20px] font-bold text-slate-900 mb-8 font-display">Service Client</h4>
+                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Service Client</h4>
                         <ul className="space-y-3">
-                            <li><Link href="/contact" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Contact</Link></li>
-                            <li><Link href="/faqs" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">FAQ</Link></li>
-                            <li><Link href="/livraison" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Livraison</Link></li>
-                            <li><Link href="/retours" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Retours & Échanges</Link></li>
-                            <li><Link href="/confidentialite" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Confidentialité</Link></li>
-                            <li><Link href="/conditions-generales" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Conditions Générales</Link></li>
+                            <li><Link href="/contact" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Contact</Link></li>
+                            <li><Link href="/faqs" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">FAQ</Link></li>
+                            <li><Link href="/livraison" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Livraison</Link></li>
+                            <li><Link href="/track-order" className="text-[15px] font-bold text-[#99cc00] hover:text-[#b4f500] transition-colors">Suivre ma commande</Link></li>
+                            <li><Link href="/retours" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Retours & Échanges</Link></li>
+                            <li><Link href="/confidentialite" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Confidentialité</Link></li>
+                            <li><Link href="/conditions-generales" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Conditions Générales</Link></li>
                         </ul>
                     </div>
 
                     {/* Categories Section */}
                     <div className="lg:col-span-1">
-                        <h4 className="text-[20px] font-bold text-slate-900 mb-8 font-display">Catégories</h4>
+                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Catégories</h4>
                         <ul className="space-y-3">
                             {categories.length > 0 ? (
                                 categories.map((cat) => (
                                     <li key={cat.id}>
                                         <Link
                                             href={`/products?categoryId=${cat.id}`}
-                                            className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors"
+                                            className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors"
                                         >
-                                            {cat.name.replace(' de Construction', '')}
+                                            {cat.name}
                                         </Link>
                                     </li>
                                 ))
                             ) : (
                                 <>
-                                    <li><Link href="/products?search=Peinture" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Peinture</Link></li>
-                                    <li><Link href="/products?search=Outillage" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Outillage</Link></li>
-                                    <li><Link href="/products?search=Plomberie" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Plomberie</Link></li>
-                                    <li><Link href="/products?search=Quincaillerie" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Quincaillerie</Link></li>
-                                    <li><Link href="/products?search=Electricite" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Électricité</Link></li>
-                                    <li><Link href="/products?search=Materiaux" className="text-[15px] font-normal text-slate-500 hover:text-[#BF1737] transition-colors">Matériaux</Link></li>
+                                    <li><Link href="/products?search=Trottinettes" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Trottinettes</Link></li>
+                                    <li><Link href="/products?search=Accessoires" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Accessoires</Link></li>
+                                    <li><Link href="/products?search=Batteries" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Batteries</Link></li>
+                                    <li><Link href="/products?search=Protections" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Protections</Link></li>
+                                    <li><Link href="/products?search=Pieces" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Pièces Détachées</Link></li>
+                                    <li><Link href="/products?search=Entretien" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Entretien</Link></li>
                                 </>
                             )}
                         </ul>
@@ -138,15 +132,15 @@ export default function Footer() {
 
                     {/* Tags Section */}
                     <div className="lg:col-span-1">
-                        <h4 className="text-[20px] font-bold text-slate-900 mb-8 font-display">Tags</h4>
+                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Tags</h4>
                         <div className="flex flex-wrap gap-2">
                             {displayTags.map((tag) => (
                                 <Link
                                     key={tag}
                                     href={`/products?search=${encodeURIComponent(tag)}`}
-                                    className="flex items-center gap-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[13px] font-medium text-slate-500 hover:border-[#BF1737] hover:text-[#BF1737] transition-all group"
+                                    className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg text-[13px] font-medium text-slate-500 hover:border-[#99cc00] hover:text-[#99cc00] transition-all group"
                                 >
-                                    <Tag size={12} className="text-slate-400 group-hover:text-[#BF1737] transition-colors" />
+                                    <Tag size={12} className="text-slate-400 group-hover:text-[#99cc00] transition-colors" />
                                     {tag}
                                 </Link>
                             ))}
@@ -156,24 +150,24 @@ export default function Footer() {
 
                     {/* Contact Info */}
                     <div className="lg:col-span-1">
-                        <h4 className="text-[20px] font-bold text-slate-900 mb-8 font-display">Contact</h4>
+                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Contact</h4>
                         <ul className="space-y-4">
                             <li className="flex items-start gap-3">
-                                <MapPin size={18} className="text-[#BF1737] shrink-0 mt-0.5" />
+                                <MapPin size={18} className="text-[#99cc00] shrink-0 mt-0.5" />
                                 <span className="text-[14px] font-medium text-slate-500">
-                                    {settingsLoading ? <div className="w-32 h-4 bg-slate-50 animate-pulse rounded" /> : (settings?.address || "Casablanca, Maroc")}
+                                    {(!mounted || settingsLoading) ? <div className="w-32 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.address || "Casablanca, Maroc")}
                                 </span>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Phone size={18} className="text-[#BF1737] shrink-0" />
+                                <Phone size={18} className="text-[#99cc00] shrink-0" />
                                 <span className="text-[14px] font-bold text-slate-500">
-                                    {settingsLoading ? <div className="w-24 h-4 bg-slate-50 animate-pulse rounded" /> : (settings?.phoneNumber || "+212 5XX XX XX XX")}
+                                    {(!mounted || settingsLoading) ? <div className="w-24 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.phoneNumber || "+212 5XX XX XX XX")}
                                 </span>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Mail size={18} className="text-[#BF1737] shrink-0" />
+                                <Mail size={18} className="text-[#99cc00] shrink-0" />
                                 <span className="text-[14px] font-bold text-slate-500 truncate">
-                                    {settingsLoading ? <div className="w-40 h-4 bg-slate-50 animate-pulse rounded" /> : (settings?.supportEmail || "contact@moldroguerie.ma")}
+                                    {(!mounted || settingsLoading) ? <div className="w-40 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.supportEmail || "contact@moltrottinette.ma")}
                                 </span>
                             </li>
                         </ul>
@@ -181,9 +175,9 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="border-t border-slate-200 pt-10">
+                <div className="border-t border-white/5 pt-10">
                     <p className="text-[13px] font-medium text-slate-500">
-                        Copyright © <a href="https://cdigital.ma/" target="_blank" rel="noopener noreferrer" className="text-[#BF1737] font-bold hover:underline">CDigital</a> {new Date().getFullYear()}. All rights reserved.
+                        Copyright © <a href="https://cdigital.ma/" target="_blank" rel="noopener noreferrer" className="text-[#99cc00] font-bold hover:underline">CDigital</a> {new Date().getFullYear()}. All rights reserved.
                     </p>
                 </div>
             </div>

@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
-import { ArrowLeft, Download, CheckCircle2, FileText, MapPin, Phone, User, Store, Loader2 } from 'lucide-react';
+import { ArrowLeft, Download, CheckCircle2, FileText, MapPin, Phone, User, Zap, Loader2 } from 'lucide-react';
 import { api } from '../lib/api';
 
 interface OrderItem {
@@ -31,12 +31,14 @@ function InvoiceContent() {
     const orderId = searchParams.get('orderId');
     
     const [order, setOrder] = useState<OrderPayload | null>(null);
+    const [settings, setSettings] = useState<any>(null);
     const [isClient, setIsClient] = useState(false);
     const [loading, setLoading] = useState(true);
     const invoiceRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         setIsClient(true);
+        api.getSettings().then(setSettings).catch(console.error);
         
         async function fetchOrder() {
             setLoading(true);
@@ -58,7 +60,7 @@ function InvoiceContent() {
                     console.error("Erreur backend:", error);
                 }
             } else {
-                const storedOrder = localStorage.getItem('droguerie_last_order');
+                const storedOrder = localStorage.getItem('mol_trottinette_last_order');
                 if (storedOrder) {
                     try {
                         setOrder(JSON.parse(storedOrder));
@@ -79,25 +81,25 @@ function InvoiceContent() {
 
     if (!isClient || loading) {
         return (
-        <div className="flex items-center justify-center bg-slate-50">
-                <Loader2 size={40} className="text-[#BF1737] animate-spin" />
+            <div className="min-h-screen flex items-center justify-center bg-[#070707]">
+                <Loader2 size={40} className="text-[#99cc00] animate-spin" />
             </div>
         );
     }
 
     if (!order) {
         return (
-            <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 bg-slate-50">
-                <div className="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center mb-6">
-                    <FileText size={40} className="text-red-300" />
+            <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#070707]">
+                <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6">
+                    <FileText size={40} className="text-white/20" />
                 </div>
-                <h1 className="text-3xl font-black text-slate-900 mb-4 uppercase tracking-tighter text-center">Aucune facture trouvée</h1>
+                <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter text-center">Aucune facture trouvée</h1>
                 <p className="text-slate-500 mb-8 max-w-md text-center font-medium">
                     Nous n'avons trouvé aucune trace de cette commande.
                 </p>
                 <Link 
                     href="/products" 
-                    className="flex items-center gap-2 bg-[#BF1737] text-white px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#a01430] transition-colors shadow-lg shadow-[#BF1737]/20"
+                    className="flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-lg shadow-[#99cc00]/20"
                 >
                     <ArrowLeft size={16} /> Retour à la boutique
                 </Link>
@@ -112,19 +114,88 @@ function InvoiceContent() {
     });
 
     return (
-        <div className="flex-1 flex flex-col bg-slate-50 py-12 px-4 sm:px-6 print:bg-white print:py-0 print:px-0">
-            <div className="max-w-4xl mx-auto">
+        <div className="flex-1 flex flex-col bg-[#070707] py-12 px-4 sm:px-6 print:bg-white print:py-0 print:px-0 relative overflow-hidden">
+            {/* Print Only Watermark */}
+            <div className="hidden print:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] z-0 pointer-events-none w-[80%] rotate-[-35deg]">
+                <img src="/mol.png" alt="Watermark" className="w-full" />
+            </div>
+
+            <style jsx global>{`
+                @media print {
+                    /* Hide website UI elements */
+                    header, footer, nav, 
+                    .print-hidden, 
+                    #scroll-to-top, 
+                    button, 
+                    .action-bar,
+                    .hidden-print {
+                        display: none !important;
+                    }
+
+                    /* Reset body and main for print */
+                    body, html {
+                        background: white !important;
+                        color: black !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                    }
+
+                    /* Remove browser-added header/footer (date, title, URL) */
+                    @page {
+                        margin: 0;
+                    }
+                    
+                    .print-container {
+                        margin: 0 !important;
+                        padding: 0.5cm 1.5cm 2cm 1.5cm !important;
+                        width: 100% !important;
+                        max-width: none !important;
+                    }
+
+                    .bg-\[\#111\] {
+                        background: white !important;
+                        border: none !important;
+                    }
+                    
+                    .text-white {
+                        color: black !important;
+                    }
+                    
+                    .text-slate-500, .text-slate-400, .text-slate-300 {
+                        color: #475569 !important;
+                    }
+
+                    .text-white\/10 {
+                        color: #f1f5f9 !important;
+                    }
+
+                    .border-white\/5 {
+                        border-color: #f1f5f9 !important;
+                    }
+
+                    .bg-white\/5 {
+                        background-color: #f8fafc !important;
+                        border-color: #f1f5f9 !important;
+                    }
+
+                    .print-text-black {
+                        color: black !important;
+                    }
+                }
+            `}</style>
+
+            <div className="max-w-4xl mx-auto relative z-10 print-container">
                 {/* Floating Action Bar */}
-                <div className="flex flex-col sm:flex-row justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-8 gap-4 print:hidden">
+                <div className="flex flex-col sm:flex-row justify-between items-center bg-[#111] p-4 rounded-2xl shadow-sm border border-white/5 mb-8 gap-4 print:hidden">
                     <Link 
                         href={orderId ? "/admin/orders" : "/products"} 
-                        className="flex items-center text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900 transition-colors"
+                        className="flex items-center text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
                     >
                         <ArrowLeft size={16} className="mr-2" /> {orderId ? "Retour aux commandes" : "Continuer vos achats"}
                     </Link>
                     <button 
                         onClick={generatePDF}
-                        className="flex items-center gap-2 bg-[#BF1737] text-white px-6 py-3 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#a01430] transition-colors shadow-md shadow-[#BF1737]/20"
+                        className="flex items-center gap-2 bg-[#99cc00] text-black px-6 py-3 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-md shadow-[#99cc00]/20"
                     >
                         <Download size={16} />
                         Télécharger en PDF
@@ -132,35 +203,35 @@ function InvoiceContent() {
                 </div>
 
                 {/* Printable Invoice Container */}
-                <div className="bg-white rounded-[24px] shadow-xl overflow-hidden mb-12 border border-slate-100 print:shadow-none print:border-none print:m-0 print:p-0">
-                    <div ref={invoiceRef} className="p-8 sm:p-14 bg-white">
+                <div className="bg-[#111] rounded-[24px] shadow-2xl overflow-hidden mb-12 border border-white/5 print:shadow-none print:border-none print:m-0 print:p-0 print:bg-white">
+                    <div ref={invoiceRef} className="p-8 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4">
                         
                         {/* Header Section */}
-                        <div className="flex flex-col md:flex-row justify-between items-start border-b border-slate-100 pb-8 mb-8">
-                            <div className="mb-6 md:mb-0">
-                                <div className="flex items-center gap-3 mb-4">
-                                     <div className="relative w-12 h-12 flex-shrink-0">
-                                        <div className="w-full h-full bg-[#BF1737] rounded-xl flex items-center justify-center">
-                                            <Store size={24} className="text-white" />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <h1 className="text-2xl font-black uppercase tracking-tighter text-slate-900 leading-none">Droguerie <span className="text-[#BF1737]">Maroc</span></h1>
-                                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">L'excellence au quotidien</p>
+                        <div className="flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-white/5 pb-8 mb-8 print:border-slate-100">
+                            <div className="mb-6 md:mb-0 print:mb-0">
+                                <div className="mb-4">
+                                    <div className="relative w-40 h-16 sm:w-48 sm:h-20 mb-2">
+                                        <Image
+                                            src={settings?.logoUrl || "/mol.png"}
+                                            alt={settings?.storeName || "MOL Trottinette"}
+                                            fill
+                                            style={{ objectFit: 'contain', objectPosition: 'left' }}
+                                            priority
+                                            unoptimized
+                                        />
                                     </div>
                                 </div>
                                 <div className="text-sm font-medium text-slate-500 space-y-1">
-                                    <p>123 Boulevard Hassan II</p>
-                                    <p>Casablanca, 20000, Maroc</p>
-                                    <p>Tél: +212 7 73 66 24 87</p>
-                                    <p>Email: contact@drogueriemaroc.com</p>
+                                    <p>{settings?.address || '123 Boulevard Hassan II'}</p>
+                                    <p>{settings?.phoneNumber ? `Tél: ${settings.phoneNumber}` : 'Tél: +212 5 22 XX XX XX'}</p>
+                                    <p>{settings?.supportEmail ? `Email: ${settings.supportEmail}` : 'Email: contact@moltrottinette.ma'}</p>
                                 </div>
                             </div>
                             
-                            <div className="text-left md:text-right">
-                                <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-200 mb-2">Facture</h2>
+                            <div className="text-left md:text-right print:text-right">
+                                <h2 className="text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-2">Facture</h2>
                                 <div className="space-y-1">
-                                    <p className="text-sm font-bold text-slate-900">N° {order.invoiceNumber}</p>
+                                    <p className="text-sm font-bold text-white print:text-slate-900">N° {order.invoiceNumber}</p>
                                     <p className="text-sm font-medium text-slate-500">Date : {orderDate}</p>
                                 </div>
                             </div>
@@ -168,24 +239,24 @@ function InvoiceContent() {
 
                         {/* Customer Info Section */}
                         {(order.customerInfo.name || order.customerInfo.phone || order.customerInfo.address) && (
-                            <div className="mb-10 p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                                <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-4 flex items-center gap-2">
+                            <div className="mb-10 p-6 bg-white/5 rounded-2xl border border-white/5 print:bg-slate-50 print:border-slate-100">
+                                <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-500 mb-4 flex items-center gap-2">
                                     <User size={14} /> Facturé à
                                 </h3>
-                                <div className="grid sm:grid-cols-2 gap-4 text-sm font-medium text-slate-700">
+                                <div className="grid sm:grid-cols-2 gap-4 text-sm font-medium text-slate-300 print:text-slate-700">
                                     {order.customerInfo.name && (
                                         <div className="flex gap-2 items-center">
-                                             <span className="font-bold text-slate-900">Client :</span> {order.customerInfo.name}
+                                             <span className="font-bold text-white print:text-slate-900">Client :</span> {order.customerInfo.name}
                                         </div>
                                     )}
                                     {order.customerInfo.phone && (
                                         <div className="flex gap-2 items-center">
-                                            <Phone size={14} className="text-slate-400" /> {order.customerInfo.phone}
+                                            <Phone size={14} className="text-slate-500" /> {order.customerInfo.phone}
                                         </div>
                                     )}
                                     {order.customerInfo.address && (
                                         <div className="flex gap-2 items-start sm:col-span-2">
-                                            <MapPin size={14} className="text-slate-400 mt-1 flex-shrink-0" /> 
+                                            <MapPin size={14} className="text-slate-500 mt-1 flex-shrink-0" /> 
                                             <span className="leading-relaxed">{order.customerInfo.address}</span>
                                         </div>
                                     )}
@@ -197,20 +268,20 @@ function InvoiceContent() {
                         <div className="mb-10 overflow-x-auto">
                             <table className="w-full text-left border-collapse min-w-[500px]">
                                 <thead>
-                                    <tr className="border-b-2 border-slate-200 text-xs font-black uppercase tracking-widest text-[#BF1737]">
+                                    <tr className="border-b-2 border-white/5 text-xs font-black uppercase tracking-widest text-[#99cc00] print:border-slate-200">
                                         <th className="py-4 px-2">Description</th>
                                         <th className="py-4 px-2 text-center">Qté</th>
                                         <th className="py-4 px-2 text-right">Prix U.</th>
                                         <th className="py-4 px-2 text-right">Total</th>
                                     </tr>
                                 </thead>
-                                <tbody className="text-sm font-semibold text-slate-700">
+                                <tbody className="text-sm font-semibold text-slate-300 print:text-slate-700">
                                     {order.items.map((item, index) => (
-                                        <tr key={index} className="border-b border-slate-100">
-                                            <td className="py-4 px-2 text-slate-900">{item.name}</td>
+                                        <tr key={index} className="border-b border-white/5 print:border-slate-100">
+                                            <td className="py-4 px-2 text-white print:text-slate-900">{item.name}</td>
                                             <td className="py-4 px-2 text-center text-slate-500">{item.quantity}</td>
                                             <td className="py-4 px-2 text-right">{item.price.toFixed(2).replace('.', ',')}</td>
-                                            <td className="py-4 px-2 text-right text-slate-900 font-bold">{(item.price * item.quantity).toFixed(2).replace('.', ',')}</td>
+                                            <td className="py-4 px-2 text-right text-white print:text-slate-900 font-bold">{(item.price * item.quantity).toFixed(2).replace('.', ',')}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -224,22 +295,22 @@ function InvoiceContent() {
                                     <span>Sous-total HT</span>
                                     <span>{order.totalPrice.toFixed(2).replace('.', ',')} MAD</span>
                                 </div>
-                                <div className="flex justify-between font-bold text-slate-500 px-2 pb-4 border-b border-slate-200">
+                                <div className="flex justify-between font-bold text-slate-500 px-2 pb-4 border-b border-white/5 print:border-slate-200">
                                     <span>TVA (0%)</span>
                                     <span>0,00 MAD</span>
                                 </div>
-                                <div className="flex justify-between items-center text-xl font-black text-slate-900 px-2 pt-2">
-                                    <span className="text-[#BF1737]">Total TTC</span>
+                                <div className="flex justify-between items-center text-xl font-black text-white print:text-slate-900 px-2 pt-2">
+                                    <span className="text-[#99cc00]">Total TTC</span>
                                     <span>{order.totalPrice.toFixed(2).replace('.', ',')} MAD</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Footer Notes */}
-                        <div className="mt-16 pt-8 border-t border-slate-100 text-center text-xs font-medium text-slate-400">
-                            <p className="mb-1 font-bold text-slate-500 uppercase tracking-widest">Merci pour votre commande</p>
-                            <p>Cette facture certifie la bonne réception de votre demande.</p>
-                            <p className="mt-2 text-[10px]">Généré le {new Date().toLocaleString('fr-FR')}</p>
+                        <div className="mt-16 pt-8 border-t border-white/5 print:border-slate-100 text-center text-xs font-medium text-slate-500">
+                            <p className="mb-1 font-bold text-[#99cc00] uppercase tracking-widest">Merci pour votre confiance</p>
+                            <p>Cette facture certifie la bonne réception de votre commande.</p>
+                            <p className="mt-2 text-[10px] text-slate-600">Généré le {new Date().toLocaleString('fr-FR')}</p>
                         </div>
                     </div>
                 </div>
@@ -251,12 +322,11 @@ function InvoiceContent() {
 export default function InvoicePage() {
     return (
         <Suspense fallback={
-            <div className="flex items-center justify-center bg-slate-50">
-                <Loader2 size={40} className="text-[#BF1737] animate-spin" />
+            <div className="min-h-screen flex items-center justify-center bg-[#070707]">
+                <Loader2 size={40} className="text-[#99cc00] animate-spin" />
             </div>
         }>
             <InvoiceContent />
         </Suspense>
     );
 }
-

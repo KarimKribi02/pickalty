@@ -25,6 +25,11 @@ export class OrdersController {
     getStats() {
         return this.ordersService.getStats();
     }
+    
+    @Get('track/:reference')
+    getTracking(@Param('reference') reference: string) {
+        return this.ordersService.findByReference(reference);
+    }
 
     @Get(':id')
     findOne(@Param('id') id: string) {

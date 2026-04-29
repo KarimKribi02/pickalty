@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Droguerie – Home Essentials",
-  description: "Premium hardware, cleaning supplies, and professional tools for modern living.",
+  title: "MOL Trottinette – Mobilité Urbaine Premium",
+  description: "Leader des trottinettes électriques et accessoires premium au Maroc. Performance, style et service expert.",
 };
 
 import { AuthProvider } from "./context/AuthContext";
@@ -80,5 +80,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

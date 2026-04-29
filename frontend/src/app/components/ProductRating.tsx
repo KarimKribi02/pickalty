@@ -8,18 +8,32 @@ interface ProductRatingProps {
     className?: string;
     starSize?: number;
     textSize?: string;
+    initialAvg?: number;
+    initialCount?: number;
 }
 
 export default function ProductRating({ 
     productId, 
     className = "", 
     starSize = 12,
-    textSize = "text-[10px]"
+    textSize = "text-[10px]",
+    initialAvg,
+    initialCount
 }: ProductRatingProps) {
-    const [stats, setStats] = useState({ avg: 0, count: 0 });
+    const [stats, setStats] = useState({ 
+        avg: initialAvg ?? 0, 
+        count: initialCount ?? 0 
+    });
 
     useEffect(() => {
-        const loadStats = () => {
+        // Sync with props if they change
+        if (initialAvg !== undefined && initialCount !== undefined) {
+            setStats({ avg: initialAvg, count: initialCount });
+        }
+    }, [initialAvg, initialCount]);
+
+    useEffect(() => {
+        const loadLocalStats = () => {
             try {
                 const saved = localStorage.getItem(`reviews_${productId}`);
                 if (saved) {
@@ -27,30 +41,29 @@ export default function ProductRating({
                     if (Array.isArray(reviews) && reviews.length > 0) {
                         const avg = reviews.reduce((acc: number, r: any) => acc + (r.rating || 0), 0) / reviews.length;
                         setStats({ avg, count: reviews.length });
-                        return;
+                        return true;
                     }
                 }
-                setStats({ avg: 0, count: 0 });
             } catch (err) {
                 console.error('Error loading review stats:', err);
-                setStats({ avg: 0, count: 0 });
             }
+            return false;
         };
 
-        loadStats();
-
+        // Only try to load from local storage if we don't have props or if we want to allow local updates
+        const handleReviewUpdate = () => loadLocalStats();
+        
         // Listen for local custom events if reviews are added in the same window
-        const handleReviewUpdate = () => loadStats();
         window.addEventListener('reviewsUpdated', handleReviewUpdate);
         
         // Listen for storage changes in other tabs
         window.addEventListener('storage', (e) => {
-            if (e.key === `reviews_${productId}`) loadStats();
+            if (e.key === `reviews_${productId}`) handleReviewUpdate();
         });
 
         return () => {
             window.removeEventListener('reviewsUpdated', handleReviewUpdate);
-            window.removeEventListener('storage', loadStats);
+            window.removeEventListener('storage', handleReviewUpdate);
         };
     }, [productId]);
 

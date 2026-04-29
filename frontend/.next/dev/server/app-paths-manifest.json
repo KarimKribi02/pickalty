@@ -1,0 +1,6 @@
+{
+  "/admin/reviews/page": "app/admin/reviews/page.js",
+  "/page": "app/page.js",
+  "/products/[id]/page": "app/products/[id]/page.js",
+  "/products/page": "app/products/page.js"
+}

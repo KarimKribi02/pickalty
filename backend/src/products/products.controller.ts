@@ -18,6 +18,7 @@ export class ProductsController {
         @Query('inStock') inStock?: string,
         @Query('onSale') onSale?: string,
         @Query('ecoFriendly') ecoFriendly?: string,
+        @Query('isFeatured') isFeatured?: string,
         @Query('sort') sort?: string,
         @Query('active') active?: string,
     ) {
@@ -33,7 +34,8 @@ export class ProductsController {
             onSale === 'true',
             ecoFriendly === 'true',
             sort,
-            active === 'true'
+            active === 'true',
+            isFeatured !== undefined ? isFeatured === 'true' : undefined
         );
     }
 

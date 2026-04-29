@@ -12,14 +12,14 @@ export default function PublicShell({ children }: { children: React.ReactNode })
     const shouldHideShell = pathname?.startsWith('/admin') || pathname?.startsWith('/portal');
 
     return (
-        <div className="flex flex-col min-h-screen bg-white">
+        <div className="flex flex-col min-h-screen bg-[#070707]">
             {!shouldHideShell && (
-                <Suspense fallback={<div className="h-20 bg-white animate-pulse" />}>
+                <Suspense fallback={<div className="h-20 bg-[#070707] animate-pulse" />}>
                     <Header />
                 </Suspense>
             )}
             {!shouldHideShell && (
-                <Suspense fallback={<div className="h-10 bg-white animate-pulse" />}>
+                <Suspense fallback={<div className="h-10 bg-[#070707] animate-pulse" />}>
                     <Navbar />
                 </Suspense>
             )}
@@ -27,7 +27,7 @@ export default function PublicShell({ children }: { children: React.ReactNode })
                 {children}
             </main>
             {!shouldHideShell && (
-                <Suspense fallback={<div className="h-40 bg-white animate-pulse" />}>
+                <Suspense fallback={<div className="h-40 bg-[#070707] animate-pulse" />}>
                     <Footer />
                 </Suspense>
             )}

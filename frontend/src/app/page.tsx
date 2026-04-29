@@ -27,35 +27,36 @@ import {
   Droplets,
   Nut,
   Package,
-  Quote
+  Quote,
+  Battery
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { api, type Category, type Product, type Brand } from './lib/api';
+import { api, type Category, type Product, type Brand, type Testimonial } from './lib/api';
 import ProductRating from './components/ProductRating';
 import ProductCard from './components/ProductCard';
 import { useCart } from './context/CartContext';
 
-/* ─── Hero Slide Data ─── */
-const HERO_SLIDES = [
+/* ─── Hero Slide Data Fallback ─── */
+const HERO_SLIDES_FALLBACK = [
   {
     id: 0,
     image: '/hero-slide-imgs/10c92c631a77cd2ef312aa9786f9cf0d.jpg',
-    name: 'Perceuse Bosch 18V',
-    price: '289 MAD',
-    badge: 'PRIX GROSSISTE',
+    name: 'Dualtron Thunder 3',
+    price: '34 900 MAD',
+    badge: 'PUISSANCE BRUTE',
   },
   {
     id: 1,
     image: '/hero-slide-imgs/8015ae7a86ee94b57ea983be2c0f8b95.jpg',
-    name: 'Set Brosses Pro',
-    price: '59 MAD',
-    badge: 'STOCK LIMITÉ',
+    name: 'Xiaomi Scooter 4 Pro',
+    price: '6 490 MAD',
+    badge: 'BEST-SELLER',
   },
   {
     id: 2,
     image: '/hero-slide-imgs/dbbdd5880017ec421d278a58c3970db5.jpg',
-    name: 'Meuleuse INGCO 125mm',
-    price: '189 MAD',
+    name: 'Segway Ninebot G2',
+    price: '9 200 MAD',
     badge: 'NOUVEAUTÉ',
   },
 ];
@@ -67,13 +68,14 @@ export default function HomePage() {
   const [activeCategoryId, setActiveCategoryId] = useState<number | null>(null);
   const [categoryProducts, setCategoryProducts] = useState<Product[]>([]);
   const [isLoadingProducts, setIsLoadingProducts] = useState(false);
-  const [activeCategoryPage, setActiveCategoryPage] = useState(0);
-  const productsPerPage = 6;
+  const [direction, setDirection] = useState(0);
   const [brands, setBrands] = useState<Brand[]>([]);
 
   const [activeTab, setActiveTab] = useState('Populaires');
   const [activeIncontournableTab, setActiveIncontournableTab] = useState('Derniers Produits');
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [heroSlides, setHeroSlides] = useState<any[]>([]);
+  const [isLoadingHero, setIsLoadingHero] = useState(true);
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [featuredPage, setFeaturedPage] = useState(1);
   const [featuredTotalPages, setFeaturedTotalPages] = useState(1);
@@ -95,6 +97,8 @@ export default function HomePage() {
 
   // Testimonial state
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
 
   const minSwipeDistance = 50;
   const featuredScrollRef = useRef<HTMLDivElement>(null);
@@ -134,13 +138,7 @@ export default function HomePage() {
     if (newPage !== incontournablePage) setIncontournablePage(newPage);
   };
 
-  const handleCategoryScroll = () => {
-    if (!categoryScrollRef.current) return;
-    const { scrollLeft, clientWidth } = categoryScrollRef.current;
-    if (clientWidth === 0) return;
-    const newPage = Math.round(scrollLeft / clientWidth);
-    if (newPage !== activeCategoryPage) setActiveCategoryPage(newPage);
-  };
+
 
   const scrollToPage = (ref: React.RefObject<HTMLDivElement | null>, pageIndex: number) => {
     if (!ref.current) return;
@@ -177,6 +175,27 @@ export default function HomePage() {
     api.getProducts({ limit: 18, active: true }).then(res => setFeaturedProducts(res.data)).catch(console.error);
 
     api.getBrands().then(res => setBrands(res.filter(b => b.isActive))).catch(console.error);
+
+    // Fetch products for hero (e.g., top rated or on sale)
+    api.getProducts({ isFeatured: true, active: true }).then(res => {
+      if (res.data.length > 0) {
+        const slides = res.data.map((p) => ({
+          id: p.id,
+          image: p.imageUrl || '/placeholder-product.png',
+          name: p.name,
+          price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
+          badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE'
+        }));
+        setHeroSlides(slides);
+      } else {
+        setHeroSlides(HERO_SLIDES_FALLBACK);
+      }
+      setIsLoadingHero(false);
+    }).catch(err => {
+      console.error(err);
+      setHeroSlides(HERO_SLIDES_FALLBACK);
+      setIsLoadingHero(false);
+    });
   }, []);
 
   // Fetch featured products based on tab and page
@@ -199,7 +218,7 @@ export default function HomePage() {
         console.error(err);
         setIsLoadingFeatured(false);
       });
-  }, [activeTab, featuredPage]);
+  }, [activeTab]);
 
   // Reset page when tab changes
   useEffect(() => {
@@ -210,11 +229,14 @@ export default function HomePage() {
   useEffect(() => {
     if (activeCategoryId) {
       setIsLoadingProducts(true);
-      setActiveCategoryPage(0); // Reset page on category change
       api.getProducts({ categoryId: activeCategoryId, limit: 18, active: true })
         .then(res => {
           setCategoryProducts(res.data);
           setIsLoadingProducts(false);
+          // Reset scroll position
+          if (categoryScrollRef.current) {
+            categoryScrollRef.current.scrollTo({ left: 0, behavior: 'auto' });
+          }
         })
         .catch(err => {
           console.error(err);
@@ -223,48 +245,67 @@ export default function HomePage() {
     }
   }, [activeCategoryId]);
 
-  const TESTIMONIALS = [
-    {
-      initial: 'MA',
-      name: 'Mohammed Alami',
-      role: 'Chef de chantier — Casablanca',
-      date: 'Il y a 2 jours',
-      tag: 'Qualité Professionnelle',
-      content: "La qualité des outils est irréprochable. J'achète régulièrement pour mes équipes et je n'ai jamais été déçu. Les meuleuses INGCO sont parfaites pour le bâtiment. Livraison rapide même en pleine saison."
-    },
-    {
-      initial: 'KB',
-      name: 'Karim Bensaid',
-      role: "Architecte d'intérieur — Rabat",
-      date: 'Il y a 1 semaine',
-      tag: 'Service Premium',
-      content: "Un service client exceptionnel et des finissions de peinture magnifiques. Mes projets haut de gamme gagnent en prestige avec leurs produits. Je recommande vivement pour les professionnels."
-    },
-    {
-      initial: 'FZ',
-      name: 'Fatine Zahra',
-      role: 'Propriétaire — Marrakech',
-      date: 'Il y a 3 jours',
-      tag: 'Conseil & Expertise',
-      content: "J'ai refait toute ma plomberie avec leur matériel. Installation facile et conseils précieux du support technique. C'est rare de trouver une telle expertise en ligne au Maroc."
-    },
-    {
-      initial: 'YT',
-      name: 'Youssef Tazi',
-      role: 'Électricien — Tanger',
-      date: 'Il y a 5 jours',
-      tag: 'Rapport Qualité/Prix',
-      content: "Le meilleur rapport qualité-prix du marché. Les équipements électriques sont robustes et respectent toutes les normes de sécurité. Livraison ultra-rapide sur mes chantiers à Tanger."
-    },
-    {
-      initial: 'HM',
-      name: 'Hind Mansouri',
-      role: 'Décoratrice — Agadir',
-      date: 'Il y a 2 semaines',
-      tag: 'Choix & Design',
-      content: "Large choix de finitions et accessoires. DroguerieApp est devenu mon partenaire privilégié. Le gain de temps sur la sélection et la logistique est un vrai plus pour mon activité."
-    }
-  ];
+  // Fetch testimonials
+  useEffect(() => {
+    const staticTestimonials = [
+      {
+        initial: 'MA',
+        name: 'Mohammed Alami',
+        role: 'Chef de chantier — Casablanca',
+        date: 'Il y a 2 jours',
+        tag: 'Qualité Professionnelle',
+        content: "La qualité des outils est irréprochable. J'achète régulièrement pour mes équipes et je n'ai jamais été déçu. Les meuleuses INGCO sont parfaites pour le bâtiment. Livraison rapide même en pleine saison."
+      },
+      {
+        initial: 'KB',
+        name: 'Karim Bensaid',
+        role: "Architecte d'intérieur — Rabat",
+        date: 'Il y a 1 semaine',
+        tag: 'Service Premium',
+        content: "Un service client exceptionnel et des finissions de peinture magnifiques. Mes projets haut de gamme gagnent en prestige avec leurs produits. Je recommande vivement pour les professionnels."
+      },
+      {
+        initial: 'FZ',
+        name: 'Fatine Zahra',
+        role: 'Propriétaire — Marrakech',
+        date: 'Il y a 3 jours',
+        tag: 'Conseil & Expertise',
+        content: "J'ai refait toute ma plomberie avec leur matériel. Installation facile et conseils précieux du support technique. C'est rare de trouver une telle expertise en ligne au Maroc."
+      },
+      {
+        initial: 'YT',
+        name: 'Youssef Tazi',
+        role: 'Électricien — Tanger',
+        date: 'Il y a 5 jours',
+        tag: 'Rapport Qualité/Prix',
+        content: "Le meilleur rapport qualité-prix du marché. Les équipements électriques sont robustes et respectent toutes les normes de sécurité. Livraison ultra-rapide sur mes chantiers à Tanger."
+      },
+      {
+        initial: 'HM',
+        name: 'Hind Mansouri',
+        role: 'Décoratrice — Agadir',
+        date: 'Il y a 2 semaines',
+        tag: 'Choix & Design',
+        content: "Large choix de finitions et accessoires. DroguerieApp est devenu mon partenaire privilégié. Le gain de temps sur la sélection et la logistique est un vrai plus pour mon activité."
+      }
+    ];
+
+    setIsLoadingTestimonials(true);
+    api.getTestimonials()
+      .then(res => {
+        if (res && res.length > 0) {
+          setTestimonials(res);
+        } else {
+          setTestimonials(staticTestimonials);
+        }
+        setIsLoadingTestimonials(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setTestimonials(staticTestimonials);
+        setIsLoadingTestimonials(false);
+      });
+  }, []);
 
   // Fetch incontournable products based on tab and page
   useEffect(() => {
@@ -280,10 +321,9 @@ export default function HomePage() {
           return;
         }
 
-        // Pagination for local IDs
-        const limit = 6;
-        const startIndex = (incontournablePage - 1) * limit;
-        const pageIds = savedIds.slice(startIndex, startIndex + limit);
+        // Fetch up to 18 recently viewed products for the slider
+        const limit = 18;
+        const pageIds = savedIds.slice(0, limit);
 
         try {
           const products = await Promise.all(pageIds.map((id: number) => api.getProductById(id)));
@@ -316,7 +356,7 @@ export default function HomePage() {
     }
 
     fetchIncontinentData();
-  }, [activeIncontournableTab, incontournablePage]);
+  }, [activeIncontournableTab]);
 
   // Reset incontournable page when tab changes
   useEffect(() => {
@@ -348,8 +388,10 @@ export default function HomePage() {
 
   /* Auto-advance slides every 4 seconds */
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  }, []);
+    if (heroSlides.length === 0) return;
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  }, [heroSlides.length]);
+  
   useEffect(() => {
     const timer = setInterval(nextSlide, 4000);
     return () => clearInterval(timer);
@@ -358,40 +400,39 @@ export default function HomePage() {
   // Helper to get icon for category (fallback to Package)
   const getCategoryIcon = (name: string) => {
     const lower = name.toLowerCase();
-    if (lower.includes('peinture')) return Paintbrush;
-    if (lower.includes('outil')) return Hammer;
-    if (lower.includes('plomb')) return Droplets;
-    if (lower.includes('quinc')) return Nut;
-    if (lower.includes('elec') || lower.includes('appareill')) return Zap;
-    if (lower.includes('mater')) return Package;
+    if (lower.includes('trottinette') || lower.includes('scooter')) return Zap;
+    if (lower.includes('accessoire')) return ShieldCheck;
+    if (lower.includes('pièce') || lower.includes('roue') || lower.includes('frein')) return Wrench;
+    if (lower.includes('batterie') || lower.includes('chargeur') || lower.includes('elect')) return Battery;
+    if (lower.includes('équipement') || lower.includes('casque')) return ShieldCheck;
     return Package;
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-white font-display overflow-x-hidden">
+    <div className="flex-1 flex flex-col bg-[#070707] font-display overflow-x-hidden">
 
       {/* ─── HERO SECTION ─── */}
       <section className="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
         {/* Background Image with Dynamic Overlays */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/hero-warehouse-v2-.jpg"
-            alt="Hardware Store Warehouse"
+            src="/hero-trottinette-v2.png"
+            alt="MOL Trottinette Showroom"
             className="w-full h-full object-cover"
           />
           {/* Main Dark Gradient Overlay (Right to Left) — Softened to show more warehouse */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0D] via-[#0D0D0D]/60 via-[#0D0D0D]/20 to-transparent z-0" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/60 via-[#070707]/20 to-transparent z-0" />
           {/* Bottom Fade Overlay — Softened */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-transparent to-transparent opacity-60 z-0" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-60 z-0" />
         </div>
 
         {/* Technical Lined Grid Overlay — Boldened Horizontal and Vertical Lines */}
         <div
-          className="absolute inset-0 opacity-[0.5] pointer-events-none z-0"
+          className="absolute inset-0 opacity-[0.3] pointer-events-none z-0"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(191, 23, 55, 0.4) 1.5px, transparent 1.5px), 
-              linear-gradient(90deg, rgba(191, 23, 55, 0.4) 1.5px, transparent 1.5px)
+              linear-gradient(rgba(153, 204, 0, 0.2) 1.5px, transparent 1.5px), 
+              linear-gradient(90deg, rgba(153, 204, 0, 0.2) 1.5px, transparent 1.5px)
             `,
             backgroundSize: '60px 60px'
           }}
@@ -406,9 +447,9 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="flex items-center gap-6"
             >
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 border-2 border-[#BF1737]/40 rounded-full bg-[#BF1737]/5">
-                <span className="flex h-2 w-2 rounded-full bg-[#BF1737] animate-pulse" />
-                <span className="text-xs font-black uppercase tracking-[0.25em] text-[#BF1737]">N°1 AU MAROC</span>
+              <div className="inline-flex items-center gap-3 px-5 py-2.5 border-2 border-[#99cc00]/40 rounded-full bg-[#99cc00]/5">
+                <span className="flex h-2 w-2 rounded-full bg-[#99cc00] animate-pulse" />
+                <span className="text-xs font-black uppercase tracking-[0.25em] text-[#99cc00]">N°1 AU MAROC</span>
               </div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/30">5000+ avis</span>
             </motion.div>
@@ -421,19 +462,19 @@ export default function HomePage() {
               className="space-y-0 sm:space-y-0 tracking-[-0.05em] leading-[0.85]"
             >
               <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black text-white uppercase drop-shadow-2xl">
-                OUTILLAGE
+                MOBILITÉ
               </div>
               <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black uppercase flex items-center gap-3 sm:gap-6 flex-wrap">
-                <span className="text-[#BF1737]">&</span>
-                <span className="text-transparent" style={{ WebkitTextStroke: '2px #BF1737' }}>QUINCAIL-</span>
+                <span className="text-[#99cc00]">UR</span>
+                <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>BAINE</span>
               </div>
               <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black uppercase">
-                <span className="text-transparent" style={{ WebkitTextStroke: '2px #BF1737' }}>LERIE</span>
+                <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>PREMIUM</span>
               </div>
 
               {/* Decorative Red Accent Line */}
               <div className="pt-6 sm:pt-8">
-                <div className="h-[2px] w-full max-w-[280px] bg-gradient-to-r from-[#BF1737] to-transparent opacity-80" />
+                <div className="h-[2px] w-full max-w-[280px] bg-gradient-to-r from-[#99cc00] to-transparent opacity-80" />
               </div>
             </motion.div>
 
@@ -443,7 +484,7 @@ export default function HomePage() {
               transition={{ duration: 1, delay: 0.4 }}
               className="max-w-lg text-[14px] sm:text-base text-white/40 leading-relaxed font-medium"
             >
-              Droguerie Maroc — votre source professionnelle pour l'outillage électrique, la peinture, la quincaillerie et bien plus. Plus de 1200 références en stock.
+              MOL Trottinette — votre source premium pour la mobilité électrique au Maroc. Performantes, stylées et service expert.
             </motion.p>
 
             <motion.div 
@@ -452,8 +493,8 @@ export default function HomePage() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-2"
             >
-              <Link href="/products" className="px-8 sm:px-12 py-3.5 sm:py-4.5 bg-[#BF1737] hover:bg-[#A3142F] text-white rounded-2xl font-black text-[12px] sm:text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#BF1737]/20 transition-all transform hover:-translate-y-1 min-w-[200px] sm:min-w-[220px] flex items-center justify-center text-center">
-                VOIR NOS PRODUITS
+              <Link href="/products" className="px-8 sm:px-12 py-3.5 sm:py-4.5 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-2xl font-black text-[12px] sm:text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#99cc00]/20 transition-all transform hover:-translate-y-1 min-w-[200px] sm:min-w-[220px] flex items-center justify-center text-center">
+                VOIR NOS TROTTINETTES
               </Link>
               <Link href="#categories" className="px-8 sm:px-12 py-3.5 sm:py-4.5 border-2 border-white/10 hover:border-white/20 text-white rounded-2xl font-black text-[12px] sm:text-sm uppercase tracking-[0.2em] transition-all min-w-[180px] flex items-center justify-center text-center">
                 CATÉGORIES
@@ -483,11 +524,16 @@ export default function HomePage() {
             {/* Image carousel container — floating animation */}
             <div className="relative z-10 w-full max-w-[280px] sm:max-w-[380px] aspect-square mx-auto floating">
               {/* Concentric decorative rings — centered behind image */}
-              <div className="absolute top-1/2 left-1/2 w-[140%] aspect-square rounded-full border-2 border-[#BF1737]/[0.08] pulse-scale" />
-              <div className="absolute top-1/2 left-1/2 w-[120%] aspect-square rounded-full border-2 border-[#BF1737]/[0.12] pulse-scale-reverse" />
+              <div className="absolute top-1/2 left-1/2 w-[140%] aspect-square rounded-full border-2 border-[#99cc00]/[0.08] pulse-scale" />
+              <div className="absolute top-1/2 left-1/2 w-[120%] aspect-square rounded-full border-2 border-[#99cc00]/[0.12] pulse-scale-reverse" />
               {/* Warm radial background glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] aspect-square rounded-full bg-[#BF1737]/[0.06] blur-[80px]" />
-              {HERO_SLIDES.map((slide, index) => (
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] aspect-square rounded-full bg-[#99cc00]/[0.06] blur-[80px]" />
+              
+              {isLoadingHero ? (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-12 h-12 border-4 border-[#99cc00]/20 border-t-[#99cc00] rounded-full animate-spin"></div>
+                </div>
+              ) : heroSlides.map((slide, index) => (
                 <div
                   key={slide.id}
                   className="absolute inset-0 flex items-center justify-center transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -495,60 +541,62 @@ export default function HomePage() {
                     opacity: currentSlide === index ? 1 : 0,
                     transform: currentSlide === index
                       ? 'scale(1) translateX(0)'
-                      : index > currentSlide || (currentSlide === HERO_SLIDES.length - 1 && index === 0)
+                      : index > currentSlide || (currentSlide === heroSlides.length - 1 && index === 0)
                         ? 'scale(0.92) translateX(60px)'
                         : 'scale(0.92) translateX(-60px)',
                     pointerEvents: currentSlide === index ? 'auto' : 'none',
                   }}
                 >
-                  {/* Dark card frame */}
-                  <div className="relative w-[85%] aspect-[4/5] bg-[#151515] rounded-[2rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)]">
+                  <Link
+                    href={`/products/${slide.id}`}
+                    className="relative w-[85%] aspect-[4/5] bg-[#151515] rounded-[2rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] cursor-pointer group/card"
+                  >
                     <img
                       src={slide.image}
                       alt={slide.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
                     />
-                  </div>
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/card:opacity-100 transition-opacity" />
+                  </Link>
                 </div>
               ))}
             </div>
 
-            {/* Floating Product Info Badge — Bottom-Left, tilted (OUTSIDE carousel, floats opposite) */}
-            <div
+            {/* Floating Product Info Badge */}
+            <Link
+              href={`/products/${heroSlides[currentSlide]?.id}`}
               key={`badge-left-${currentSlide}`}
-              className="absolute left-[5%] sm:-left-4 lg:left-[-10%] bottom-[8%] sm:bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[160px] sm:max-w-[200px]"
+              className="absolute left-[5%] sm:-left-4 lg:left-[-10%] bottom-[8%] sm:bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[160px] sm:max-w-[200px] cursor-pointer hover:scale-105 transition-transform"
               style={{
-                background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(191, 23, 55, 0.15))`
+                background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(153, 204, 0, 0.15))`
               }}
             >
               <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[8px] sm:text-[9px] font-black text-green-400 uppercase tracking-widest">En stock</span>
+                <div className="w-2 h-2 rounded-full bg-[#99cc00] animate-pulse" />
+                <span className="text-[8px] sm:text-[9px] font-black text-[#99cc00] uppercase tracking-widest">Disponible</span>
               </div>
-              <p className="text-white font-black text-[12px] sm:text-sm uppercase tracking-tight leading-tight">{HERO_SLIDES[currentSlide].name}</p>
-              <p className="text-[#BF1737] font-black text-[12px] sm:text-sm mt-1">{HERO_SLIDES[currentSlide].price}</p>
-            </div>
+              <p className="text-white font-black text-[12px] sm:text-sm uppercase tracking-tight leading-tight">{heroSlides[currentSlide]?.name}</p>
+              <p className="text-[#99cc00] font-black text-[12px] sm:text-sm mt-1">{heroSlides[currentSlide]?.price}</p>
+            </Link>
 
-            {/* Floating Offer Badge — Top-Right, tilted, slightly behind image (INSIDE carousel container) */}
-            <div
+            {/* Floating Offer Badge */}
+            <Link
+              href={`/products/${heroSlides[currentSlide]?.id}`}
               key={`badge-right-${currentSlide}`}
-              className="absolute right-[5%] sm:-right-2 lg:right-[-2%] top-[10%] sm:top-[15%] z-0 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-[0_30px_60px_-15px_rgba(191,23,55,0.4)] floating-reverse rotate-4"
+              className="absolute right-[5%] sm:-right-2 lg:right-[-2%] top-[10%] sm:top-[15%] z-0 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-[0_30px_60px_-15px_rgba(153,204,0,0.2)] floating-reverse rotate-4 cursor-pointer hover:scale-105 transition-transform"
               style={{
-                background: `linear-gradient(135deg, rgba(191, 23, 55, 0.75), rgba(191, 23, 55, 0.35))`
+                background: `linear-gradient(135deg, rgba(153, 204, 0, 0.75), rgba(153, 204, 0, 0.35))`
               }}
             >
-              <p className="text-white font-black text-[10px] sm:text-xs uppercase tracking-widest mb-0.5">{HERO_SLIDES[currentSlide].badge}</p>
-              <p className="text-white/70 text-[9px] sm:text-[10px] font-semibold">Dès 10 pièces</p>
-            </div>
-
-            {/* Slider dots */}
-            <div className="relative z-20 flex items-center justify-center gap-3 mt-8 sm:mt-6">
-              {HERO_SLIDES.map((_, index) => (
+              <p className="text-black font-black text-[10px] sm:text-xs uppercase tracking-widest mb-0.5">{heroSlides[currentSlide]?.badge}</p>
+              <p className="text-black/70 text-[9px] sm:text-[10px] font-semibold">Exclusivité Web</p>
+            </Link>            <div className="relative z-20 flex items-center justify-center gap-3 mt-8 sm:mt-6">
+              {heroSlides.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
                   className={`rounded-full transition-all duration-500 ${currentSlide === index
-                    ? 'w-6 h-1.5 sm:w-8 sm:h-2 bg-[#BF1737]'
+                    ? 'w-6 h-1.5 sm:w-8 sm:h-2 bg-[#99cc00]'
                     : 'w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/20 hover:bg-white/40'
                     }`}
                 />
@@ -564,21 +612,21 @@ export default function HomePage() {
       </section>
 
       {/* ─── TICKER / MARQUEE ─── */}
-      <div className="bg-[#BF1737] py-2.5 overflow-hidden whitespace-nowrap border-y border-white/10 relative z-20">
+      <div className="bg-[#99cc00] py-2.5 overflow-hidden whitespace-nowrap border-y border-white/10 relative z-20">
         <div className="flex animate-marquee gap-12 items-center">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="flex items-center gap-12 group">
-              <span className="text-white font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
-                PEINTURE & FINITION <Plus size={12} className="opacity-40" />
+              <span className="text-black font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
+                MOBILITÉ ÉLECTRIQUE <Plus size={12} className="opacity-40" />
               </span>
-              <span className="text-white font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
-                PRIX GROSSISTE <Plus size={12} className="opacity-40" />
+              <span className="text-black font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
+                SERVICE APRÈS-VENTE <Plus size={12} className="opacity-40" />
               </span>
-              <span className="text-white font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
-                STOCK PERMANENT <Plus size={12} className="opacity-40" />
+              <span className="text-black font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
+                ACCESSOIRES PREMIUM <Plus size={12} className="opacity-40" />
               </span>
-              <span className="text-white font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
-                BOSCH • INGCO • DEWALT <Plus size={12} className="opacity-40" />
+              <span className="text-black font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4">
+                XIAOMI • DUALTRON • SEGWAY <Plus size={12} className="opacity-40" />
               </span>
             </div>
           ))}
@@ -594,44 +642,44 @@ export default function HomePage() {
           transition={{ duration: 0.8 }}
           className="mx-auto max-w-[1400px]"
         >
-          <div className="bg-white border border-gray-200 rounded-2xl shadow-md py-5 sm:py-7 px-5 sm:px-8">
+          <div className="bg-[#111] border border-white/5 rounded-2xl shadow-2xl shadow-black/50 py-5 sm:py-7 px-5 sm:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-8 lg:gap-0 items-center">
               {[
                 {
-                  title: 'QUALITÉ GARANTIE',
-                  desc: 'Qualité professionnelle',
-                  icon: <PaintRoller size={28} className="text-[#BF1737]" />
+                  title: 'PERFORMANCE',
+                  desc: 'Vitesse & Autonomie',
+                  icon: <Zap size={28} className="text-[#99cc00]" />
                 },
                 {
                   title: 'LIVRAISON SOIGNÉE',
                   desc: 'Partout au Maroc',
-                  icon: <Truck size={28} className="text-[#BF1737]" />
+                  icon: <Truck size={28} className="text-[#99cc00]" />
                 },
                 {
-                  title: 'PAIEMENT À LA LIVRAISON',
-                  desc: 'Payez à la réception',
-                  icon: <HandCoins size={28} className="text-[#BF1737]" />
+                  title: 'PAIEMENT SÉCURISÉ',
+                  desc: 'Paiement à la livraison',
+                  icon: <HandCoins size={28} className="text-[#99cc00]" />
                 },
                 {
                   title: 'CONSEILS D\'EXPERTS',
-                  desc: 'Experts en bricolage',
-                  icon: <Wrench size={28} className="text-[#BF1737]" />
+                  desc: 'Techniciens spécialisés',
+                  icon: <Wrench size={28} className="text-[#99cc00]" />
                 },
                 {
-                  title: 'SERVICE CLIENT',
-                  desc: 'À votre écoute 7j/7',
-                  icon: <Headset size={28} className="text-[#BF1737]" />
+                  title: 'SAV PREMIUM',
+                  desc: 'Maintenance & Pièces',
+                  icon: <ShieldCheck size={28} className="text-[#99cc00]" />
                 }
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className={`flex items-center gap-4 px-2 sm:px-4 lg:px-8 ${idx !== 4 ? 'lg:border-r border-slate-100' : ''}`}
+                  className={`flex items-center gap-4 px-2 sm:px-4 lg:px-8 ${idx !== 4 ? 'lg:border-r border-white/5' : ''}`}
                 >
                   <div className="flex-shrink-0">
                     {item.icon}
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="text-[12px] sm:text-[13px] font-bold text-slate-800 uppercase tracking-tight">{item.title}</h4>
+                    <h4 className="text-[12px] sm:text-[13px] font-bold text-white uppercase tracking-tight">{item.title}</h4>
                     <p className="text-[11px] sm:text-[12px] text-slate-400 font-medium">{item.desc}</p>
                   </div>
                 </div>
@@ -642,7 +690,7 @@ export default function HomePage() {
       </section>
 
       {/* ─── CATÉGORIES VEDETTES / FEATURED PRODUCTS ─── */}
-      <section id="categories" className="py-20 bg-white pt-10">
+      <section id="categories" className="py-20 bg-[#070707] pt-10">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12">
             {/* Header Text */}
@@ -652,9 +700,9 @@ export default function HomePage() {
               viewport={{ once: true }}
               className="max-w-[500px]"
             >
-              <h2 className="text-[36px] font-bold text-slate-900 leading-tight">Catégories Vedettes</h2>
+              <h2 className="text-[36px] font-bold text-white leading-tight">Catégories Vedettes</h2>
               <p className="text-[16px] text-slate-400 font-normal mt-4 leading-relaxed">
-                Équipez-vous des meilleurs outils et matériaux pour tous vos projets de bricolage et rénovation
+                Découvrez notre large gamme de trottinettes électriques pour tous les besoins.
               </p>
             </motion.div>
 
@@ -677,17 +725,6 @@ export default function HomePage() {
               {(categories.length > 0) ? (
                 categories
                   .filter(cat => cat.parentId === null)
-                  .sort((a, b) => {
-                    // Prioritize the 6 main categories I just seeded
-                    const prioritized = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux de Construction'];
-                    const aIdx = prioritized.indexOf(a.name);
-                    const bIdx = prioritized.indexOf(b.name);
-                    if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-                    if (aIdx !== -1) return -1;
-                    if (bIdx !== -1) return 1;
-                    return 0;
-                  })
-                  .slice(0, 10) // Show up to 10 top categories
                   .map((cat) => {
                     const Icon = getCategoryIcon(cat.name);
                     const isActive = activeCategoryId === cat.id;
@@ -698,16 +735,22 @@ export default function HomePage() {
                           show: { opacity: 1, scale: 1, y: 0 }
                         }}
                         key={cat.id}
-                        onClick={() => setActiveCategoryId(cat.id)}
-                        className={`flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg flex flex-col items-center justify-center gap-2 transition-all duration-300 border bg-white ${isActive
-                          ? 'border-[#BF1737] shadow-[0_10px_20px_-5px_rgba(191,23,55,0.1)] scale-105'
-                          : 'border-slate-200 hover:border-[#BF1737] hover:scale-105 shadow-sm'
+                        onClick={() => {
+                          const mainCats = categories.filter(c => c.parentId === null);
+                          const currentIndex = mainCats.findIndex(c => c.id === activeCategoryId);
+                          const newIndex = mainCats.findIndex(c => c.id === cat.id);
+                          setDirection(newIndex > currentIndex ? 1 : -1);
+                          setActiveCategoryId(cat.id);
+                        }}
+                        className={`flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg flex flex-col items-center justify-center gap-2 transition-all duration-300 border bg-[#070707] ${isActive
+                          ? 'border-[#99cc00] shadow-[0_10px_20px_-5px_rgba(153,204,0,0.1)] scale-105'
+                          : 'border-white/10 hover:border-[#99cc00] hover:scale-105 shadow-sm'
                           }`}
                       >
-                        <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#BF1737]/10 text-[#BF1737]' : 'text-slate-400 bg-slate-50'}`}>
+                        <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#99cc00]/10 text-[#99cc00]' : 'text-slate-400 bg-[#111]'}`}>
                           <Icon size={22} strokeWidth={1.5} />
                         </div>
-                        <span className={`text-[9px] font-bold uppercase tracking-tight text-center px-2 line-clamp-2 leading-[1.4] pb-0.5 ${isActive ? 'text-[#BF1737]' : 'text-slate-600'}`}>
+                        <span className={`text-[9px] font-bold uppercase tracking-tight text-center px-2 line-clamp-2 leading-[1.4] pb-0.5 ${isActive ? 'text-[#99cc00]' : 'text-slate-600'}`}>
                           {cat.name}
                         </span>
                       </motion.button>
@@ -715,57 +758,90 @@ export default function HomePage() {
                   })
               ) : (
                 [1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg bg-slate-100 animate-pulse" />
+                  <div key={i} className="flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg bg-white/5 animate-pulse" />
                 ))
               )}
             </motion.div>
           </div>
 
           {/* Product Carousel - Swipable with fingers */}
-          <div
-            ref={categoryScrollRef}
-            onScroll={handleCategoryScroll}
-            className={`mt-6 pt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-12 transition-all duration-500 ${isLoadingProducts ? 'opacity-50' : 'opacity-100'}`}
-          >
-            {categoryProducts.map((product) => (
-              <ProductCard 
-                key={product.id} 
-                product={product} 
-                className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 snap-start"
-              />
-            ))}
+          {/* Product Carousel - Animated category switch */}
+          <div className="mt-6 pt-8 relative min-h-[480px]">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={activeCategoryId}
+                custom={direction}
+                initial={{ opacity: 0, x: direction * 160 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: direction * -160 }}
+                transition={{ 
+                  type: "spring",
+                  stiffness: 280,
+                  damping: 24
+                }}
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-12"
+                ref={categoryScrollRef}
+              >
+                {categoryProducts.map((product) => (
+                  <ProductCard 
+                    key={product.id} 
+                    product={product} 
+                    className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 snap-start"
+                  />
+                ))}
 
-            {/* Loading Placeholder or Empty State */}
-            {!isLoadingProducts && categoryProducts.length === 0 && (
-              <div className="flex-1 py-20 text-center">
-                <p className="text-slate-400">Aucun produit trouvé dans cette catégorie.</p>
+                {/* Empty State */}
+                {!isLoadingProducts && categoryProducts.length === 0 && (
+                  <div className="w-full py-20 text-center flex flex-col items-center justify-center">
+                    <p className="text-slate-400">Aucun produit trouvé dans cette catégorie.</p>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+            
+            {/* Loading Overlay */}
+            {isLoadingProducts && (
+              <div className="absolute inset-0 flex items-center justify-center bg-[#070707]/40 backdrop-blur-sm z-10 rounded-2xl">
+                <div className="w-10 h-10 border-4 border-[#99cc00]/20 border-t-[#99cc00] rounded-full animate-spin"></div>
               </div>
             )}
           </div>
 
-          {/* Pagination Dots - Standardized style */}
-          {categoryProducts.length > 0 && (
+          {/* Category Navigation Dots */}
+          {categories.filter(c => c.parentId === null).length > 1 && (
             <div className="flex justify-center items-center gap-3 mt-12">
-              {Array.from({ length: getDotsCount(categoryScrollRef, categoryProducts.length) }).map((_, idx) => (
-                <button
-                  key={`cat-dot-${idx}`}
-                  onClick={() => scrollToPage(categoryScrollRef, idx)}
-                  className={`h-2 rounded-full transition-all duration-500 ${activeCategoryPage === idx
-                    ? 'bg-[#BF1737] w-8'
-                    : 'bg-slate-200 hover:bg-slate-300 w-2 h-2 opacity-60'
-                    }`}
-                />
-              ))}
+              {categories
+                .filter(c => c.parentId === null)
+                .map((cat) => {
+                  const mainCategories = categories.filter(c => c.parentId === null);
+                  const isActive = activeCategoryId === cat.id;
+                  return (
+                    <button
+                      key={`cat-dot-${cat.id}`}
+                      onClick={() => {
+                        const currentIndex = mainCategories.findIndex(c => c.id === activeCategoryId);
+                        const newIndex = mainCategories.findIndex(c => c.id === cat.id);
+                        setDirection(newIndex > currentIndex ? 1 : -1);
+                        setActiveCategoryId(cat.id);
+                      }}
+                      className={`h-2 rounded-full transition-all duration-500 ${isActive
+                        ? 'bg-[#99cc00] w-8'
+                        : 'bg-white/10 hover:bg-white/20 w-2 h-2 opacity-60'
+                        }`}
+                      title={cat.name}
+                    />
+                  );
+                })}
             </div>
           )}
         </div>
       </section>
 
       {/* ─── TABBED PRODUCTS SECTION (Populaires, Promotions, etc.) ─── */}
-      <section className="py-14 bg-white pt-[10px]">
+      <section className="py-14 bg-[#070707] pt-[10px]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           {/* Header & Tabs */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 pb-0 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-0 mb-8">
             <div className="flex items-center gap-10 overflow-x-auto overflow-y-hidden custom-scrollbar py-2">
               {['Populaires', 'Promotions', 'Nouveautés', 'Derniers Ajouts'].map((tab) => {
                 const isActive = activeTab === tab;
@@ -773,13 +849,13 @@ export default function HomePage() {
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`relative pb-5 text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${isActive ? 'text-[#BF1737]' : 'text-slate-500 hover:text-slate-800'
+                    className={`relative pb-5 text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${isActive ? 'text-[#99cc00]' : 'text-slate-400 hover:text-slate-800'
                       }`}
                   >
                     {tab}
                     {isActive && (
-                      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#BF1737]">
-                        <div className="absolute top-[1px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#BF1737]" />
+                      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#99cc00]">
+                        <div className="absolute top-[1px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#99cc00]" />
                       </div>
                     )}
                   </button>
@@ -789,22 +865,22 @@ export default function HomePage() {
 
             {/* Navigation Controls */}
             <div className="flex items-center gap-3 shrink-0 pb-5">
-              <button
-                onClick={() => setFeaturedPage(p => Math.max(1, p - 1))}
-                disabled={featuredPage === 1 || isLoadingFeatured}
-                className={`text-[12px] font-black uppercase tracking-widest transition-colors ${featuredPage === 1 ? 'text-slate-200 cursor-not-allowed' : 'text-slate-400 hover:text-slate-700'
-                  }`}
-              >
-                Précédent
-              </button>
-              <button
-                onClick={() => setFeaturedPage(p => Math.min(featuredTotalPages, p + 1))}
-                disabled={featuredPage === featuredTotalPages || isLoadingFeatured}
-                className={`text-[12px] font-black uppercase tracking-widest transition-colors flex items-center gap-1 ${featuredPage === featuredTotalPages ? 'text-slate-200 cursor-not-allowed' : 'text-slate-400 hover:text-slate-700'
-                  }`}
-              >
-                Suivant <ChevronRight size={14} strokeWidth={3} />
-              </button>
+              {featuredPage > 1 && (
+                <button
+                  onClick={() => scrollToPage(featuredScrollRef, featuredPage - 2)}
+                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors"
+                >
+                  Précédent
+                </button>
+              )}
+              {featuredPage < getDotsCount(featuredScrollRef, featuredProducts.length) && (
+                <button
+                  onClick={() => scrollToPage(featuredScrollRef, featuredPage)}
+                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors flex items-center gap-1"
+                >
+                  Suivant <ChevronRight size={14} strokeWidth={3} />
+                </button>
+              )}
             </div>
           </div>
 
@@ -824,14 +900,14 @@ export default function HomePage() {
 
             {/* Fallbacks if < 6 products exist to show the layout */}
             {Array.from({ length: Math.max(0, 6 - featuredProducts.length) }).map((_, i) => (
-              <div key={`placeholder-${i}`} className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 bg-slate-50/50 border border-slate-200 rounded-2xl p-4 flex flex-col opacity-50 pointer-events-none">
-                <div className="aspect-square w-full mb-4 bg-slate-100 rounded-xl" />
-                <div className="w-3/4 h-4 bg-slate-200 rounded mb-2" />
-                <div className="w-1/2 h-4 bg-slate-200 rounded mb-4" />
-                <div className="w-1/4 h-3 bg-slate-200 rounded mb-4" />
-                <div className="mt-auto pt-3 border-t border-slate-50 flex justify-between">
-                  <div className="w-16 h-5 bg-slate-200 rounded" />
-                  <div className="w-9 h-9 bg-slate-200 rounded-[10px]" />
+              <div key={`placeholder-${i}`} className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col opacity-50 pointer-events-none">
+                <div className="aspect-square w-full mb-4 bg-white/5 rounded-xl" />
+                <div className="w-3/4 h-4 bg-white/5 rounded mb-2" />
+                <div className="w-1/2 h-4 bg-white/5 rounded mb-4" />
+                <div className="w-1/4 h-3 bg-white/5 rounded mb-4" />
+                <div className="mt-auto pt-3 border-t border-white/5 flex justify-between">
+                  <div className="w-16 h-5 bg-white/5 rounded" />
+                  <div className="w-9 h-9 bg-white/5 rounded-[10px]" />
                 </div>
               </div>
             ))}
@@ -842,72 +918,88 @@ export default function HomePage() {
       </section>
 
       {/* ─── BRANDS LOGO MARQUEE ─── */}
-      <section className="pb-12 bg-white">
+      <section className="pb-12 bg-[#070707]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           <div className="flex items-center gap-6 mb-10 overflow-hidden">
-            <div className="h-[1px] flex-1 bg-slate-100" />
+            <div className="h-[1px] flex-1 bg-white/10" />
             <h2 className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-300 whitespace-nowrap">
               Marques Partenaires
             </h2>
-            <div className="h-[1px] flex-1 bg-slate-100" />
+            <div className="h-[1px] flex-1 bg-white/10" />
           </div>
-          <div className="border border-slate-200 rounded-[20px] py-8 px-6 overflow-hidden relative flex items-center bg-white">
-            {/* Fade edges to smooth out the scrolling effect */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none rounded-l-[20px]" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none rounded-r-[20px]" />
+          <div className="border border-white/10 rounded-[20px] py-8 px-6 overflow-hidden relative flex items-center bg-[#111]">
+            {/* Fade edges - reduced width to prevent hiding logos too much */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#111] to-transparent z-10 pointer-events-none rounded-l-[20px]" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#111] to-transparent z-10 pointer-events-none rounded-r-[20px]" />
 
-            {/* Auto-scrolling container */}
-            <div className="flex animate-marquee items-center min-w-full gap-[6rem]">
-              {/* Double the set to create an infinite loop */}
-              {[...Array(3)].map((_, groupIdx) => (
-                <div key={groupIdx} className="flex gap-[6rem] items-center shrink-0">
-                  {brands.length > 0 ? (
-                    brands.map(brand => (
-                      <img
-                        key={`brand-${groupIdx}-${brand.id}`}
-                        src={brand.logoUrl ? (brand.logoUrl.startsWith('http') ? brand.logoUrl : `${process.env.NEXT_PUBLIC_API_URL}${brand.logoUrl}`) : ''}
-                        className="h-14 md:h-[60px] max-w-[160px] object-contain mix-blend-multiply"
-                        alt={brand.name}
-                      />
-                    ))
-                  ) : (
-                    <div className="text-slate-300 font-bold text-xs uppercase tracking-widest">Chargement...</div>
-                  )}
-                </div>
-              ))}
+            {/* Auto-scrolling container - Using exactly 2 sets for perfect -50% loop */}
+            <div className="flex animate-marquee items-center gap-[6rem] whitespace-nowrap">
+              {brands.length > 0 ? (
+                <>
+                  {/* First Set */}
+                  <div className="flex gap-[6rem] items-center shrink-0">
+                    {brands.map(brand => (
+                      <Link 
+                        key={`brand-1-${brand.id}`}
+                        href={`/products?brandId=${brand.id}`}
+                        className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
+                      >
+                        <img
+                          src={brand.logoUrl ? (brand.logoUrl.startsWith('http') ? brand.logoUrl : `${process.env.NEXT_PUBLIC_API_URL}${brand.logoUrl}`) : ''}
+                          className="h-12 md:h-14 max-w-[140px] object-contain"
+                          alt={brand.name}
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  {/* Second Set (Duplicate for seamless loop) */}
+                  <div className="flex gap-[6rem] items-center shrink-0">
+                    {brands.map(brand => (
+                      <Link 
+                        key={`brand-2-${brand.id}`}
+                        href={`/products?brandId=${brand.id}`}
+                        className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
+                      >
+                        <img
+                          src={brand.logoUrl ? (brand.logoUrl.startsWith('http') ? brand.logoUrl : `${process.env.NEXT_PUBLIC_API_URL}${brand.logoUrl}`) : ''}
+                          className="h-12 md:h-14 max-w-[140px] object-contain"
+                          alt={brand.name}
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className="text-slate-300 font-bold text-xs uppercase tracking-widest pl-10">Chargement...</div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── DUAL PROMO BANNERS (REFINED & FULL) ─── */}
-      <section className="pb-24 bg-white">
+      {/* ─── DUAL PROMO BANNERS ─── */}
+      <section className="pb-24 bg-[#070707]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-            {/* Card 1: Sécurité - Industrial Premium */}
-            <Link href="/products?search=curit" className="group relative h-[300px] rounded-2xl overflow-hidden border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+            {/* Card 1: Sécurité */}
+            <Link href="/products" className="group relative h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
               <div className="flex h-full">
-                {/* Image Part - 65% width */}
                 <div className="w-[65%] h-full relative overflow-hidden">
                   <img
-                    src="/banners/premium_security_banner.png"
+                    src="/securite card.png"
                     alt="Sécurité"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
-                  {/* Inner shadow for depth - refined for new image */}
                   <div className="absolute inset-0 shadow-[inset_-100px_0_150px_-50px_rgba(0,0,0,0.9)] z-10" />
-                  {/* Subtle red line accent */}
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#BF1737] to-transparent opacity-60 z-20" />
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#99cc00] to-transparent opacity-60 z-20" />
                 </div>
-                
-                {/* Text Part - 35% width with overlap feel */}
-                <div className="w-[35%] h-full bg-[#0a0a0a] flex flex-col items-start justify-center px-8 relative z-20 border-l border-white/5">
-                  <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#BF1737]/30" />
+                <div className="w-[35%] h-full bg-[#111] flex flex-col items-start justify-center px-8 relative z-20 border-l border-white/5">
+                  <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
                   <div className="space-y-1 mb-8">
                     <div className="flex items-center gap-2 mb-2">
-                       <ShieldCheck size={14} className="text-[#BF1737]" />
-                       <span className="text-[10px] font-black text-[#BF1737] uppercase tracking-[0.3em]">Hardware Pro</span>
+                       <ShieldCheck size={14} className="text-[#99cc00]" />
+                       <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.3em]">Accessoires</span>
                     </div>
                     <h3 className="text-3xl lg:text-4xl font-black text-white leading-[0.85] uppercase italic tracking-tighter">
                       SÉCURITÉ<br />
@@ -915,50 +1007,44 @@ export default function HomePage() {
                     </h3>
                   </div>
                   <p className="text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-8">
-                    Protégez votre espace
+                    Casques & Cadenas
                   </p>
-                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-[#BF1737] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
+                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-[#99cc00] uppercase tracking-[0.25em] border-b-2 border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
                     VOIR LA SÉLECTION <ChevronRight size={14} />
                   </div>
                 </div>
               </div>
             </Link>
 
-            {/* Card 2: Finitions - Industrial Premium */}
-            <Link href="/products?search=peinture" className="group relative h-[300px] rounded-2xl overflow-hidden border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
-              <div className="flex h-full direction-reverse">
-                 {/* Text Part - 40% width */}
-                 <div className="w-[40%] h-full bg-[#0d0d0d] flex flex-col items-end justify-center px-8 relative z-20 border-r border-white/5 text-right">
-                  <div className="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-white/20" />
+            {/* Card 2: Performance */}
+            <Link href="/products" className="group relative h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+              <div className="flex h-full">
+                 <div className="w-[50%] h-full bg-[#111] flex flex-col items-start justify-center px-10 relative z-20 border-r border-white/5 text-left">
+                  <div className="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#070707]/20" />
                   <div className="space-y-1 mb-8">
-                    <div className="flex items-center gap-2 mb-2 justify-end">
-                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Master Finish</span>
-                       <PaintRoller size={14} className="text-slate-400" />
+                    <div className="flex items-center gap-2 mb-2">
+                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">High Power</span>
+                       <Zap size={14} className="text-slate-400" />
                     </div>
-                    <h3 className="text-3xl lg:text-4xl font-black text-white leading-[0.85] uppercase italic tracking-tighter">
-                      FINITIONS<br />
-                      <span className="text-[#BF1737]">PARFAITES</span>
+                    <h3 className="text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
+                      PERFORMANCES<br />
+                      <span className="text-[#99cc00]">ULTIMES</span>
                     </h3>
                   </div>
                   <p className="text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-8">
-                    Rouleaux & Pinceaux Pro
+                    Modèles 2024
                   </p>
-                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#BF1737] pb-1 transform group-hover:-translate-x-2 transition-transform duration-500">
+                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
                     DÉCOUVRIR <ChevronRight size={14} />
                   </div>
                 </div>
-
-                {/* Image Part - 60% width */}
-                <div className="w-[60%] h-full relative overflow-hidden">
+                <div className="w-[50%] h-full relative overflow-hidden">
                   <img
-                    src="/banners/premium_paint_tools_dense_banner.png"
-                    alt="Finitions"
+                    src="/performance.png"
+                    alt="Performance"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
-                  {/* Inner shadow for depth - refined for denser image */}
                   <div className="absolute inset-0 shadow-[inset_100px_0_180px_-40px_rgba(0,0,0,0.95)] z-10" />
-                  {/* Subtle grey line accent */}
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-l from-white/20 to-transparent opacity-40 z-20" />
                 </div>
               </div>
             </Link>
@@ -967,14 +1053,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── INCONTOURNABLES SECTION (HORIZONTAL CAROUSEL) ─── */}
-      <section className="py-16 bg-white mt-[-20px]">
+      {/* ─── INCONTOURNABLES SECTION ─── */}
+      <section className="py-16 bg-[#070707] mt-[-20px]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
-          {/* Header & Tabs */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-gray-200 pb-0 gap-6 mb-4 relative">
-            <h2 className="text-[24px] font-bold text-slate-800 pb-3 relative whitespace-nowrap">
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-0 gap-6 mb-4 relative">
+            <h2 className="text-[24px] font-bold text-white pb-3 relative whitespace-nowrap">
               Incontournables
-              <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#BF1737] z-10" />
+              <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#99cc00] z-10" />
             </h2>
             <div className="flex items-center justify-end flex-wrap gap-x-8 gap-y-2 pb-0">
               {['Derniers Produits', 'Vus Récemment', 'En Promo', 'Meilleures Ventes'].map((tab) => {
@@ -983,23 +1068,42 @@ export default function HomePage() {
                   <button
                     key={tab}
                     onClick={() => setActiveIncontournableTab(tab)}
-                    className={`relative pb-3 text-[14px] whitespace-nowrap transition-colors ${isActive ? 'text-[#BF1737] font-bold' : 'text-slate-500 font-medium hover:text-slate-800'
+                    className={`relative pb-3 text-[14px] whitespace-nowrap transition-colors ${isActive ? 'text-[#99cc00] font-bold' : 'text-slate-400 font-medium hover:text-white'
                       }`}
                   >
                     {tab}
                     {isActive && (
                       <>
-                        <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#BF1737] z-10" />
-                        <div className="absolute left-1/2 -translate-x-1/2 bottom-[-4px] w-[8px] h-[4px] bg-[#BF1737] rounded-b-full z-10" />
+                        <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#99cc00] z-10" />
+                        <div className="absolute left-1/2 -translate-x-1/2 bottom-[-4px] w-[8px] h-[4px] bg-[#99cc00] rounded-b-full z-10" />
                       </>
                     )}
                   </button>
                 );
               })}
             </div>
+
+            {/* Navigation Controls */}
+            <div className="flex items-center gap-3 shrink-0 pb-3">
+              {incontournablePage > 1 && (
+                <button
+                  onClick={() => scrollToPage(incontournableScrollRef, incontournablePage - 2)}
+                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors"
+                >
+                  Précédent
+                </button>
+              )}
+              {incontournablePage < getDotsCount(incontournableScrollRef, incontournableProducts.length) && (
+                <button
+                  onClick={() => scrollToPage(incontournableScrollRef, incontournablePage)}
+                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors flex items-center gap-1"
+                >
+                  Suivant <ChevronRight size={14} strokeWidth={3} />
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Carousel Grid */}
           <div className="relative">
             <div
               ref={incontournableScrollRef}
@@ -1019,54 +1123,8 @@ export default function HomePage() {
               )}
             </div>
           </div>
-
-          {/* Pagination Indicators Removed */}
         </div>
       </section>
-
-      {/* ─── PROMO BANNERS / TRENDING ─── */}
-      <section className="py-12 bg-white overflow-hidden">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.98, y: 30 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mx-auto max-w-[1580px] px-6 lg:px-10"
-        >
-          <Link href="/products?search=dewalt" className="group relative block w-full h-[220px] md:h-[280px] rounded-[12px] overflow-hidden hover:shadow-2xl transition-all duration-700 border border-slate-200/50">
-            {/* Background Light Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-white to-slate-50 z-0" />
-
-            {/* Right Side Image (Faded to the left) */}
-            <div className="absolute right-0 top-0 h-full w-[80%] z-10 flex justify-end" style={{ maskImage: 'linear-gradient(to right, transparent, black 30%)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 30%)' }}>
-              <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80" alt="DeWalt Tools" className="w-[120%] h-full object-cover object-center group-hover:scale-105 transition-transform duration-[3s] mix-blend-multiply opacity-80" />
-            </div>
-
-            {/* Left Info Content */}
-            <div className="absolute inset-0 z-20 flex flex-col justify-center px-10 md:px-24 w-full md:w-[65%] gap-2 md:gap-4">
-              <div className="absolute top-8 left-10 md:left-24 bg-[#1a1a1a] w-[42px] h-[52px] rounded-t-full rounded-b-xl flex items-center justify-center shadow-lg">
-                <ShieldCheck className="text-white" size={24} strokeWidth={1.5} />
-                {/* Small green check circle */}
-                <div className="absolute -top-1.5 -right-1.5 bg-[#0bc241] rounded-full w-[22px] h-[22px] flex items-center justify-center border-2 border-[#ececec]">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-              </div>
-
-              <div className="pt-8 md:pt-10">
-                <h2 className="text-[22px] md:text-[32px] lg:text-[40px] font-medium tracking-[0.2em] text-[#1a1a1a] leading-[1.3] uppercase whitespace-nowrap">
-                  OUTILLAGE DEWALT <br />
-                  <span className="font-medium text-[#1a1a1a]">PROFESSIONNEL</span>
-                </h2>
-                <p className="text-[13px] md:text-[18px] text-slate-700 font-medium tracking-wide mt-2">
-                  Puissance et performance sur chantier
-                </p>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
-      </section>
-
-
 
       {/* ─── SPECIAL OFFER SECTION ─── */}
       <motion.section 
@@ -1078,26 +1136,26 @@ export default function HomePage() {
       >
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent z-10" />
-          <img className="w-full h-full object-cover opacity-40" src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80" alt="Special Offer" />
+          <img className="w-full h-full object-cover opacity-40" src="/livraison.png" alt="Special Offer" />
         </div>
 
         <div className="container px-8 md:px-16 lg:px-24 relative z-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-20 py-12">
           <div className="flex-1 space-y-6 text-center lg:text-left">
             <div className="flex items-center gap-3 justify-center lg:justify-start">
-              <div className="w-8 h-[2px] bg-[#BF1737]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#BF1737]">Offre Spéciale</span>
+              <div className="w-8 h-[2px] bg-[#99cc00]" />
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#99cc00]">Offre Spéciale</span>
             </div>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black leading-[0.9] tracking-tighter uppercase italic">
               LIVRAISON <br />
-              <span className="text-[#BF1737]">GRATUITE</span> <br />
-              <span className="text-outline text-white/20">DÈS 299 MAD</span>
+              <span className="text-[#99cc00]">GRATUITE</span> <br />
+              <span className="text-outline text-white/20">PARTOUT AU MAROC</span>
             </h2>
             <p className="text-white/60 text-xs md:text-sm max-w-md leading-relaxed font-medium">
-              Profitez de la livraison offerte sur toutes vos commandes supérieures à 299 MAD partout au Maroc. Commandez maintenant !
+              Profitez de la livraison offerte sur toutes vos commandes de trottinettes électriques.
             </p>
-            <button className="px-8 py-4 bg-[#BF1737] hover:bg-[#A3142F] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-[#BF1737]/20 transition-all flex items-center gap-3 group mx-auto lg:mx-0">
+            <button className="px-8 py-4 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-[#99cc00]/20 transition-all flex items-center gap-3 group mx-auto lg:mx-0">
               COMMANDER MAINTENANT
-              <div className="w-2 h-2 rounded-full bg-white opacity-40 group-hover:scale-150 transition-all" />
+              <div className="w-2 h-2 rounded-full bg-black opacity-40 group-hover:scale-150 transition-all" />
             </button>
           </div>
 
@@ -1105,7 +1163,7 @@ export default function HomePage() {
             {[
               { title: 'Livraison Express', desc: 'Casablanca & environs en 24h' },
               { title: 'National 2-5 Jours', desc: 'Toutes les villes du Maroc' },
-              { title: 'Emballage Soigné', desc: 'Produits protégés & sécurisés' },
+              { title: 'SAV Premium', desc: 'Maintenance & pièces détachées' },
             ].map((item, idx) => (
               <div key={idx} className="flex flex-col p-5 border border-white/5 rounded-2xl bg-white/5 backdrop-blur-md hover:bg-white/10 transition-colors cursor-default">
                 <h4 className="text-white font-black text-xs uppercase tracking-tight">{item.title}</h4>
@@ -1116,8 +1174,8 @@ export default function HomePage() {
         </div>
       </motion.section>
 
-      {/* ─── TESTIMONIALS SECTION (ILS NOUS FONT CONFIANCE) ─── */}
-      <section className="py-20 bg-white overflow-hidden">
+      {/* ─── TESTIMONIALS SECTION ─── */}
+      <section className="py-20 bg-[#070707] overflow-hidden">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -1127,12 +1185,12 @@ export default function HomePage() {
             className="text-center mb-12 space-y-4"
           >
             <div className="flex items-center gap-4 justify-center">
-              <div className="w-10 h-[2px] bg-[#BF1737]" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#BF1737]">TÉMOIGNAGES</span>
-              <div className="w-10 h-[2px] bg-[#BF1737]" />
+              <div className="w-10 h-[2px] bg-[#99cc00]" />
+              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">TÉMOIGNAGES</span>
+              <div className="w-10 h-[2px] bg-[#99cc00]" />
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase whitespace-nowrap">
-              ILS NOUS FONT <span className="text-[#BF1737]">CONFIANCE</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase whitespace-nowrap">
+              ILS NOUS FONT <span className="text-[#99cc00]">CONFIANCE</span>
             </h2>
             <p className="text-slate-400 text-sm font-medium tracking-wide">
               Plus de 5000 clients satisfaits à travers tout le Maroc
@@ -1140,99 +1198,84 @@ export default function HomePage() {
           </motion.div>
 
           <div className="max-w-4xl mx-auto">
-            {/* Active Testimonial Card */}
-            <div className="bg-[#fdfdfd] border border-slate-100 rounded-[30px] p-8 md:p-12 shadow-2xl shadow-slate-200/50 relative overflow-hidden group min-h-[380px] flex flex-col justify-center transition-all duration-500">
-              {/* Quote Icon Background */}
+            <div className="bg-[#111] border border-white/5 rounded-[30px] p-8 md:p-12 shadow-2xl shadow-black/50 relative overflow-hidden group min-h-[380px] flex flex-col justify-center transition-all duration-500">
               <div className="absolute top-10 right-10 opacity-[0.03] group-hover:scale-110 transition-transform duration-700 pointer-events-none">
-                <Quote size={120} className="text-[#BF1737] fill-[#BF1737]" />
+                <Quote size={120} className="text-[#99cc00]" />
               </div>
 
-              <div key={activeTestimonial} className="relative z-10 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#BF1737]/60">
-                  {TESTIMONIALS[activeTestimonial].date}
-                </span>
+              {testimonials.length > 0 && (
+                <div key={activeTestimonial} className="relative z-10 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#99cc00]/60">
+                    {testimonials[activeTestimonial]?.date}
+                  </span>
 
-                <p className="text-[18px] md:text-[22px] font-medium text-slate-700 leading-relaxed italic">
-                  "{TESTIMONIALS[activeTestimonial].content}"
-                </p>
+                  <p className="text-[18px] md:text-[22px] font-medium text-slate-300 leading-relaxed italic">
+                    "{testimonials[activeTestimonial]?.content}"
+                  </p>
 
-                <div className="flex items-center justify-between gap-6 flex-wrap pt-6 border-t border-slate-100">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-[#BF1737] text-white flex items-center justify-center font-bold text-lg shadow-lg shadow-[#BF1737]/20">
-                      {TESTIMONIALS[activeTestimonial].initial}
+                  <div className="flex items-center justify-between gap-6 flex-wrap pt-6 border-t border-white/5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-full bg-[#99cc00] text-black flex items-center justify-center font-bold text-lg shadow-lg shadow-[#99cc00]/20">
+                        {testimonials[activeTestimonial]?.initial}
+                      </div>
+                      <div>
+                        <h4 className="text-white font-bold text-lg leading-none">{testimonials[activeTestimonial]?.name}</h4>
+                        <p className="text-slate-400 text-xs font-medium mt-1">{testimonials[activeTestimonial]?.role}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-slate-900 font-bold text-lg leading-none">{TESTIMONIALS[activeTestimonial].name}</h4>
-                      <p className="text-slate-400 text-xs font-medium mt-1">{TESTIMONIALS[activeTestimonial].role}</p>
-                    </div>
-                  </div>
 
-                  <div className="px-4 py-2 bg-[#BF1737]/5 rounded-full border border-[#BF1737]/10">
-                    <span className="text-[10px] font-black text-[#BF1737] uppercase tracking-widest">{TESTIMONIALS[activeTestimonial].tag}</span>
+                    <div className="px-4 py-2 bg-[#99cc00]/5 rounded-full border border-[#99cc00]/10">
+                      <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-widest">{testimonials[activeTestimonial]?.tag}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
-            {/* Testimonial Avatars Navigation */}
             <div className="flex items-center justify-center gap-4 mt-10">
-              {TESTIMONIALS.map((user, i) => (
+              {testimonials.map((user, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
                   className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 ${activeTestimonial === i
-                    ? 'bg-[#BF1737] text-white scale-110 shadow-xl shadow-[#BF1737]/20 translate-y-[-4px]'
-                    : 'bg-white border border-slate-100 text-slate-400 hover:border-[#BF1737]/30 hover:text-[#BF1737] hover:translate-y-[-2px]'
+                    ? 'bg-[#99cc00] text-black scale-110 shadow-xl shadow-[#99cc00]/20 translate-y-[-4px]'
+                    : 'bg-[#111] border border-white/10 text-slate-400 hover:border-[#99cc00]/30 hover:text-[#99cc00] hover:translate-y-[-2px]'
                     }`}
                 >
                   {user.initial}
                 </button>
               ))}
             </div>
-
-            {/* Trust Metrics */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16">
-              {[
-                { val: '5000+', label: 'Clients satisfaits' },
-                { val: '4.9/5', label: 'Note moyenne' },
-                { val: '98%', label: 'Recommanderaient' },
-              ].map((stat, i) => (
-                <div key={i} className="text-center group">
-                  <h3 className="text-4xl font-black text-slate-900 mb-2 group-hover:text-[#BF1737] transition-colors">{stat.val}</h3>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">{stat.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ─── WHY CHOOSE US / COMMITMENTS ─── */}
-      <section className="py-24 bg-white">
+      {/* ─── WHY CHOOSE US ─── */}
+      <section className="py-24 bg-[#070707]">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center">
           <div className="space-y-4 mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <div className="w-10 h-[2px] bg-[#BF1737]" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#BF1737]">Pourquoi nous choisir</span>
-              <div className="w-10 h-[2px] bg-[#BF1737]" />
+              <div className="w-10 h-[2px] bg-[#99cc00]" />
+              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">Pourquoi nous choisir</span>
+              <div className="w-10 h-[2px] bg-[#99cc00]" />
             </div>
-            <h2 className="text-5xl font-bold text-slate-900 leading-tight">Nos Engagements</h2>
+            <h2 className="text-5xl font-bold text-white leading-tight">Nos Engagements</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
               { title: 'Livraison Express', desc: '24-48h sur Casablanca, 2-5 jours partout au Maroc.', num: '01' },
-              { title: 'Qualité Certifiée', desc: 'Produits conformes aux normes EN/ISO. Garantie constructeur.', num: '02' },
-              { title: 'Prix Grossiste', desc: 'Tarifs imbattables et remises sur volume.', num: '03' },
-              { title: 'Support Professionnel', desc: 'Équipe dédiée disponible pour conseils et commandes.', num: '04' }
+              { title: 'Qualité Certifiée', desc: 'Produits testés et garantis aux normes internationales.', num: '02' },
+              { title: 'Meilleurs Prix', desc: 'Le meilleur rapport qualité-prix du marché marocain.', num: '03' },
+              { title: 'Support Premium', desc: 'Une équipe d\'experts pour vous accompagner 7j/7.', num: '04' }
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="group bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#BF1737]/20 hover:shadow-2xl hover:shadow-[#BF1737]/5 transition-all duration-500 text-left relative overflow-hidden"
+                className="group bg-[#111] p-8 rounded-3xl border border-white/5 hover:border-[#99cc00]/20 hover:shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-500 text-left relative overflow-hidden"
               >
-                <span className="absolute top-4 right-6 text-6xl font-black text-[#BF1737]/10 transition-colors group-hover:text-[#BF1737]/20">{item.num}</span>
-                <div className="w-12 h-1 bg-[#BF1737]/10 group-hover:w-20 group-hover:bg-[#BF1737] transition-all duration-500 mb-6 rounded-full" />
-                <h3 className="text-slate-900 font-bold text-lg mb-3 leading-tight group-hover:text-[#BF1737] transition-colors">{item.title}</h3>
+                <span className="absolute top-4 right-6 text-6xl font-black text-[#99cc00]/10 transition-colors group-hover:text-[#99cc00]/20">{item.num}</span>
+                <div className="w-12 h-1 bg-[#99cc00]/10 group-hover:w-20 group-hover:bg-[#99cc00] transition-all duration-500 mb-6 rounded-full" />
+                <h3 className="text-white font-bold text-lg mb-3 leading-tight group-hover:text-[#99cc00] transition-colors">{item.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}

@@ -20,6 +20,7 @@ export default function AdminSettingsPage() {
         phoneNumber: '',
         address: '',
         logoUrl: null,
+        workingHours: '',
         description: '',
         updatedAt: ''
     });
@@ -183,6 +184,17 @@ export default function AdminSettingsPage() {
                                     onChange={(e) => setSettings({ ...settings, description: e.target.value })}
                                     rows={4}
                                     placeholder="Enter a brief description of your store for the footer..."
+                                    className="w-full p-4 rounded-xl bg-white border border-slate-200 text-[14px] font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all resize-none"
+                                />
+                            </div>
+
+                            <div className="space-y-2 pt-2">
+                                <label className="text-[13px] font-bold text-slate-600">Working Hours</label>
+                                <textarea
+                                    value={settings.workingHours || ''}
+                                    onChange={(e) => setSettings({ ...settings, workingHours: e.target.value })}
+                                    rows={2}
+                                    placeholder="Ex: Lun – Sam : 9h00 – 20h00, Dimanche : Fermé"
                                     className="w-full p-4 rounded-xl bg-white border border-slate-200 text-[14px] font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all resize-none"
                                 />
                             </div>

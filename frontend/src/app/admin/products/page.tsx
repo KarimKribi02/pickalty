@@ -57,6 +57,7 @@ export default function AdminProductsPage() {
     imageUrls: [] as string[],
     tags: [] as string[],
     description: '',
+    isFeatured: false,
   });
   const [currentTag, setCurrentTag] = useState('');
   const [categories, setCategories] = useState<Category[]>([]);
@@ -134,7 +135,7 @@ export default function AdminProductsPage() {
 
       setIsModalOpen(false);
       setEditingProduct(null);
-      setNewProduct({ name: '', sku: '', price: '', oldPrice: '', stock: '', categoryId: '', brandId: '', imageUrl: '', imageUrls: [], tags: [], description: '' });
+      setNewProduct({ name: '', sku: '', price: '', oldPrice: '', stock: '', categoryId: '', brandId: '', imageUrl: '', imageUrls: [], tags: [], description: '', isFeatured: false });
       setCurrentTag('');
       loadData(); // Refresh list
     } catch (err) {
@@ -152,12 +153,13 @@ export default function AdminProductsPage() {
       price: product.price.toString(),
       oldPrice: product.oldPrice ? product.oldPrice.toString() : '',
       stock: product.stock.toString(),
-      categoryId: product.categoryId || '',
-      brandId: product.brandId || '',
+      categoryId: product.categoryId || product.category?.id || '',
+      brandId: product.brandId || product.brand?.id || '',
       imageUrl: product.imageUrl || '',
       imageUrls: product.imageUrls || [],
       tags: product.tags || [],
       description: product.description || '',
+      isFeatured: product.isFeatured || false,
     });
     setIsModalOpen(true);
   };
@@ -235,7 +237,7 @@ export default function AdminProductsPage() {
           <button
             onClick={() => {
               setEditingProduct(null);
-              setNewProduct({ name: '', sku: '', price: '', oldPrice: '', stock: '', categoryId: '', brandId: '', imageUrl: '', imageUrls: [], tags: [], description: '' });
+              setNewProduct({ name: '', sku: '', price: '', oldPrice: '', stock: '', categoryId: '', brandId: '', imageUrl: '', imageUrls: [], tags: [], description: '', isFeatured: false });
               setCurrentTag('');
               setIsModalOpen(true);
             }}
@@ -297,7 +299,8 @@ export default function AdminProductsPage() {
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Tags</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Price</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Stock Status</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Stock</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Hero</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
@@ -311,12 +314,13 @@ export default function AdminProductsPage() {
                     <td className="px-6 py-4"><Skeleton className="h-4 w-24" /></td>
                     <td className="px-6 py-4"><Skeleton className="h-4 w-16" /></td>
                     <td className="px-6 py-4"><Skeleton className="h-4 w-32" /></td>
+                    <td className="px-6 py-4"><Skeleton className="h-4 w-16" /></td>
                     <td className="px-6 py-4"><Skeleton className="h-4 w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : products.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={8} className="px-6 py-12 text-center text-slate-500">
                     <span className="material-symbols-outlined text-4xl mb-2 block">inventory_2</span>
                     <p>No products found. Add products to the database to see them here.</p>
                   </td>
@@ -373,6 +377,33 @@ export default function AdminProductsPage() {
                     <td className="px-6 py-4">
                       <StockBar stock={product.stock} />
                     </td>
+                    <td className="px-6 py-4 text-center">
+                      <button
+                        onClick={async () => {
+                          try {
+                            await api.updateProduct(product.id, { isFeatured: !product.isFeatured });
+                            showToast(`Produit ${!product.isFeatured ? 'ajouté au' : 'retiré du'} Hero`, 'success');
+                            loadData();
+                          } catch (err) {
+                            showToast('Erreur lors de la mise à jour', 'error');
+                          }
+                        }}
+                        className={`size-8 inline-flex items-center justify-center rounded-full transition-all shadow-sm ${
+                          product.isFeatured 
+                            ? 'bg-[#99cc00] text-black hover:bg-[#88bb00] shadow-[#99cc00]/20' 
+                            : 'bg-slate-100 text-slate-300 hover:text-slate-400 hover:bg-slate-200'
+                        }`}
+                        title={product.isFeatured ? 'Retirer du Hero' : 'Mettre en Hero'}
+                      >
+                        <span 
+                          className="material-symbols-outlined text-[18px]"
+                          style={{ fontVariationSettings: product.isFeatured ? "'FILL' 1" : "'FILL' 0" }}
+                        >
+                          star
+                        </span>
+                      </button>
+                    </td>
+
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button
@@ -517,8 +548,22 @@ export default function AdminProductsPage() {
                       placeholder="0"
                     />
                   </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Category</label>
+                  <div className="col-span-2">
+                    <label className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition-all">
+                      <input
+                        type="checkbox"
+                        checked={newProduct.isFeatured}
+                        onChange={(e) => setNewProduct({ ...newProduct, isFeatured: e.target.checked })}
+                        className="size-5 accent-[#99cc00] cursor-pointer"
+                      />
+                      <div>
+                        <span className="block text-sm font-bold text-slate-900 uppercase tracking-tight">Afficher dans le Hero (Accueil)</span>
+                        <p className="text-[11px] text-slate-500 italic">Si activé, ce produit apparaîtra dans le carrousel principal de la page d&apos;accueil.</p>
+                      </div>
+                    </label>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Category</label>
                   <select
                     required
                     value={newProduct.categoryId}

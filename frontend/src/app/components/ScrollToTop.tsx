@@ -52,7 +52,7 @@ export default function ScrollToTop() {
             className="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[100] group outline-none transition-all duration-300 transform hover:scale-110 active:scale-95"
             aria-label="Scroll to top"
         >
-            <div className="relative flex items-center justify-center w-14 h-14 bg-white rounded-full shadow-lg hover:shadow-xl transition-shadow bg-opacity-90 backdrop-blur-sm">
+            <div className="relative flex items-center justify-center w-14 h-14 bg-[#111] border border-white/10 rounded-full shadow-2xl hover:shadow-[#99cc00]/10 transition-all backdrop-blur-xl">
                 <svg
                     height={radius * 2}
                     width={radius * 2}
@@ -60,7 +60,7 @@ export default function ScrollToTop() {
                 >
                     {/* Background circle */}
                     <circle
-                        stroke="#f1f5f9" // slate-100
+                        stroke="rgba(255,255,255,0.05)"
                         fill="transparent"
                         strokeWidth={strokeWidth}
                         r={normalizedRadius}
@@ -69,7 +69,7 @@ export default function ScrollToTop() {
                     />
                     {/* Progress circle */}
                     <circle
-                        stroke="#BF1737"
+                        stroke="#99cc00"
                         fill="transparent"
                         strokeWidth={strokeWidth}
                         strokeDasharray={circumference + ' ' + circumference}
@@ -83,7 +83,7 @@ export default function ScrollToTop() {
                 </svg>
                 
                 <ArrowUp 
-                    className="w-5 h-5 text-[#BF1737] relative z-10 transition-transform duration-300 group-hover:-translate-y-1" 
+                    className="w-5 h-5 text-[#99cc00] relative z-10 transition-transform duration-300 group-hover:-translate-y-1" 
                     strokeWidth={2.5}
                 />
             </div>

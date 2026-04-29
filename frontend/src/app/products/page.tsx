@@ -43,15 +43,15 @@ function CategoryTreeItem({
         <button
           onClick={handleToggle}
           className={`flex-1 flex items-center gap-3 py-2 text-[15px] transition-all text-left ${isSelected
-            ? 'font-bold text-[#BF1737]'
-            : 'font-normal text-slate-500 hover:text-slate-900 focus:text-[#BF1737]'
+            ? 'font-black text-[#99cc00] italic'
+            : 'font-medium text-slate-500 hover:text-white focus:text-[#99cc00]'
             }`}
           style={{ paddingLeft: `${level * 20}px` }}
         >
-          <span className={`transition-colors flex items-center justify-center shrink-0 ${isSelected ? 'text-[#BF1737]' : 'text-slate-400 group-hover:text-slate-600'}`}>
+          <span className={`transition-colors flex items-center justify-center shrink-0 ${isSelected ? 'text-[#99cc00]' : 'text-white/20 group-hover:text-white/40'}`}>
             {hasChildren && isOpen ? <ChevronDown size={14} strokeWidth={2.5} /> : <ChevronRight size={14} strokeWidth={2.5} />}
           </span>
-          <span className="truncate">{category.name}</span>
+          <span className="truncate uppercase tracking-wider text-[13px]">{category.name}</span>
         </button>
       </div>
 
@@ -141,8 +141,8 @@ function ProductListingContent() {
 
   // Load Categories & Brands
   useEffect(() => {
-    api.getCategories(true).then(setCategories).catch(console.error);
-    api.getActiveBrands().then(setBrands).catch(console.error);
+    api.getCategoriesWithProducts().then(setCategories).catch(console.error);
+    api.getBrandsWithProducts().then(setBrands).catch(console.error);
   }, []);
 
   // Load Products
@@ -167,8 +167,8 @@ function ProductListingContent() {
       setTotal(res.total);
       setTotalPages(res.totalPages || Math.ceil(res.total / limit));
 
-      // Fetch categories with products count logic (handled via caching in a real app, but fetched here)
-      const cachedCategories = await api.getCategories(true);
+      // Fetch categories with products count logic
+      const cachedCategories = await api.getCategoriesWithProducts();
       setCategories(cachedCategories);
 
     } catch (err) {
@@ -216,9 +216,9 @@ function ProductListingContent() {
         <button
           key={i}
           onClick={() => setPage(i)}
-          className={`flex h-10 w-10 items-center justify-center rounded-xl text-[14px] font-bold shadow-sm transition-colors ${page === i
-            ? 'bg-[#BF1737] text-white shadow-[#BF1737]/20'
-            : 'bg-white text-slate-600 hover:bg-slate-50'
+          className={`flex h-10 w-10 items-center justify-center rounded-xl text-[14px] font-black shadow-sm transition-all ${page === i
+            ? 'bg-[#99cc00] text-black shadow-[#99cc00]/20 scale-110'
+            : 'bg-[#111] text-slate-500 hover:text-white hover:bg-white/10'
             }`}
         >
           {i}
@@ -231,15 +231,15 @@ function ProductListingContent() {
         <button
           onClick={() => setPage(p => Math.max(1, p - 1))}
           disabled={page === 1}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors disabled:opacity-50 shadow-sm"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors disabled:opacity-30 shadow-sm"
         >
-          <span className="material-symbols-outlined text-[18px] text-slate-600">chevron_left</span>
+          <span className="material-symbols-outlined text-[18px] text-white">chevron_left</span>
         </button>
 
         {start > 1 && (
           <>
-            <button onClick={() => setPage(1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[14px] font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">1</button>
-            {start > 2 && <span className="flex h-10 w-6 items-center justify-center text-slate-400 font-bold">...</span>}
+            <button onClick={() => setPage(1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-500 hover:text-white transition-colors shadow-sm">1</button>
+            {start > 2 && <span className="flex h-10 w-6 items-center justify-center text-slate-600 font-bold">...</span>}
           </>
         )}
 
@@ -247,40 +247,40 @@ function ProductListingContent() {
 
         {end < totalPages && (
           <>
-            {end < totalPages - 1 && <span className="flex h-10 w-6 items-center justify-center text-slate-400 font-bold">...</span>}
-            <button onClick={() => setPage(totalPages)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[14px] font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">{totalPages}</button>
+            {end < totalPages - 1 && <span className="flex h-10 w-6 items-center justify-center text-slate-600 font-bold">...</span>}
+            <button onClick={() => setPage(totalPages)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-500 hover:text-white transition-colors shadow-sm">{totalPages}</button>
           </>
         )}
 
         <button
           onClick={() => setPage(p => Math.min(totalPages, p + 1))}
           disabled={page === totalPages}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors disabled:opacity-50 shadow-sm"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors disabled:opacity-30 shadow-sm"
         >
-          <span className="material-symbols-outlined text-[18px] text-slate-600">chevron_right</span>
+          <span className="material-symbols-outlined text-[18px] text-white">chevron_right</span>
         </button>
       </nav>
     );
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-white font-sans text-slate-900 selection:bg-[#BF1737]/20 selection:text-slate-900">
+    <div className="flex-1 flex flex-col bg-[#070707] font-sans text-white selection:bg-[#99cc00]/20 selection:text-white">
 
       {/* Mobile Sticky Filter Bar - Visible only on mobile/tablet */}
-      <div className="xl:hidden sticky top-[115px] sm:top-[135px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 py-3 px-4 shadow-sm">
+      <div className="xl:hidden sticky top-[115px] sm:top-[135px] z-30 bg-[#070707]/95 backdrop-blur-md border-b border-white/5 py-3 px-4 shadow-sm">
         <div className="flex items-center gap-3">
           <button 
             onClick={() => setIsSidebarOpen(true)}
-            className="flex-1 flex items-center justify-center gap-2 h-11 bg-[#F8F9FA] border border-slate-200 rounded-xl text-[13px] font-bold text-slate-700 hover:border-[#BF1737] transition-all"
+            className="flex-1 flex items-center justify-center gap-2 h-11 bg-white/5 border border-white/10 rounded-xl text-[13px] font-bold text-white hover:border-[#99cc00] transition-all"
           >
-            <Filter size={18} className="text-[#BF1737]" />
+            <Filter size={18} className="text-[#99cc00]" />
             Filtrer
           </button>
           
           <div className="flex-1 relative">
             <button 
                 onClick={() => setIsSortOpen(!isSortOpen)}
-                className="w-full flex items-center justify-center gap-2 h-11 bg-[#F8F9FA] border border-slate-200 rounded-xl text-[13px] font-bold text-slate-700 hover:border-[#BF1737] transition-all"
+                className="w-full flex items-center justify-center gap-2 h-11 bg-white/5 border border-white/10 rounded-xl text-[13px] font-bold text-white hover:border-[#99cc00] transition-all"
             >
                 <ArrowUpDown size={18} className="text-slate-400" />
                 <span>{
@@ -290,7 +290,7 @@ function ProductListingContent() {
                 }</span>
             </button>
             {isSortOpen && (
-              <div className="absolute top-[calc(100%+12px)] left-0 right-0 z-[100] bg-white rounded-xl shadow-lg border border-slate-100 py-2 animate-in fade-in slide-in-from-top-2">
+              <div className="absolute top-[calc(100%+12px)] left-0 right-0 z-[100] bg-[#111] rounded-xl shadow-lg border border-white/10 py-2 animate-in fade-in slide-in-from-top-2">
                 {[
                   { label: 'Derniers', value: 'newest' },
                   { label: 'Prix : décroissant', value: 'priceDesc' },
@@ -302,7 +302,7 @@ function ProductListingContent() {
                       setSort(option.value);
                       setIsSortOpen(false);
                     }}
-                    className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-slate-50 ${sort === option.value ? 'text-[#BF1737] bg-slate-50/50' : 'text-slate-600'}`}
+                    className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-white/5 ${sort === option.value ? 'text-[#99cc00] bg-white/10' : 'text-slate-400'}`}
                   >
                     {option.label}
                   </button>
@@ -322,12 +322,12 @@ function ProductListingContent() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className={`
-            fixed inset-0 z-[150] bg-white transition-transform duration-300 xl:relative xl:z-0 xl:translate-x-0 xl:w-[260px] xl:shrink-0 xl:block xl:sticky xl:top-[120px] xl:h-fit
+            fixed inset-0 z-[150] bg-[#070707] transition-transform duration-300 xl:relative xl:z-0 xl:translate-x-0 xl:w-[260px] xl:shrink-0 xl:block xl:sticky xl:top-[120px] xl:h-fit
             ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'}
             overflow-y-auto xl:overflow-visible custom-scrollbar
           `}>
             {/* Mobile Sidebar Header */}
-            <div className="xl:hidden flex items-center justify-between p-5 border-b border-slate-100 bg-[#BF1737] text-white">
+            <div className="xl:hidden flex items-center justify-between p-5 border-b border-white/5 bg-[#99cc00] text-black">
                 <div className="flex items-center gap-2">
                     <Sliders size={20} />
                     <span className="text-[17px] font-black uppercase tracking-widest">Filtres</span>
@@ -341,18 +341,18 @@ function ProductListingContent() {
               {/* Categories */}
               <div>
                 <div className="mb-6">
-                  <h3 className="text-[20px] font-bold text-[#1D1D1D] mb-3 font-display">Parcourir les catégories</h3>
-                  <div className="h-[1px] w-full bg-slate-100 relative">
-                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#BF1737]"></div>
+                  <h3 className="text-[20px] font-bold text-white mb-3 font-display">Parcourir les catégories</h3>
+                  <div className="h-[1px] w-full bg-white/5 relative">
+                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
                 <div className="max-h-[400px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
                   <div className="space-y-1">
                     <button
                       onClick={() => setCategoryId(null)}
-                      className={`w-full flex items-center gap-2 py-2 text-[16px] transition-colors ${categoryId === null ? 'font-bold text-[#BF1737]' : 'font-medium text-slate-600 hover:text-slate-900'}`}
+                      className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${categoryId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
                     >
-                      <span className={`material-symbols-outlined text-[18px] ${categoryId === null ? 'text-[#BF1737]' : 'text-slate-400'}`}>grid_view</span> Tous les produits
+                      <span className={`material-symbols-outlined text-[18px] ${categoryId === null ? 'text-[#99cc00]' : 'text-white/20'}`}>grid_view</span> Tous les produits
                     </button>
                     {categoryTree.map(cat => (
                       <CategoryTreeItem
@@ -369,16 +369,16 @@ function ProductListingContent() {
               {/* Brands Filter */}
               <div>
                 <div className="mb-6 mt-10">
-                  <h3 className="text-[20px] font-bold text-[#1D1D1D] mb-3 font-display">Marques</h3>
-                  <div className="h-[1px] w-full bg-slate-100 relative">
-                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#BF1737]"></div>
+                  <h3 className="text-[20px] font-bold text-white mb-3 font-display">Marques</h3>
+                  <div className="h-[1px] w-full bg-white/5 relative">
+                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
                 <div className="h-[200px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
                   <div className="space-y-1">
                     <button
                       onClick={() => setBrandId(null)}
-                      className={`w-full flex items-center gap-2 py-2 text-[16px] transition-colors ${brandId === null ? 'font-bold text-[#BF1737]' : 'font-medium text-slate-600 hover:text-slate-900'}`}
+                      className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
                     >
                       Toutes les marques
                     </button>
@@ -386,7 +386,7 @@ function ProductListingContent() {
                       <button
                         key={brand.id}
                         onClick={() => setBrandId(brand.id)}
-                        className={`w-full flex items-center gap-2 py-2 text-[16px] transition-colors ${brandId === brand.id ? 'font-bold text-[#BF1737]' : 'font-medium text-slate-600 hover:text-slate-900'}`}
+                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === brand.id ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
                       >
                         {brand.name}
                       </button>
@@ -398,14 +398,14 @@ function ProductListingContent() {
               {/* Filters / Price Range */}
               <div>
                 <div className="mb-8">
-                  <h3 className="text-[20px] font-bold text-[#1D1D1D] mb-3 font-display">Filtres</h3>
-                  <div className="h-[1px] w-full bg-slate-100 relative">
-                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#BF1737]"></div>
+                  <h3 className="text-[20px] font-bold text-white mb-3 font-display">Filtres</h3>
+                  <div className="h-[1px] w-full bg-white/5 relative">
+                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
 
                 <div className="px-1">
-                  <h4 className="text-[17px] font-bold text-[#1D1D1D] mb-5 font-display">Prix</h4>
+                  <h4 className="text-[17px] font-bold text-white mb-5 font-display">Prix</h4>
 
                   <div className="flex items-center gap-3 mb-8">
                     <div className="relative flex-1">
@@ -413,23 +413,23 @@ function ProductListingContent() {
                         type="text"
                         value={minPrice?.toLocaleString() || '0'}
                         onChange={(e) => setMinPrice(Number(e.target.value.replace(/\D/g, '')))}
-                        className="w-full h-12 rounded-xl border border-slate-200 bg-white text-center text-[15px] font-medium text-slate-900 outline-none focus:border-[#BF1737] transition-colors"
+                        className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
                       />
                     </div>
-                    <span className="text-slate-400 font-bold">—</span>
+                    <span className="text-white/20 font-black">—</span>
                     <div className="relative flex-1">
                       <input
                         type="text"
                         value={maxPrice?.toLocaleString() || '1000'}
                         onChange={(e) => setMaxPrice(Number(e.target.value.replace(/\D/g, '')))}
-                        className="w-full h-12 rounded-xl border border-slate-200 bg-white text-center text-[15px] font-medium text-slate-900 outline-none focus:border-[#BF1737] transition-colors"
+                        className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="relative h-1 w-full bg-slate-200 rounded-full">
+                  <div className="relative h-1 w-full bg-white/5 rounded-full">
                     <div
-                      className="absolute h-full bg-[#BF1737] rounded-full"
+                      className="absolute h-full bg-[#99cc00] rounded-full"
                       style={{
                         left: `${((minPrice || 0) / 1000) * 100}%`,
                         right: `${100 - (((maxPrice || 1000) / 1000) * 100)}%`
@@ -458,11 +458,11 @@ function ProductListingContent() {
 
                     {/* Visual Thumbs */}
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#BF1737] ring-4 ring-[#BF1737]/20 cursor-pointer shadow-sm pointer-events-none z-20"
+                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
                       style={{ left: `${((minPrice || 0) / 1000) * 100}%` }}
                     ></div>
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#BF1737] ring-4 ring-[#BF1737]/20 cursor-pointer shadow-sm pointer-events-none z-20"
+                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
                       style={{ left: `${((maxPrice || 1000) / 1000) * 100}%` }}
                     ></div>
                   </div>
@@ -471,30 +471,30 @@ function ProductListingContent() {
 
               {/* Availability */}
               <div>
-                <h3 className="text-[12px] font-black uppercase tracking-widest text-slate-900 mb-5">Availability</h3>
+                <h3 className="text-[12px] font-black uppercase tracking-widest text-white/40 mb-5">Disponibilité</h3>
                 <div className="space-y-4">
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" className="hidden" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${inStock ? 'border-[#BF1737] bg-[#BF1737]' : 'border-slate-200 bg-white group-hover:border-slate-300'}`}>
-                      {inStock && <span className="material-symbols-outlined text-[14px] text-white font-bold">check</span>}
+                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${inStock ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                      {inStock && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                     </div>
-                    <span className={`text-[14px] font-bold transition-colors ${inStock ? 'text-slate-900' : 'text-slate-600 group-hover:text-slate-900'}`}>In Stock</span>
+                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${inStock ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Stock</span>
                   </label>
 
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" className="hidden" checked={onSale} onChange={(e) => setOnSale(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${onSale ? 'border-[#BF1737] bg-[#BF1737]' : 'border-slate-200 bg-white group-hover:border-slate-300'}`}>
-                      {onSale && <span className="material-symbols-outlined text-[14px] text-white font-bold">check</span>}
+                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${onSale ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                      {onSale && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                     </div>
-                    <span className={`text-[14px] font-bold transition-colors ${onSale ? 'text-slate-900' : 'text-slate-600 group-hover:text-slate-900'}`}>On Sale</span>
+                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Promotion</span>
                   </label>
 
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" className="hidden" checked={ecoFriendly} onChange={(e) => setEcoFriendly(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#BF1737] bg-[#BF1737]' : 'border-slate-200 bg-white group-hover:border-slate-300'}`}>
-                      {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-white font-bold">check</span>}
+                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                      {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                     </div>
-                    <span className={`text-[14px] font-bold transition-colors ${ecoFriendly ? 'text-slate-900' : 'text-slate-600 group-hover:text-slate-900'}`}>Eco-Friendly</span>
+                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>MOL Exclusive</span>
                   </label>
                 </div>
               </div>
@@ -502,9 +502,9 @@ function ProductListingContent() {
               {/* Latest Products - Sidebar Section */}
               <div className="hidden xl:block">
                 <div className="mb-6">
-                  <h3 className="text-[20px] font-bold text-[#1D1D1D] mb-3 font-display">Derniers produits</h3>
-                  <div className="h-[1px] w-full bg-slate-100 relative">
-                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#BF1737]"></div>
+                  <h3 className="text-[20px] font-bold text-white mb-3 font-display">Derniers produits</h3>
+                  <div className="h-[1px] w-full bg-white/5 relative">
+                    <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
 
@@ -514,9 +514,9 @@ function ProductListingContent() {
                     const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
                     return (
                       <a key={product.id} href={`/products/${product.id}`} className="flex gap-4 group">
-                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border border-slate-300 bg-[#F8F9FA] p-1 transition-all group-hover:border-[#BF1737]/20 group-hover:shadow-md">
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#111] p-1 transition-all group-hover:border-[#99cc00]/20 group-hover:shadow-md">
                           {product.imageUrl ? (
-                            <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110" />
+                            <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center text-slate-300">
                               <span className="material-symbols-outlined text-[32px]">image</span>
@@ -524,12 +524,12 @@ function ProductListingContent() {
                           )}
                         </div>
                         <div className="flex flex-col justify-center min-w-0">
-                          <h4 className="text-[14px] font-bold text-slate-900 leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-[#BF1737]">{product.name}</h4>
+                          <h4 className="text-[14px] font-bold text-white leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-[#99cc00]">{product.name}</h4>
                           <ProductRating productId={product.id} className="mb-1" starSize={14} textSize="text-[11px]" />
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[14px] font-black text-[#BF1737]">{price.toFixed(2).replace('.', ',')} MAD</span>
+                            <span className="text-[14px] font-black text-[#99cc00]">{price.toFixed(2).replace('.', ',')} MAD</span>
                             {oldPrice && oldPrice > price && (
-                              <span className="text-[12px] font-medium text-slate-400 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
+                              <span className="text-[12px] font-medium text-slate-500 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
                             )}
                           </div>
                         </div>
@@ -543,7 +543,7 @@ function ProductListingContent() {
               <div className="xl:hidden pt-4 pb-10">
                 <button 
                     onClick={() => setIsSidebarOpen(false)}
-                    className="w-full py-4 bg-[#BF1737] text-white font-black rounded-2xl shadow-lg shadow-[#BF1737]/20 uppercase tracking-widest"
+                    className="w-full py-4 bg-[#99cc00] text-black font-black rounded-2xl shadow-lg shadow-[#99cc00]/20 uppercase tracking-widest"
                 >
                     Afficher les produits
                 </button>
@@ -555,25 +555,25 @@ function ProductListingContent() {
           <div className="flex-1 w-full min-w-0">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-1">
               <div>
-                <h2 className="text-[28px] font-black text-slate-900 tracking-tight">
+                <h2 className="text-[28px] font-black text-white tracking-tight">
                   {categoryId ? (categories.find(c => c.id === categoryId)?.name || 'Boutique') : 'Boutique'}
                 </h2>
               </div>
 
               <div className="hidden xl:flex flex-wrap items-center gap-3">
                 {/* View Mode Toggle Pill */}
-                <div className="flex items-center gap-1 bg-[#F0F2F5] p-1 rounded-full border border-slate-100 hover:border-[#BF1737] shadow-inner mr-2">
+                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 hover:border-[#99cc00] shadow-inner mr-2">
                   <button
                     onClick={() => setViewMode('grid')}
-                    className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${viewMode === 'grid' ? 'bg-white shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                    className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${viewMode === 'grid' ? 'bg-[#99cc00] shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
                   >
-                    <span className={`material-symbols-outlined text-[20px] ${viewMode === 'grid' ? 'text-[#BF1737]' : ''}`}>grid_view</span>
+                    <span className={`material-symbols-outlined text-[20px] ${viewMode === 'grid' ? 'text-black' : ''}`}>grid_view</span>
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${viewMode === 'list' ? 'bg-white shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                    className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${viewMode === 'list' ? 'bg-[#99cc00] shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
                   >
-                    <span className={`material-symbols-outlined text-[20px] ${viewMode === 'list' ? 'text-[#BF1737]' : ''}`}>view_list</span>
+                    <span className={`material-symbols-outlined text-[20px] ${viewMode === 'list' ? 'text-black' : ''}`}>view_list</span>
                   </button>
                 </div>
 
@@ -582,7 +582,7 @@ function ProductListingContent() {
                   <button
                     onClick={() => setIsSortOpen(!isSortOpen)}
                     onBlur={() => setTimeout(() => setIsSortOpen(false), 200)}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-2 pl-4 pr-3 text-[13px] font-bold text-slate-700 outline-none hover:border-[#BF1737] transition-all cursor-pointer min-w-[140px] justify-between focus:border-[#BF1737] focus:ring-1 focus:ring-[#BF1737]/20"
+                    className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2 pl-4 pr-3 text-[13px] font-bold text-white outline-none hover:border-[#99cc00] transition-all cursor-pointer min-w-[140px] justify-between focus:border-[#99cc00] focus:ring-1 focus:ring-[#99cc00]/20"
                   >
                     <span>{
                       sort === 'newest' ? 'Derniers' :
@@ -592,13 +592,13 @@ function ProductListingContent() {
                               sort === 'relevance' ? 'Pertinence' :
                                 sort === 'rating' ? 'Les mieux notés' : 'Derniers'
                     }</span>
-                    <span className={`material-symbols-outlined text-slate-400 transition-transform duration-300 ${isSortOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                    <span className={`material-symbols-outlined text-slate-500 transition-transform duration-300 ${isSortOpen ? 'rotate-180' : ''}`}>expand_more</span>
                   </button>
 
                   {isSortOpen && (
-                    <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[180px] bg-white/80 backdrop-blur-xl rounded-[12px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/40 py-2 animate-in fade-in zoom-in duration-200 origin-top">
+                    <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[180px] bg-[#111]/80 backdrop-blur-xl rounded-[12px] shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
                       {/* Arrow Pointer */}
-                      <div className="absolute -top-1.5 right-6 w-3 h-3 bg-white/80 backdrop-blur-xl border-t border-l border-white/40 rotate-45"></div>
+                      <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#111]/80 backdrop-blur-xl border-t border-l border-white/10 rotate-45"></div>
 
                       {[
                         { label: 'Alphabétique', value: 'alpha' },
@@ -614,7 +614,7 @@ function ProductListingContent() {
                             setSort(option.value);
                             setIsSortOpen(false);
                           }}
-                          className={`w-full text-left px-5 py-2.5 text-[14px] font-medium transition-colors hover:bg-slate-50 ${sort === option.value ? 'text-[#BF1737] bg-slate-50/50' : 'text-slate-600'}`}
+                          className={`w-full text-left px-5 py-2.5 text-[14px] font-medium transition-colors hover:bg-white/5 ${sort === option.value ? 'text-[#99cc00] bg-white/10' : 'text-slate-400'}`}
                         >
                           {option.label}
                         </button>
@@ -628,16 +628,16 @@ function ProductListingContent() {
                   <button
                     onClick={() => setIsLimitOpen(!isLimitOpen)}
                     onBlur={() => setTimeout(() => setIsLimitOpen(false), 200)}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-2 pl-4 pr-3 text-[13px] font-bold text-slate-700 outline-none hover:border-[#BF1737] transition-all cursor-pointer min-w-[70px] justify-between focus:border-[#BF1737] focus:ring-1 focus:ring-[#BF1737]/20"
+                    className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2 pl-4 pr-3 text-[13px] font-bold text-white outline-none hover:border-[#99cc00] transition-all cursor-pointer min-w-[70px] justify-between focus:border-[#99cc00] focus:ring-1 focus:ring-[#99cc00]/20"
                   >
                     <span>{limit}</span>
-                    <span className={`material-symbols-outlined text-slate-400 transition-transform duration-300 ${isLimitOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                    <span className={`material-symbols-outlined text-slate-500 transition-transform duration-300 ${isLimitOpen ? 'rotate-180' : ''}`}>expand_more</span>
                   </button>
 
                   {isLimitOpen && (
-                    <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[80px] bg-white/80 backdrop-blur-xl rounded-[12px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/40 py-2 animate-in fade-in zoom-in duration-200 origin-top">
+                    <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[80px] bg-[#111]/80 backdrop-blur-xl rounded-[12px] shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
                       {/* Arrow Pointer */}
-                      <div className="absolute -top-1.5 right-4 w-3 h-3 bg-white/80 backdrop-blur-xl border-t border-l border-white/40 rotate-45"></div>
+                      <div className="absolute -top-1.5 right-4 w-3 h-3 bg-[#111]/80 backdrop-blur-xl border-t border-l border-white/10 rotate-45"></div>
 
                       {[10, 20, 30, 40, 50].map((val) => (
                         <button
@@ -646,7 +646,7 @@ function ProductListingContent() {
                             setLimit(val);
                             setIsLimitOpen(false);
                           }}
-                          className={`w-full text-left px-5 py-2.5 text-[14px] font-medium transition-colors hover:bg-slate-50 ${limit === val ? 'text-[#BF1737] bg-slate-50/50' : 'text-slate-600'}`}
+                          className={`w-full text-left px-5 py-2.5 text-[14px] font-medium transition-colors hover:bg-white/5 ${limit === val ? 'text-[#99cc00] bg-white/10' : 'text-slate-400'}`}
                         >
                           {val}
                         </button>
@@ -661,29 +661,29 @@ function ProductListingContent() {
             {loading ? (
               <div className={`grid gap-3 sm:gap-4 ${viewMode === 'grid' ? 'grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' : 'grid-cols-1'}`}>
                 {[...Array(20)].map((_, i) => (
-                  <div key={i} className={`animate-pulse bg-white p-4 ${viewMode === 'grid' ? 'h-[250px] sm:h-[380px] flex flex-col' : 'h-[160px] sm:h-[200px] flex gap-4 sm:gap-6'} rounded-[20px] border border-slate-100 shadow-sm`}>
-                    <div className={`${viewMode === 'grid' ? 'w-full h-[60%] mb-4' : 'h-full w-32 sm:w-48'} bg-slate-100 rounded-[12px]`}></div>
+                  <div key={i} className={`animate-pulse bg-[#111] p-4 ${viewMode === 'grid' ? 'h-[250px] sm:h-[380px] flex flex-col' : 'h-[160px] sm:h-[200px] flex gap-4 sm:gap-6'} rounded-[20px] border border-white/10 shadow-sm`}>
+                    <div className={`${viewMode === 'grid' ? 'w-full h-[60%] mb-4' : 'h-full w-32 sm:w-48'} bg-white/5 rounded-[12px]`}></div>
                     <div className="flex-1 space-y-4 w-full">
-                      <div className="h-4 w-3/4 bg-slate-100 rounded"></div>
-                      <div className="h-4 w-1/2 bg-slate-100 rounded"></div>
+                      <div className="h-4 w-3/4 bg-white/5 rounded"></div>
+                      <div className="h-4 w-1/2 bg-white/5 rounded"></div>
                       <div className="mt-auto flex justify-between items-end">
-                        <div className="h-6 w-1/3 bg-slate-100 rounded"></div>
-                        <div className="h-10 w-10 bg-slate-100 rounded-xl"></div>
+                        <div className="h-6 w-1/3 bg-white/5 rounded"></div>
+                        <div className="h-10 w-10 bg-white/5 rounded-xl"></div>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <div className="flex flex-col items-center justify-center p-12 sm:p-20 text-center bg-white rounded-[24px] border border-slate-100">
-                <span className="material-symbols-outlined text-[48px] sm:text-[64px] text-slate-200 mb-4">inventory_2</span>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 mb-2">No products found</h3>
-                <p className="text-[14px] sm:text-[16px] text-slate-500 font-medium">Try adjusting your filters or search terms.</p>
+              <div className="flex flex-col items-center justify-center p-12 sm:p-20 text-center bg-[#111] rounded-[24px] border border-white/10">
+                <span className="material-symbols-outlined text-[48px] sm:text-[64px] text-white/10 mb-4">inventory_2</span>
+                <h3 className="text-lg sm:text-xl font-black text-white mb-2">Aucun produit trouvé</h3>
+                <p className="text-[14px] sm:text-[16px] text-slate-400 font-medium">Essayez d'ajuster vos filtres ou termes de recherche.</p>
                 <button 
                     onClick={() => { setCategoryId(null); setBrandId(null); setSearch(''); setMinPrice(null); setMaxPrice(null); setInStock(false); setOnSale(false); setEcoFriendly(false); }} 
-                    className="mt-6 px-6 py-2.5 bg-[#BF1737] text-white font-bold rounded-xl shadow-sm hover:opacity-90 transition-opacity"
+                    className="mt-6 px-6 py-2.5 bg-[#99cc00] text-black font-bold rounded-xl shadow-sm hover:opacity-90 transition-opacity"
                 >
-                    Clear Filters
+                    Réinitialiser les filtres
                 </button>
               </div>
             ) : viewMode === 'grid' ? (
@@ -759,7 +759,7 @@ function ProductListingContent() {
 
 export default function ProductListingPage() {
   return (
-    <Suspense fallback={<div className="flex items-center justify-center py-20"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1B4332]"></div></div>}>
+    <Suspense fallback={<div className="flex items-center justify-center py-20 bg-[#070707] min-h-screen"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#99cc00]"></div></div>}>
       <ProductListingContent />
     </Suspense>
   );

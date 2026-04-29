@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import { Category } from './category.entity';
 
 @Injectable()
@@ -8,6 +8,7 @@ export class CategoriesService {
     constructor(
         @InjectRepository(Category)
         private readonly categoryRepository: Repository<Category>,
+        private readonly dataSource: DataSource,
     ) { }
 
     findAll(activeOnly = false): Promise<Category[]> {
@@ -21,6 +22,25 @@ export class CategoriesService {
 
     async count(): Promise<number> {
         return this.categoryRepository.count();
+    }
+
+    async findWithProducts(): Promise<Category[]> {
+        // Returns categories that have at least one product (direct or via subcategory)
+        const rows = await this.dataSource.query(`
+            SELECT DISTINCT c.*
+            FROM categories c
+            WHERE c.isActive = 1
+            AND (
+                EXISTS (SELECT 1 FROM products p WHERE p.categoryId = c.id)
+                OR EXISTS (
+                    SELECT 1 FROM products p
+                    INNER JOIN categories child ON p.categoryId = child.id
+                    WHERE child.parentId = c.id
+                )
+            )
+            ORDER BY c.name ASC
+        `);
+        return rows as Category[];
     }
 
     async findOne(id: number): Promise<Category | null> {

@@ -68,7 +68,7 @@ export default function ShoppingCartPage() {
 
             // 2. Persist to localStorage for immediate invoice page view
             try {
-                localStorage.setItem('droguerie_last_order', JSON.stringify(orderPayload));
+                localStorage.setItem('mol_trottinette_last_order', JSON.stringify(orderPayload));
             } catch (e) {
                 console.error('Could not save order to localStorage', e);
             }
@@ -84,6 +84,7 @@ export default function ShoppingCartPage() {
                 window.open(whatsappLink, '_blank');
                 setIsLoading(false);
                 setIsConfirmed(true);
+                clearCart();
             }, 1000);
 
         } catch (error: any) {
@@ -96,15 +97,15 @@ export default function ShoppingCartPage() {
 
     if (totalItems === 0 && !isConfirmed) {
         return (
-        <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 bg-white">
-                <div className="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-6">
-                    <ShoppingCart size={40} className="text-slate-300" />
+        <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 bg-[#070707]">
+                <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6">
+                    <ShoppingCart size={40} className="text-white/20" />
                 </div>
-                <h1 className="text-3xl font-black text-slate-900 mb-4 uppercase tracking-tighter">Votre panier est vide</h1>
+                <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">Votre panier est vide</h1>
                 <p className="text-slate-500 mb-8 max-w-md text-center font-medium">Découvrez nos produits et commencez vos achats dès maintenant.</p>
                 <Link
                     href="/products"
-                    className="flex items-center gap-2 bg-[#BF1737] text-white px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#a01430] transition-colors shadow-xl shadow-[#BF1737]/20"
+                    className="flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-xl shadow-[#99cc00]/20"
                 >
                     Voir la boutique <ArrowRight size={16} />
                 </Link>
@@ -114,35 +115,35 @@ export default function ShoppingCartPage() {
 
     if (isConfirmed) {
         return (
-            <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 bg-white">
-                <div className="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mb-6 animate-in zoom-in duration-500">
+            <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 bg-[#070707]">
+                <div className="w-24 h-24 bg-green-500/10 rounded-full flex items-center justify-center mb-6 animate-in zoom-in duration-500">
                     <CheckCircle2 size={48} className="text-green-500" />
                 </div>
-                <h1 className="text-3xl font-black text-slate-900 mb-3 uppercase tracking-tighter text-center">Commande Envoyée !</h1>
+                <h1 className="text-3xl font-black text-white mb-3 uppercase tracking-tighter text-center">Commande Envoyée !</h1>
                 <p className="text-slate-500 mb-2 max-w-md text-center font-medium">
                     Votre commande a été envoyée sur WhatsApp. Nous vous contacterons très prochainement.
                 </p>
-                <p className="text-[#BF1737] font-bold text-sm mb-8 text-center">
+                <p className="text-[#99cc00] font-bold text-sm mb-8 text-center">
                     Votre facture a été générée automatiquement.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 w-full max-w-sm">
                     <Link
                         href="/invoice"
-                        className="flex items-center justify-center gap-2 bg-[#BF1737] text-white px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#a01430] transition-colors shadow-lg shadow-[#BF1737]/20 flex-1"
+                        className="flex items-center justify-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-lg shadow-[#99cc00]/20 flex-1"
                     >
                         <FileText size={16} />
                         Voir ma Facture
                     </Link>
                     <button
                         onClick={() => { setIsConfirmed(false); clearCart(); }}
-                        className="flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-slate-800 transition-colors flex-1"
+                        className="flex items-center justify-center gap-2 bg-white/5 border border-white/10 text-white px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-white/10 transition-colors flex-1"
                     >
                         Nouvelle Commande
                     </button>
                 </div>
                 <Link
                     href="/"
-                    className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-600 transition-colors"
+                    className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
                 >
                     Retour à l'accueil
                 </Link>
@@ -151,15 +152,15 @@ export default function ShoppingCartPage() {
     }
 
     return (
-        <div className="flex-1 flex flex-col bg-white py-12">
+        <div className="flex-1 flex flex-col bg-[#070707] py-12">
             <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
                 {/* Header */}
-                <div className="flex items-center gap-4 mb-12 border-b border-slate-100 pb-8">
-                    <h1 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tighter">
-                        Votre <span className="text-[#BF1737]">Panier</span>
+                <div className="flex items-center gap-4 mb-12 border-b border-white/5 pb-8">
+                    <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">
+                        Votre <span className="text-[#99cc00]">Panier</span>
                     </h1>
-                    <div className="h-2 w-2 rounded-full bg-[#BF1737]" />
-                    <span className="text-slate-400 font-bold uppercase tracking-widest text-xs hidden md:inline">
+                    <div className="h-2 w-2 rounded-full bg-[#99cc00]" />
+                    <span className="text-slate-500 font-bold uppercase tracking-widest text-xs hidden md:inline">
                         {totalItems} Article{totalItems > 1 ? 's' : ''}
                     </span>
                 </div>
@@ -168,17 +169,17 @@ export default function ShoppingCartPage() {
                     {/* Cart Items List */}
                     <div className="lg:col-span-8 space-y-6">
                         {cartItems.map((item) => (
-                            <div key={item.productId} className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-white border border-slate-100 rounded-[24px] hover:shadow-xl hover:shadow-slate-100/50 transition-all group overflow-hidden relative">
+                            <div key={item.productId} className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-[#111] border border-white/5 rounded-[24px] hover:shadow-xl hover:shadow-black/50 transition-all group overflow-hidden relative">
                                 {/* Delete Hover Overlay (Mobile/Desktop friendly) */}
                                 <button
                                     onClick={() => removeFromCart(item.productId)}
-                                    className="absolute top-4 right-4 text-slate-300 hover:text-[#BF1737] transition-colors p-2"
+                                    className="absolute top-4 right-4 text-slate-500 hover:text-[#99cc00] transition-colors p-2"
                                 >
                                     <Trash2 size={20} />
                                 </button>
 
                                 {/* Image */}
-                                <div className="w-full sm:w-32 h-32 relative bg-slate-50 rounded-2xl overflow-hidden shrink-0 border border-slate-100">
+                                <div className="w-full sm:w-32 h-32 relative bg-white/5 rounded-2xl overflow-hidden shrink-0 border border-white/5">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={item.imageUrl || '/mol.jpeg'}
@@ -189,34 +190,34 @@ export default function ShoppingCartPage() {
 
                                 {/* Details */}
                                 <div className="flex-1 min-w-0">
-                                    <Link href={`/products/${item.productId}`} className="text-xl font-bold text-slate-900 hover:text-[#BF1737] transition-colors block mb-2 truncate">
+                                    <Link href={`/products/${item.productId}`} className="text-xl font-bold text-white hover:text-[#99cc00] transition-colors block mb-2 truncate">
                                         {item.name}
                                     </Link>
                                     <div className="flex items-center gap-6 mb-4">
                                         <div className="flex items-center gap-1">
-                                            <span className="text-[#BF1737] font-black text-lg">
+                                            <span className="text-[#99cc00] font-black text-lg">
                                                 {Number(item.price).toFixed(2).replace('.', ',')}
                                             </span>
-                                            <span className="text-[#BF1737] text-xs font-black">MAD</span>
+                                            <span className="text-[#99cc00] text-xs font-black">MAD</span>
                                         </div>
                                     </div>
 
                                     {/* Action row */}
                                     <div className="flex items-center justify-between mt-auto">
                                         {/* Quantity Selector */}
-                                        <div className="flex items-center bg-slate-50 rounded-xl p-1 border border-slate-100">
+                                        <div className="flex items-center bg-white/5 rounded-xl p-1 border border-white/5">
                                             <button
                                                 onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                                                className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors"
+                                                className="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-white transition-colors"
                                             >
                                                 <Minus size={16} />
                                             </button>
-                                            <span className="w-12 text-center font-black text-slate-900 text-sm">
+                                            <span className="w-12 text-center font-black text-white text-sm">
                                                 {item.quantity}
                                             </span>
                                             <button
                                                 onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                                                className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors"
+                                                className="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-white transition-colors"
                                             >
                                                 <Plus size={16} />
                                             </button>
@@ -224,16 +225,16 @@ export default function ShoppingCartPage() {
 
                                         {/* Item Total */}
                                         <div className="text-right">
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Sous-total</p>
-                                            <p className="text-base font-black text-slate-900">{(Number(item.price) * item.quantity).toFixed(2).replace('.', ',')} MAD</p>
+                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-0.5">Sous-total</p>
+                                            <p className="text-base font-black text-white">{(Number(item.price) * item.quantity).toFixed(2).replace('.', ',')} MAD</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         ))}
 
-                        <div className="pt-8 border-t border-slate-100 flex items-center justify-between">
-                            <Link href="/products" className="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-[#BF1737] flex items-center gap-2 transition-colors">
+                        <div className="pt-8 border-t border-white/5 flex items-center justify-between">
+                            <Link href="/products" className="text-xs font-black uppercase tracking-widest text-slate-500 hover:text-[#99cc00] flex items-center gap-2 transition-colors">
                                 <ArrowRight size={14} className="rotate-180" /> Continuer vos achats
                             </Link>
                             <button
@@ -247,24 +248,24 @@ export default function ShoppingCartPage() {
 
                     {/* Summary Sidebar */}
                     <div className="lg:col-span-4 lg:sticky lg:top-28 h-fit">
-                        <div className="bg-slate-900 rounded-[32px] p-8 text-white shadow-2xl shadow-slate-900/40 relative overflow-hidden">
-                            {/* Decorative Red Accent */}
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#BF1737] rounded-full blur-[80px] opacity-20 pointer-events-none" />
+                        <div className="bg-[#111] border border-white/5 rounded-[32px] p-8 text-white shadow-2xl shadow-black/40 relative overflow-hidden">
+                            {/* Decorative Accent */}
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#99cc00] rounded-full blur-[80px] opacity-20 pointer-events-none" />
 
                             <h2 className="text-2xl font-black uppercase tracking-tighter mb-8 relative z-10">Récapitulatif</h2>
 
                             <div className="space-y-4 mb-8 relative z-10">
-                                <div className="flex justify-between items-center text-slate-400 font-bold uppercase tracking-widest text-[10px]">
+                                <div className="flex justify-between items-center text-slate-500 font-bold uppercase tracking-widest text-[10px]">
                                     <span>Articles ({totalItems})</span>
                                     <span>{Number(totalPrice).toFixed(2).replace('.', ',')} MAD</span>
                                 </div>
-                                <div className="flex justify-between items-center text-slate-400 font-bold uppercase tracking-widest text-[10px]">
+                                <div className="flex justify-between items-center text-slate-500 font-bold uppercase tracking-widest text-[10px]">
                                     <span>Livraison</span>
-                                    <span className="text-[#BF1737]">GRATUITE</span>
+                                    <span className="text-[#99cc00]">GRATUITE</span>
                                 </div>
                                 <div className="pt-6 mt-6 border-t border-white/10 flex justify-between items-end">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BF1737] mb-1">Total à payer</p>
+                                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#99cc00] mb-1">Total à payer</p>
                                         <p className="text-4xl font-black tracking-tighter">
                                             {Number(totalPrice).toFixed(2).replace('.', ',')} <span className="text-lg">MAD</span>
                                         </p>
@@ -274,7 +275,7 @@ export default function ShoppingCartPage() {
 
                             <button
                                 onClick={() => setIsCheckingOut(true)}
-                                className="w-full bg-[#BF1737] hover:bg-[#a01430] text-white py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em] transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#BF1737]/30 group"
+                                className="w-full bg-[#99cc00] hover:bg-[#b4f500] text-black py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em] transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#99cc00]/30 group"
                             >
                                 <MessageCircle size={18} className="group-hover:scale-110 transition-transform" />
                                 Commander via WhatsApp
@@ -300,32 +301,32 @@ export default function ShoppingCartPage() {
                     />
 
                     {/* Modal Content */}
-                    <div className="bg-white w-full max-w-lg rounded-[32px] overflow-hidden relative z-10 shadow-2xl animate-in zoom-in-95 fade-in duration-300">
-                        <div className="bg-[#BF1737] p-8 text-white relative">
+                    <div className="bg-[#111] border border-white/10 w-full max-w-lg rounded-[32px] overflow-hidden relative z-10 shadow-2xl animate-in zoom-in-95 fade-in duration-300">
+                        <div className="bg-[#99cc00] p-8 text-black relative">
                             <button
                                 onClick={() => setIsCheckingOut(false)}
-                                className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors"
+                                className="absolute top-6 right-6 text-black/60 hover:text-black transition-colors"
                             >
                                 <X size={24} />
                             </button>
                             <div className="flex items-center gap-3 mb-2">
                                 <MessageCircle size={24} />
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60">Finalisation</span>
+                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-black/60">Finalisation</span>
                             </div>
                             <h2 className="text-3xl font-black uppercase tracking-tighter">Infos Livraison</h2>
-                            <p className="text-white/60 text-xs font-medium mt-2">Dernière étape pour envoyer votre commande sur WhatsApp.</p>
+                            <p className="text-black/60 text-xs font-medium mt-2">Dernière étape pour envoyer votre commande sur WhatsApp.</p>
                         </div>
 
                         <div className="p-8 space-y-6">
                             <div className="space-y-4">
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block px-1">Nom Complet (Optionnel)</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Nom Complet (Obligatoire)</label>
                                     <div className="relative">
-                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
+                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                                         <input
                                             type="text"
                                             placeholder="Votre nom complet"
-                                            className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 pl-12 pr-4 text-slate-900 font-bold focus:ring-2 focus:ring-[#BF1737]/20 focus:border-[#BF1737] transition-all outline-none"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white font-bold focus:ring-2 focus:ring-[#99cc00]/20 focus:border-[#99cc00] transition-all outline-none"
                                             value={customerInfo.name}
                                             onChange={(e) => setCustomerInfo({ ...customerInfo, name: e.target.value })}
                                         />
@@ -333,14 +334,14 @@ export default function ShoppingCartPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block px-1">Email (Obligatoire pour la facture)</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Email (Obligatoire pour la facture)</label>
                                     <div className="relative">
-                                        <FileText className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
+                                        <FileText className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                                         <input
                                             type="email"
                                             placeholder="votre@email.com"
                                             required
-                                            className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 pl-12 pr-4 text-slate-900 font-bold focus:ring-2 focus:ring-[#BF1737]/20 focus:border-[#BF1737] transition-all outline-none"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white font-bold focus:ring-2 focus:ring-[#99cc00]/20 focus:border-[#99cc00] transition-all outline-none"
                                             value={customerInfo.email}
                                             onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
                                         />
@@ -348,13 +349,13 @@ export default function ShoppingCartPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block px-1">Téléphone (Optionnel)</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Téléphone (Obligatoire)</label>
                                     <div className="relative">
-                                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
+                                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                                         <input
                                             type="text"
                                             placeholder="Votre numéro de téléphone"
-                                            className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 pl-12 pr-4 text-slate-900 font-bold focus:ring-2 focus:ring-[#BF1737]/20 focus:border-[#BF1737] transition-all outline-none"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white font-bold focus:ring-2 focus:ring-[#99cc00]/20 focus:border-[#99cc00] transition-all outline-none"
                                             value={customerInfo.phone}
                                             onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
                                         />
@@ -362,13 +363,13 @@ export default function ShoppingCartPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block px-1">Adresse (Optionnel)</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Adresse / Ville (Obligatoire)</label>
                                     <div className="relative">
-                                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
+                                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                                         <input
                                             type="text"
                                             placeholder="Ville, Quartier..."
-                                            className="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 pl-12 pr-4 text-slate-900 font-bold focus:ring-2 focus:ring-[#BF1737]/20 focus:border-[#BF1737] transition-all outline-none"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white font-bold focus:ring-2 focus:ring-[#99cc00]/20 focus:border-[#99cc00] transition-all outline-none"
                                             value={customerInfo.address}
                                             onChange={(e) => setCustomerInfo({ ...customerInfo, address: e.target.value })}
                                         />
@@ -378,17 +379,56 @@ export default function ShoppingCartPage() {
 
                             <button
                                 onClick={() => {
-                                    if (!customerInfo.email || !customerInfo.email.includes('@')) {
-                                        showToast('Veuillez entrer une adresse email valide pour recevoir votre facture.', 'error');
+                                    // 0. Vérification des champs vides
+                                    if (!customerInfo.name.trim()) {
+                                        showToast('Veuillez entrer votre nom complet.', 'error');
                                         return;
                                     }
+                                    if (!customerInfo.email.trim()) {
+                                        showToast('Veuillez entrer votre adresse email.', 'error');
+                                        return;
+                                    }
+                                    if (!customerInfo.phone.trim()) {
+                                        showToast('Veuillez entrer votre numéro de téléphone.', 'error');
+                                        return;
+                                    }
+                                    if (!customerInfo.address.trim()) {
+                                        showToast('Veuillez entrer votre adresse ou ville.', 'error');
+                                        return;
+                                    }
+
+                                    // 1. Validation Nom (Pas de chiffres)
+                                    if (customerInfo.name && /[0-9]/.test(customerInfo.name)) {
+                                        showToast('Le nom ne doit pas contenir de chiffres.', 'error');
+                                        return;
+                                    }
+
+                                    // 2. Validation Email (Format standard)
+                                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                                    if (!emailRegex.test(customerInfo.email)) {
+                                        showToast('Veuillez entrer une adresse email valide.', 'error');
+                                        return;
+                                    }
+
+                                    // 3. Validation Téléphone (Pas de lettres)
+                                    if (customerInfo.phone && /[a-zA-Z]/.test(customerInfo.phone)) {
+                                        showToast('Le numéro de téléphone ne doit pas contenir de lettres.', 'error');
+                                        return;
+                                    }
+
+                                    // 4. Validation Ville/Adresse (Pas de chiffres selon demande)
+                                    if (customerInfo.address && /[0-9]/.test(customerInfo.address)) {
+                                        showToast('La ville ne doit pas contenir de chiffres.', 'error');
+                                        return;
+                                    }
+
                                     handleCheckout();
                                 }}
                                 disabled={isLoading}
-                                className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em] transition-all flex items-center justify-center gap-3 mt-4"
+                                className="w-full bg-[#99cc00] hover:bg-[#b4f500] disabled:bg-white/10 text-black py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em] transition-all flex items-center justify-center gap-3 mt-4 shadow-xl shadow-[#99cc00]/20"
                             >
                                 {isLoading ? (
-                                    <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                                    <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin" />
                                 ) : (
                                     <>Confirmer & Envoyer</>
                                 )}

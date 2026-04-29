@@ -61,6 +61,9 @@ export class Product {
     @Column({ type: 'text', nullable: true })
     description: string;
 
+    @Column({ default: false })
+    isFeatured: boolean;
+
     @CreateDateColumn()
     createdAt: Date;
 }

@@ -15,6 +15,8 @@ const navItems = [
     { label: 'Blog', href: '/admin/blog', icon: 'article' },
     { label: 'Marques', href: '/admin/brands', icon: 'verified' },
     { label: 'Avis Clients', href: '/admin/reviews', icon: 'reviews' },
+    { label: 'Témoignages', href: '/admin/testimonials', icon: 'format_quote' },
+    { label: 'Messages', href: '/admin/messages', icon: 'mail' },
     { label: 'Analytics', href: '/admin/analytics', icon: 'analytics' },
     { label: 'Settings', href: '/admin/settings', icon: 'settings' },
 ];

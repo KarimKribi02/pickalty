@@ -5,11 +5,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #BF1737;
-  --color-secondary: #F3F4F6;
-  --color-accent: #EA580C;
-  --color-background-light: #FFFFFF;
-  --color-background-dark: #0D0D0D;
+  --color-primary: #99cc00;
+  --color-secondary: #141414;
+  --color-accent: #b4f500;
+  --color-background-light: #0d0d0d;
+  --color-background-dark: #070707;
+  --color-card: #111111;
 
   --font-display: "Inter", sans-serif;
 
@@ -81,11 +82,11 @@
   }
 
   html {
-    background-color: #FFFFFF !important;
+    background-color: #070707 !important;
   }
 
   body {
-    @apply font-display bg-white text-slate-900;
+    @apply font-display bg-[#070707] text-slate-300;
   }
 }
 
@@ -187,18 +188,18 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(191, 23, 55, 0.2);
+    background: rgba(153, 204, 0, 0.2);
     border-radius: 99px;
     transition: background 0.3s ease;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(191, 23, 55, 0.5);
+    background: rgba(153, 204, 0, 0.5);
   }
 
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(191, 23, 55, 0.2) transparent;
+    scrollbar-color: rgba(153, 204, 0, 0.2) transparent;
   }
 
   .blog-card-shadow {

@@ -31,7 +31,10 @@ export interface Product {
     ecoFriendly: boolean;
     tags: string[];
     description: string | null;
+    isFeatured: boolean;
     createdAt: string;
+    ratingAvg?: number;
+    reviewCount?: number;
 }
 
 export interface ProductQuery {
@@ -45,6 +48,7 @@ export interface ProductQuery {
     inStock?: boolean;
     onSale?: boolean;
     ecoFriendly?: boolean;
+    isFeatured?: boolean;
     sort?: string;
 }
 
@@ -108,6 +112,30 @@ export interface Brand {
     createdAt: string;
 }
 
+export interface Testimonial {
+    id: number;
+    name: string;
+    role: string;
+    content: string;
+    initial: string;
+    tag: string;
+    date: string;
+    active: boolean;
+    createdAt: string;
+}
+
+export interface ContactMessage {
+    id: number;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    status: 'pending' | 'read' | 'replied' | 'archived';
+    adminNote: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+
 export interface PaginatedResponse<T> {
     data: T[];
     total: number;
@@ -122,6 +150,7 @@ export interface StoreSettings {
     phoneNumber: string;
     address: string;
     logoUrl: string | null;
+    workingHours: string | null;
     description: string | null;
     updatedAt: string;
 }
@@ -373,12 +402,11 @@ export const api = {
     resendInvoice: (id: number) => apiFetch<{ success: boolean; message: string }>(`/orders/${id}/resend-invoice`, {
         method: 'POST',
     }),
+    trackOrder: (reference: string) => apiFetch<Order>(`/orders/track/${reference}`),
 
     // Categories
-    getCategories: (activeOnly = false) => {
-        const query = activeOnly ? '?active=true' : '';
-        return apiFetch<Category[]>(`/categories${query}`);
-    },
+    getCategories: (activeOnly = false) => apiFetch<Category[]>(`/categories${activeOnly ? '?active=true' : ''}`),
+    getCategoriesWithProducts: () => apiFetch<Category[]>('/categories/with-products'),
     getUniqueCategories: () => apiFetch<string[]>('/blog/categories/unique'),
     createCategory: (data: { name: string; description?: string; isActive?: boolean; parentId?: number | null }) =>
         fetch(`${API_BASE}/categories`, {
@@ -473,6 +501,7 @@ export const api = {
     // Brands
     getBrands: () => apiFetch<Brand[]>('/brands'),
     getActiveBrands: () => apiFetch<Brand[]>('/brands/active'),
+    getBrandsWithProducts: () => apiFetch<Brand[]>('/brands/with-products'),
     createBrand: (data: { name: string; logoUrl?: string; isActive?: boolean }) =>
         apiFetch<Brand>('/brands', {
             method: 'POST',
@@ -560,4 +589,30 @@ export const api = {
         apiFetch<void>(`/reviews/${id}`, {
             method: 'DELETE',
         }),
+
+    // Testimonials
+    getTestimonials: () => apiFetch<Testimonial[]>('/testimonials'),
+    getAdminTestimonials: () => apiFetch<Testimonial[]>('/testimonials/admin'),
+    createTestimonial: (data: Partial<Testimonial>) => apiFetch<Testimonial>('/testimonials', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateTestimonial: (id: number, data: Partial<Testimonial>) => apiFetch<Testimonial>(`/testimonials/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteTestimonial: (id: number) => apiFetch<void>(`/testimonials/${id}`, {
+        method: 'DELETE',
+    }),
+
+    // Contact
+    getContactMessages: () => apiFetch<ContactMessage[]>('/contact'),
+    updateContactStatus: (id: number, status: ContactMessage['status'], adminNote?: string) => 
+        apiFetch<ContactMessage>(`/contact/${id}/status`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status, adminNote }),
+        }),
+    deleteContactMessage: (id: number) => apiFetch<void>(`/contact/${id}`, {
+        method: 'DELETE',
+    }),
 };

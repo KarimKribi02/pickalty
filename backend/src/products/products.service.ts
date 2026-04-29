@@ -27,6 +27,7 @@ export class ProductsService {
         ecoFriendly?: boolean,
         sort?: string,
         activeOnly = false,
+        isFeatured?: boolean,
     ): Promise<{ data: Product[]; total: number; page: number; totalPages: number }> {
         const qb = this.productRepository.createQueryBuilder('product');
 
@@ -57,10 +58,13 @@ export class ProductsService {
             qb.andWhere('product.stock > 0');
         }
         if (onSale) {
-            qb.andWhere('product.onSale = :onSale', { onSale: true });
+            qb.andWhere('(product.onSale = :onSale OR (product.oldPrice IS NOT NULL AND product.oldPrice > product.price))', { onSale: true });
         }
         if (ecoFriendly) {
             qb.andWhere('product.ecoFriendly = :ecoFriendly', { ecoFriendly: true });
+        }
+        if (isFeatured !== undefined) {
+            qb.andWhere('product.isFeatured = :isFeatured', { isFeatured });
         }
 
         if (sort === 'priceAsc') {
@@ -73,11 +77,40 @@ export class ProductsService {
             qb.orderBy('product.createdAt', 'DESC'); // newest
         }
 
+        qb.leftJoin('reviews', 'review', 'review.productId = product.id AND review.status = :status', { status: 'approved' })
+            .select(['product', 'category', 'brand'])
+            .addSelect('AVG(review.rating)', 'product_ratingAvg')
+            .addSelect('COUNT(review.id)', 'product_reviewCount')
+            .groupBy('product.id')
+            .addGroupBy('category.id')
+            .addGroupBy('brand.id');
+
         qb.skip((page - 1) * limit).take(limit);
 
-        const [data, total] = await qb.getManyAndCount();
+        const { entities, raw } = await qb.getRawAndEntities();
+        const total = await qb.getCount();
 
-        return { data, total, page, totalPages: Math.ceil(total / limit) };
+        // Map raw results by product_id for efficient lookup
+        const statsMap = new Map<number, { ratingAvg: number, reviewCount: number }>();
+        raw.forEach(r => {
+            if (r.product_id) {
+                statsMap.set(r.product_id, {
+                    ratingAvg: parseFloat(r.product_ratingAvg) || 0,
+                    reviewCount: parseInt(r.product_reviewCount) || 0,
+                });
+            }
+        });
+
+        const data = entities.map(entity => {
+            const stats = statsMap.get(entity.id);
+            return {
+                ...entity,
+                ratingAvg: stats ? stats.ratingAvg : 0,
+                reviewCount: stats ? stats.reviewCount : 0,
+            };
+        });
+
+        return { data: data as any, total, page, totalPages: Math.ceil(total / limit) };
     }
 
     async getStats(): Promise<{
@@ -102,20 +135,41 @@ export class ProductsService {
     }
 
     async findOne(id: number): Promise<Product | null> {
-        return this.productRepository.findOne({
-            where: { id },
-            relations: ['category', 'brand'],
-        });
+        const qb = this.productRepository.createQueryBuilder('product')
+            .leftJoinAndSelect('product.category', 'category')
+            .leftJoinAndSelect('product.brand', 'brand')
+            .leftJoin('reviews', 'review', 'review.productId = product.id AND review.status = :status', { status: 'approved' })
+            .addSelect('AVG(review.rating)', 'product_ratingAvg')
+            .addSelect('COUNT(review.id)', 'product_reviewCount')
+            .where('product.id = :id', { id })
+            .groupBy('product.id')
+            .addGroupBy('category.id')
+            .addGroupBy('brand.id');
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        if (entities.length === 0) return null;
+
+        const entity = entities[0];
+        const rawItem = raw[0];
+
+        return {
+            ...entity,
+            ratingAvg: rawItem ? parseFloat(rawItem.product_ratingAvg) || 0 : 0,
+            reviewCount: rawItem ? parseInt(rawItem.product_reviewCount) || 0 : 0,
+        } as any;
     }
 
     async update(id: number, data: UpdateProductDto): Promise<Product> {
-        let product = await this.findOne(id);
-        if (!product) {
+        const updateResult = await this.productRepository.update(id, data);
+        if (updateResult.affected === 0) {
             throw new Error('Product not found');
         }
 
-        Object.assign(product, data);
-        return this.productRepository.save(product);
+        const updatedProduct = await this.findOne(id);
+        if (!updatedProduct) {
+            throw new Error('Product not found after update');
+        }
+        return updatedProduct;
     }
 
     async remove(id: number): Promise<void> {

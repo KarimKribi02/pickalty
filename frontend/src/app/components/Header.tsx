@@ -32,7 +32,7 @@ export default function Header() {
 
     useEffect(() => {
         setMounted(true);
-        api.getCategories(true).then(setCategories).catch(console.error);
+        api.getCategoriesWithProducts().then(setCategories).catch(console.error);
     }, []);
 
     // Flatten categories for the dropdown
@@ -92,7 +92,7 @@ export default function Header() {
             <span>
                 {parts.map((part, i) =>
                     part.toLowerCase() === highlight.toLowerCase() ? (
-                        <span key={i} className="text-[#BF1737] font-bold">{part}</span>
+                        <span key={i} className="text-[#99cc00] font-bold">{part}</span>
                     ) : (
                         <span key={i}>{part}</span>
                     )
@@ -112,28 +112,28 @@ export default function Header() {
     };
 
     return (
-        <header className="w-full bg-white sticky top-0 md:relative z-[100] md:z-auto shadow-sm md:shadow-none">
+        <header className="w-full bg-[#070707] sticky top-0 md:relative z-[100] md:z-auto shadow-sm md:shadow-none">
             {/* Top Bar - Hidden on small mobile */}
-            <div className="border-b border-slate-200 py-2.5 hidden sm:block">
+            <div className="border-b border-white/5 py-2.5 hidden sm:block">
                 <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
-                    <div className="text-[13px] sm:text-[14px] font-medium text-slate-600 truncate">
-                        {settingsLoading ? (
+                    <div className="text-[13px] sm:text-[14px] font-medium text-slate-400 truncate">
+                        {(!mounted || settingsLoading) ? (
                             <div className="w-32 h-4 bg-slate-100 animate-pulse rounded" />
                         ) : (
-                            settings?.storeName || 'Droguerie Maroc'
+                            settings?.storeName || 'MOL Trottinette'
                         )}
                     </div>
                     <div className="flex items-center gap-4 sm:gap-6">
-                        <Link href="/contact" className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-700 hover:text-[#BF1737] transition-colors">
-                            <Mail size={16} className="text-[#BF1737]" /> <span>Contact</span>
+                        <Link href="/contact" className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors">
+                            <Mail size={16} className="text-[#99cc00]" /> <span>Contact</span>
                         </Link>
                         <a 
                             href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || settings?.phoneNumber || '').replace(/\D/g, '')}`} 
                             target="_blank" 
                             rel="noopener noreferrer" 
-                            className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-700 hover:text-[#BF1737] transition-colors"
+                            className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors"
                         >
-                            <MessageCircle size={16} className="text-[#BF1737]" /> <span>Besoin d&apos;aide ?</span>
+                            <MessageCircle size={16} className="text-[#99cc00]" /> <span>Besoin d&apos;aide ?</span>
                         </a>
                     </div>
                 </div>
@@ -143,36 +143,38 @@ export default function Header() {
             <div className="py-2.5 sm:py-3 relative">
                 <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 md:gap-10">
                     
-                    {/* Mobile Menu Trigger & Logo */}
-                    <div className="flex items-center gap-3">
-                        {/* Mobile Menu Button - Displayed on mobile only */}
-                        <button 
-                            className="md:hidden p-2 -ml-2 text-slate-700 hover:text-[#BF1737] transition-colors"
-                            onClick={() => {
-                                // Trigger custom event for Navbar to open
-                                document.dispatchEvent(new CustomEvent('open-mobile-menu'));
-                            }}
-                        >
-                            <Menu size={24} />
-                        </button>
+                    {/* Logo Container - Balanced with Icons */}
+                    <div className="flex-1 flex items-center justify-start min-w-[160px]">
+                        <div className="flex items-center gap-3">
+                            {/* Mobile Menu Button - Displayed on mobile only */}
+                            <button 
+                                className="md:hidden p-2 -ml-2 text-white hover:text-[#99cc00] transition-colors"
+                                onClick={() => {
+                                    // Trigger custom event for Navbar to open
+                                    document.dispatchEvent(new CustomEvent('open-mobile-menu'));
+                                }}
+                            >
+                                <Menu size={24} />
+                            </button>
 
-                        <Link href="/" className="shrink-0 group">
-                            <div className="relative w-[110px] h-[48px] sm:w-[140px] sm:h-[56px] md:w-[160px] md:h-[64px]">
-                                {settingsLoading ? (
-                                    <div className="w-full h-full bg-slate-50 animate-pulse rounded-lg" />
-                                ) : (
-                                        <Image
-                                            src={settings?.logoUrl || "/mol2.jpeg"}
-                                            alt={settings?.storeName || "MOL Droguerie – Meilleur Prix"}
-                                            fill
-                                            style={{ objectFit: 'contain', mixBlendMode: settings?.logoUrl ? 'normal' : 'multiply' }}
-                                            priority
-                                            unoptimized={true}
-                                            sizes="(max-width: 640px) 110px, (max-width: 1024px) 140px, 160px"
-                                        />
-                                )}
-                            </div>
-                        </Link>
+                            <Link href="/" className="shrink-0 group">
+                                <div className="relative w-[110px] h-[48px] sm:w-[140px] sm:h-[56px] md:w-[160px] md:h-[64px]">
+                                    {(!mounted || settingsLoading) ? (
+                                        <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
+                                    ) : (
+                                            <Image
+                                                src={settings?.logoUrl || "/mol2.jpeg"}
+                                                alt={settings?.storeName || "MOL Trottinette – Mobilité Urbaine"}
+                                                fill
+                                                style={{ objectFit: 'contain' }}
+                                                priority
+                                                unoptimized={true}
+                                                sizes="(max-width: 640px) 110px, (max-width: 1024px) 140px, 160px"
+                                            />
+                                    )}
+                                </div>
+                            </Link>
+                        </div>
                     </div>
 
                     {/* Desktop Search Bar - Hidden on mobile, shown on md+ */}
@@ -182,7 +184,7 @@ export default function Header() {
                             <div className="fixed inset-0 bg-black/5 z-[80]" onClick={() => setShowSuggestions(false)} />
                         )}
 
-                        <div className={`flex w-full items-center rounded-[7px] bg-[#F2F4F7] border border-[#E5E7EB] h-[46px] group transition-all relative z-[90] ${showSuggestions ? 'bg-white ring-8 ring-black/5 border-[#BF1737]/20' : 'focus-within:bg-white focus-within:border-[#BF1737]/30'}`}>
+                        <div className={`flex w-full items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative z-[90] ${showSuggestions ? 'bg-[#111] ring-8 ring-black/20 border-[#99cc00]/20' : 'focus-within:bg-[#111] focus-within:border-[#99cc00]/30'}`}>
                             <input
                                 type="text"
                                 placeholder="Rechercher des produits"
@@ -193,16 +195,16 @@ export default function Header() {
                                 }}
                                 onFocus={() => setShowSuggestions(true)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                                className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-slate-600 placeholder:text-slate-400 border-none"
+                                className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
                             />
 
                             {searchQuery && (
-                                <button
+                                    <button
                                     onClick={() => {
                                         setSearchQuery('');
                                         setSuggestedProducts([]);
                                     }}
-                                    className="p-2 text-slate-400 hover:text-[#BF1737] transition-colors"
+                                    className="p-2 text-slate-500 hover:text-[#99cc00] transition-colors"
                                 >
                                     <X size={16} />
                                 </button>
@@ -212,16 +214,16 @@ export default function Header() {
                                 <div className="relative h-[32px]" ref={dropdownRef}>
                                     <button
                                         onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                                        className="flex items-center gap-2 px-4 h-full text-[13px] font-semibold text-slate-700 bg-[#E2E8F0] rounded-[7px] hover:bg-[#D8DEE6] transition-colors whitespace-nowrap min-w-[160px] justify-between"
+                                        className="flex items-center gap-2 px-4 h-full text-[13px] font-semibold text-white bg-white/10 rounded-[7px] hover:bg-white/20 transition-colors whitespace-nowrap min-w-[160px] justify-between"
                                     >
                                         <span className="truncate">{selectedCategory ? selectedCategory.name : 'Toutes Les Catégories'}</span>
-                                        <ChevronDown size={14} strokeWidth={2.5} className={`text-slate-500 transition-transform duration-300 ${isCategoryOpen ? 'rotate-180' : ''}`} />
+                                        <ChevronDown size={14} strokeWidth={2.5} className={`text-slate-400 transition-transform duration-300 ${isCategoryOpen ? 'rotate-180' : ''}`} />
                                     </button>
 
                                     {isCategoryOpen && (
-                                        <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[240px] bg-white rounded-[12px] shadow-[0_12px_40px_rgba(0,0,0,0.15)] border border-slate-200 py-2 animate-in fade-in zoom-in duration-200 origin-top">
+                                        <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[240px] bg-[#111] rounded-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
                                             {/* Arrow Pointer */}
-                                            <div className="absolute -top-1.5 right-6 w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45"></div>
+                                            <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#111] border-t border-l border-white/10 rotate-45"></div>
 
                                             <div className="max-h-[360px] overflow-y-auto custom-scrollbar">
                                                 <button
@@ -229,7 +231,7 @@ export default function Header() {
                                                         setSelectedCategory(null);
                                                         setIsCategoryOpen(false);
                                                     }}
-                                                    className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-400/80 border-b border-slate-50 hover:bg-slate-50 transition-colors"
+                                                    className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-500 border-b border-white/5 hover:bg-white/5 transition-colors"
                                                 >
                                                     Toutes les catég...
                                                 </button>
@@ -240,7 +242,7 @@ export default function Header() {
                                                             setSelectedCategory(cat);
                                                             setIsCategoryOpen(false);
                                                         }}
-                                                        className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-slate-50 ${selectedCategory?.id === cat.id ? 'text-[#BF1737] bg-slate-50' : 'text-slate-800'} ${cat.parentId ? 'pl-8 text-[13px] border-l-2 border-transparent' : ''}`}
+                                                        className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-white/5 ${selectedCategory?.id === cat.id ? 'text-[#99cc00] bg-white/5' : 'text-slate-300'} ${cat.parentId ? 'pl-8 text-[13px] border-l-2 border-transparent' : ''}`}
                                                     >
                                                         {cat.name}
                                                     </button>
@@ -252,7 +254,7 @@ export default function Header() {
 
                                 <button
                                     onClick={handleSearch}
-                                    className="flex h-[34px] w-[34px] shrink-0 items-center justify-center bg-[#BF1737] text-white rounded-[7px] transition-all hover:bg-[#A1132F] active:scale-95 shadow-sm"
+                                    className="flex h-[34px] w-[34px] shrink-0 items-center justify-center bg-[#99cc00] text-black rounded-[7px] transition-all hover:bg-[#b4f500] active:scale-95 shadow-sm"
                                 >
                                     <Search size={18} strokeWidth={3} />
                                 </button>
@@ -261,14 +263,14 @@ export default function Header() {
 
                         {/* Search Suggestions Panel */}
                         {showSuggestions && searchQuery.length >= 2 && (
-                            <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[100] bg-white rounded-b-[12px] shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                            <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[100] bg-[#0D0D0D] rounded-b-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                                 <div className="max-h-[500px] overflow-y-auto custom-scrollbar pb-2">
 
                                     {/* Category Suggestions */}
                                     <div className="mt-2">
-                                        <div className="flex items-center gap-3 px-6 py-2 bg-slate-50/50">
-                                            <div className="w-1.5 h-6 bg-[#BF1737] rounded-full"></div>
-                                            <span className="text-[12px] font-bold text-slate-400 uppercase tracking-wider">Suggestions de catégories</span>
+                                        <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
+                                            <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
+                                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de catégories</span>
                                         </div>
                                         <div className="mt-1">
                                             {flatCategories
@@ -281,7 +283,7 @@ export default function Header() {
                                                             setSelectedCategory(cat);
                                                             handleSearch();
                                                         }}
-                                                        className="w-full text-left px-10 py-2.5 text-[14px] font-medium text-slate-600 hover:bg-slate-50 hover:text-[#BF1737] transition-colors"
+                                                        className="w-full text-left px-10 py-2.5 text-[14px] font-medium text-slate-400 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
                                                     >
                                                         {cat.name}
                                                     </button>
@@ -295,9 +297,9 @@ export default function Header() {
 
                                     {/* Product Suggestions */}
                                     <div className="mt-4">
-                                        <div className="flex items-center gap-3 px-6 py-2 bg-slate-50/50">
-                                            <div className="w-1.5 h-6 bg-[#BF1737] rounded-full"></div>
-                                            <span className="text-[12px] font-bold text-slate-400 uppercase tracking-wider">Suggestions de produits</span>
+                                        <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
+                                            <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
+                                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de produits</span>
                                         </div>
                                         <div className="mt-2 px-6 space-y-1">
                                             {suggestedProducts.map(product => (
@@ -307,9 +309,9 @@ export default function Header() {
                                                         router.push(`/products/${product.id}`);
                                                         setShowSuggestions(false);
                                                     }}
-                                                    className="w-full flex items-center gap-4 p-2 rounded-lg hover:bg-slate-50 transition-colors group text-left"
+                                                    className="w-full flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group text-left"
                                                 >
-                                                    <div className="w-12 h-12 rounded-md bg-white border border-slate-200 flex-shrink-0 overflow-hidden">
+                                                    <div className="w-12 h-12 rounded-md bg-[#111] border border-white/10 flex-shrink-0 overflow-hidden">
                                                         <img
                                                             src={product.imageUrl || '/placeholder-product.png'}
                                                             alt={product.name}
@@ -317,10 +319,10 @@ export default function Header() {
                                                         />
                                                     </div>
                                                     <div className="flex flex-col min-w-0">
-                                                        <span className="text-[14px] font-medium text-slate-700 truncate group-hover:text-[#BF1737] transition-colors">
+                                                        <span className="text-[14px] font-medium text-slate-300 truncate group-hover:text-[#99cc00] transition-colors">
                                                             {highlightText(product.name, searchQuery)}
                                                         </span>
-                                                        <span className="text-[13px] font-bold text-[#BF1737] mt-0.5">
+                                                        <span className="text-[13px] font-bold text-[#99cc00] mt-0.5">
                                                             {product.price.toLocaleString('fr-MA', { minimumFractionDigits: 2 })} MAD
                                                         </span>
                                                     </div>
@@ -331,7 +333,7 @@ export default function Header() {
                                             )}
                                             {isLoading && (
                                                 <div className="px-4 py-3 flex items-center gap-2 text-[13px] text-slate-400">
-                                                    <div className="w-4 h-4 border-2 border-[#BF1737] border-t-transparent rounded-full animate-spin"></div>
+                                                    <div className="w-4 h-4 border-2 border-[#99cc00] border-t-transparent rounded-full animate-spin"></div>
                                                     Recherche en cours...
                                                 </div>
                                             )}
@@ -340,50 +342,52 @@ export default function Header() {
 
                                     <button
                                         onClick={handleSearch}
-                                        className="w-full mt-4 py-3 border-t border-slate-50 text-[13px] font-bold text-[#BF1737] hover:bg-slate-50 transition-colors uppercase tracking-widest"
+                                        className="w-full mt-4 py-3 border-t border-white/5 text-[13px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
                                     >
                                         Voir tous les résultats
                                     </button>
                                 </div>
                             </div>
                         )}
-                    </div>
-
-                    {/* Action Icons & Mobile Search Trigger */}
-                    <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
-                        {/* Mobile Search Button */}
+                    {/* Action Icons & Mobile Search Trigger - Balanced with Logo */}
+                    <div className="flex-1 flex items-center justify-end min-w-[160px] gap-2 sm:gap-4 md:gap-6">
+                        {/* Mobile Search Button - Only shown on mobile */}
                         <button 
-                            className="md:hidden p-2 text-slate-700 hover:text-[#BF1737] transition-colors"
+                            className="md:hidden p-2 text-white hover:text-[#99cc00] transition-colors"
                             onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
                         >
                             {isMobileSearchOpen ? <X size={22} /> : <Search size={22} />}
                         </button>
 
-                        <Link href="/compare" className="group relative transition-all p-1 sm:p-0">
-                            <GitCompare size={22} strokeWidth={1.5} className="text-slate-900 transition-colors group-hover:text-[#BF1737]" />
-                            <span className="absolute -right-1 -top-1 sm:-right-2 sm:-top-2 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#BF1737] text-[9px] sm:text-[10px] font-black text-white ring-2 ring-white">
-                                {mounted ? compareCount : 0}
-                            </span>
-                        </Link>
-                        <Link href="/wishlist" className="group relative transition-all p-1 sm:p-0">
-                            <Heart size={22} strokeWidth={1.5} className="text-slate-900 transition-colors group-hover:text-[#BF1737]" />
-                            <span className="absolute -right-1 -top-1 sm:-right-2 sm:-top-2 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#BF1737] text-[9px] sm:text-[10px] font-black text-white ring-2 ring-white">{mounted ? wishlistCount : 0}</span>
-                        </Link>
-                        <Link href="/cart" className="group relative transition-all p-1 sm:p-0">
-                            <ShoppingBag size={22} strokeWidth={1.5} className="text-slate-900 transition-colors group-hover:text-[#BF1737]" />
-                            <span className="absolute -right-1 -top-1 sm:-right-2 sm:-top-2 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#BF1737] text-[9px] sm:text-[10px] font-black text-white ring-2 ring-white">
-                                {mounted ? totalItems : 0}
-                            </span>
-                        </Link>
+                        {/* Mobile Only Action Icons */}
+                        <div className="flex md:hidden items-center gap-2">
+                            <Link href="/compare" className="group relative transition-all p-1">
+                                <GitCompare size={20} className="text-white" />
+                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">
+                                    {mounted ? compareCount : 0}
+                                </span>
+                            </Link>
+                            <Link href="/wishlist" className="group relative transition-all p-1">
+                                <Heart size={20} className="text-white" />
+                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">{mounted ? wishlistCount : 0}</span>
+                            </Link>
+                            <Link href="/cart" className="group relative transition-all p-1">
+                                <ShoppingBag size={20} className="text-white" />
+                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">
+                                    {mounted ? totalItems : 0}
+                                </span>
+                            </Link>
+                        </div>
                     </div>
+  </div>
                 </div>
 
                 {/* Mobile Search Bar - Collapsible */}
                 {isMobileSearchOpen && (
-                    <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-200 p-4 shadow-xl z-[110] animate-in slide-in-from-top duration-300">
+                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#070707] border-b border-white/10 p-4 shadow-xl z-[110] animate-in slide-in-from-top duration-300">
                         <div className="relative flex items-center" ref={searchContainerRef}>
-                            <div className="flex flex-1 items-center rounded-[7px] bg-[#F2F4F7] border border-[#E5E7EB] h-[46px] group transition-all relative">
-                                <Search size={18} className="ml-4 text-slate-400" />
+                            <div className="flex flex-1 items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative">
+                                <Search size={18} className="ml-4 text-slate-500" />
                                 <input
                                     type="text"
                                     placeholder="Rechercher des produits..."
@@ -394,13 +398,13 @@ export default function Header() {
                                     }}
                                     onFocus={() => setShowSuggestions(true)}
                                     onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                                    className="w-full bg-transparent h-full px-3 text-[14px] font-medium outline-none text-slate-600 placeholder:text-slate-400 border-none"
+                                    className="w-full bg-transparent h-full px-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
                                     autoFocus
                                 />
                                 {searchQuery && (
                                     <button
                                         onClick={() => setSearchQuery('')}
-                                        className="p-2 mr-1 text-slate-400 hover:text-[#BF1737]"
+                                        className="p-2 mr-1 text-slate-500 hover:text-[#99cc00]"
                                     >
                                         <X size={16} />
                                     </button>
@@ -408,7 +412,7 @@ export default function Header() {
                             </div>
                             <button 
                                 onClick={handleSearch}
-                                className="ml-2 h-[46px] px-5 bg-[#BF1737] text-white rounded-[7px] font-bold text-sm"
+                                className="ml-2 h-[46px] px-5 bg-[#99cc00] text-black rounded-[7px] font-bold text-sm"
                             >
                                 OK
                             </button>

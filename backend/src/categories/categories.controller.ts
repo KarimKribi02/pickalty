@@ -11,6 +11,11 @@ export class CategoriesController {
         return this.categoriesService.findAll(activeOnly);
     }
 
+    @Get('with-products')
+    findWithProducts() {
+        return this.categoriesService.findWithProducts();
+    }
+
     @Get('count')
     async count() {
         const total = await this.categoriesService.count();

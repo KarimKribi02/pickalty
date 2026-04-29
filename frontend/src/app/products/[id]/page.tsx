@@ -109,17 +109,17 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
     if (loading) {
         return (
-        <div className="flex h-screen items-center justify-center bg-white">
-                <div className="animate-spin rounded-full h-10 w-10 border-[3px] border-slate-200 border-t-[#BF1737]"></div>
+        <div className="flex h-screen items-center justify-center bg-[#070707]">
+                <div className="animate-spin rounded-full h-10 w-10 border-[3px] border-white/10 border-t-[#99cc00]"></div>
             </div>
         );
     }
 
     if (!product) {
         return (
-            <div className="flex h-screen flex-col items-center justify-center gap-4 bg-white">
-                <h1 className="text-2xl font-bold text-slate-900">Produit non trouvé</h1>
-                <a href="/products" className="text-[#BF1737] hover:underline">Retour à la boutique</a>
+            <div className="flex h-screen flex-col items-center justify-center gap-4 bg-[#070707]">
+                <h1 className="text-2xl font-bold text-white">Produit non trouvé</h1>
+                <a href="/products" className="text-[#99cc00] hover:underline">Retour à la boutique</a>
             </div>
         );
     }
@@ -138,25 +138,25 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
     };
 
     return (
-        <div className="flex-1 flex flex-col bg-white">
+        <div className="flex-1 flex flex-col bg-[#070707]">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
 
                 {/* ═══════ BREADCRUMB ═══════ */}
-                <nav className="flex items-center gap-1.5 text-[13px] text-slate-500 py-4 border-b border-slate-100 mb-8 flex-wrap">
-                    <Link href="/" className="hover:text-[#BF1737] transition-colors">Accueil</Link>
+                <nav className="flex items-center gap-1.5 text-[13px] text-slate-400 py-4 border-b border-white/5 mb-8 flex-wrap">
+                    <Link href="/" className="hover:text-[#99cc00] transition-colors">Accueil</Link>
                     {product.category && (
                         <>
-                            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+                            <ChevronRight className="w-3.5 h-3.5 text-white/20" />
                             <Link
                                 href={`/products?categoryId=${product.categoryId}`}
-                                className="hover:text-[#BF1737] transition-colors"
+                                className="hover:text-[#99cc00] transition-colors"
                             >
                                 {product.category.name}
                             </Link>
                         </>
                     )}
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-                    <span className="text-slate-800 font-medium">{product.name}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-white/20" />
+                    <span className="text-white font-medium">{product.name}</span>
                 </nav>
 
                 {/* ═══════ PRODUCT MAIN SECTION ═══════ */}
@@ -164,12 +164,12 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                     {/* ── LEFT: Product Image & Gallery ── */}
                     <div className="w-full lg:w-[450px] flex-shrink-0 z-20">
-                        <div className="border border-slate-200 rounded-2xl relative bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <div className="border border-white/5 rounded-2xl relative bg-[#111] shadow-sm hover:shadow-md transition-shadow">
                             <div className="aspect-square flex items-center justify-center p-6 relative">
                                 {activeImage ? (
                                     <ProductImageZoom src={activeImage} alt={product.name} />
                                 ) : (
-                                    <div className="text-slate-200 flex flex-col items-center gap-4">
+                                    <div className="text-white/20 flex flex-col items-center gap-4">
                                         <MessageCircleWarning size={64} strokeWidth={1} />
                                         <p className="text-sm font-medium">Aucune image disponible</p>
                                     </div>
@@ -183,10 +183,10 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                     <button
                                         key={idx}
                                         onClick={() => setActiveImage(img)}
-                                        className={`w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] flex-shrink-0 rounded-xl border-2 transition-all p-1 bg-white overflow-hidden hover:shadow-md ${
+                                        className={`w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] flex-shrink-0 rounded-xl border-2 transition-all p-1 bg-[#111] overflow-hidden hover:shadow-md ${
                                             activeImage === img 
-                                                ? 'border-[#BF1737] shadow-lg shadow-[#BF1737]/10' 
-                                                : 'border-slate-100 hover:border-slate-300'
+                                                ? 'border-[#99cc00] shadow-lg shadow-[#99cc00]/10' 
+                                                : 'border-white/5 hover:border-white/20'
                                         }`}
                                     >
                                         <img src={img} alt="" className="w-full h-full object-contain" />
@@ -198,7 +198,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         {/* If only one image (backwards compatibility or simple products) */}
                         {(!product.imageUrls || product.imageUrls.length <= 1) && product.imageUrl && (
                              <div className="flex gap-2 mt-4">
-                                <div className="w-[70px] h-[70px] border-2 border-[#BF1737] rounded-xl overflow-hidden p-1 bg-white shadow-lg shadow-[#BF1737]/10">
+                                <div className="w-[70px] h-[70px] border-2 border-[#99cc00] rounded-xl overflow-hidden p-1 bg-[#111] shadow-lg shadow-[#99cc00]/10">
                                     <img src={product.imageUrl} alt="" className="w-full h-full object-contain" />
                                 </div>
                             </div>
@@ -208,7 +208,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                     {/* ── CENTER: Product Info ── */}
                     <div className="flex-1 min-w-0">
                         {/* Product Name */}
-                        <h1 className="text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px] font-bold text-[#1a1a2e] leading-tight mb-3">
+                        <h1 className="text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px] font-bold text-white leading-tight mb-3">
                             {product.name}
                         </h1>
 
@@ -216,31 +216,31 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         <div className="flex items-center gap-2 mb-3 relative group cursor-pointer w-fit">
                             <div className="flex">
                                 {[1, 2, 3, 4, 5].map((s) => (
-                                    <Star key={s} className={`w-[14px] h-[14px] ${Math.round(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-slate-200'}`} />
+                                    <Star key={s} className={`w-[14px] h-[14px] ${Math.round(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-white/10'}`} />
                                 ))}
                             </div>
-                            <span className="text-[13px] text-slate-600 hover:text-[#BF1737] hover:underline transition-colors">{reviews.length} Avis</span>
+                            <span className="text-[13px] text-slate-400 hover:text-[#99cc00] hover:underline transition-colors">{reviews.length} Avis</span>
 
                             {/* Hover Status Dropdown (Tooltip) */}
-                            <div className="absolute top-full left-0 mt-2 w-[320px] bg-white border border-slate-200 shadow-xl rounded-xl p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto origin-top-left transform scale-95 group-hover:scale-100 z-50">
+                            <div className="absolute top-full left-0 mt-2 w-[320px] bg-[#111] border border-white/10 shadow-xl rounded-xl p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto origin-top-left transform scale-95 group-hover:scale-100 z-50">
                                 <div className="flex items-center gap-3 mb-2">
                                     <div className="flex">
                                         {[1, 2, 3, 4, 5].map((s) => (
-                                            <Star key={`tooltip-${s}`} className={`w-[18px] h-[18px] ${Math.round(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-slate-200'}`} />
+                                            <Star key={`tooltip-${s}`} className={`w-[18px] h-[18px] ${Math.round(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-white/10'}`} />
                                         ))}
                                     </div>
-                                    <span className="text-[16px] font-bold text-slate-900">{averageRating.toFixed(1)} sur 5</span>
+                                    <span className="text-[16px] font-bold text-white">{averageRating.toFixed(1)} sur 5</span>
                                 </div>
-                                <p className="text-[13px] text-slate-500 mb-4">{reviews.length} évaluations globales</p>
+                                <p className="text-[13px] text-slate-400 mb-4">{reviews.length} évaluations globales</p>
                                 
                                 <div className="space-y-2">
                                     {[5, 4, 3, 2, 1].map((star) => {
                                         const count = ratingCounts[star as keyof typeof ratingCounts];
                                         const percentage = reviews.length > 0 ? Math.round((count / reviews.length) * 100) : 0;
                                         return (
-                                            <div key={star} className="flex items-center gap-3 text-[13px] text-slate-600">
+                                            <div key={star} className="flex items-center gap-3 text-[13px] text-slate-400">
                                                 <button 
-                                                    className="min-w-[55px] text-[#007185] hover:text-[#C7511F] hover:underline text-left font-medium"
+                                                    className="min-w-[55px] text-[#99cc00] hover:text-[#b4f500] hover:underline text-left font-medium"
                                                     onClick={() => {
                                                         setActiveTab('avis');
                                                         document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth' });
@@ -248,10 +248,10 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                                 >
                                                     {star} {star === 1 ? 'étoile' : 'étoiles'}
                                                 </button>
-                                                <div className="flex-1 h-[14px] bg-sky-50 border border-slate-300 rounded-sm overflow-hidden flex shadow-inner">
+                                                <div className="flex-1 h-[14px] bg-white/5 border border-white/10 rounded-sm overflow-hidden flex shadow-inner">
                                                     <div className="h-full bg-[#FFA41C]" style={{ width: `${percentage}%` }}></div>
                                                 </div>
-                                                <div className="min-w-[40px] text-right text-[#007185] hover:text-[#C7511F] hover:underline font-medium cursor-pointer"
+                                                <div className="min-w-[40px] text-right text-[#99cc00] hover:text-[#b4f500] hover:underline font-medium cursor-pointer"
                                                      onClick={() => {
                                                         setActiveTab('avis');
                                                         document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth' });
@@ -274,40 +274,40 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         {/* Short Description */}
                         {product.description ? (
                             <div 
-                                className="text-[14px] text-slate-600 leading-relaxed mb-4 line-clamp-3 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:mb-1 [&_p]:mb-1"
+                                className="text-[14px] text-slate-400 leading-relaxed mb-4 line-clamp-3 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-white [&_h1]:mb-1 [&_p]:mb-1"
                                 dangerouslySetInnerHTML={{ __html: product.description }}
                             />
                         ) : (
-                            <p className="text-[14px] text-slate-600 leading-relaxed mb-4">
+                            <p className="text-[14px] text-slate-400 leading-relaxed mb-4">
                                 {product.name}. Livraison Maroc.
                             </p>
                         )}
 
                         {/* Wishlist & Compare */}
-                        <div className="flex items-center gap-6 mb-6 pb-6 border-b border-slate-100">
+                        <div className="flex items-center gap-6 mb-6 pb-6 border-b border-white/5">
                             <button
                                 onClick={() => toggleWishlist(product.id)}
-                                className={`flex items-center gap-2 text-[13px] transition-colors ${inWishlist ? 'text-[#BF1737]' : 'text-slate-600 hover:text-[#BF1737]'}`}
+                                className={`flex items-center gap-2 text-[13px] transition-colors ${inWishlist ? 'text-[#99cc00]' : 'text-slate-400 hover:text-[#99cc00]'}`}
                             >
                                 <Heart className={`w-4 h-4 ${inWishlist ? 'fill-current' : ''}`} />
                                 Liste de souhaits
                             </button>
                             <button
                                 onClick={() => toggleCompare(product.id)}
-                                className={`flex items-center gap-2 text-[13px] transition-colors ${isInCompare(product.id) ? 'text-[#BF1737]' : 'text-slate-600 hover:text-[#BF1737]'}`}
+                                className={`flex items-center gap-2 text-[13px] transition-colors ${isInCompare(product.id) ? 'text-[#99cc00]' : 'text-slate-400 hover:text-[#99cc00]'}`}
                             >
-                                <GitCompare className={`w-4 h-4 ${isInCompare(product.id) ? 'text-[#BF1737]' : ''}`} />
+                                <GitCompare className={`w-4 h-4 ${isInCompare(product.id) ? 'text-[#99cc00]' : ''}`} />
                                 Comparer
                             </button>
                         </div>
 
                         {/* Price */}
                         <div className="flex items-baseline flex-wrap gap-3 mb-5">
-                            <span className="text-[24px] sm:text-[28px] font-bold text-[#BF1737]">
+                            <span className="text-[24px] sm:text-[28px] font-bold text-[#99cc00]">
                                 {Number(product.price).toFixed(2).replace('.', ',')} MAD
                             </span>
                             {product.oldPrice && product.oldPrice > product.price && (
-                                <span className="text-[14px] sm:text-[16px] text-slate-400 line-through">
+                                <span className="text-[14px] sm:text-[16px] text-white/20 line-through">
                                     {Number(product.oldPrice).toFixed(2).replace('.', ',')} MAD
                                 </span>
                             )}
@@ -316,24 +316,24 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         {/* Quantity & Add to Cart */}
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-6">
                             <div className="flex items-center gap-4">
-                                <span className="text-[14px] text-slate-700 font-bold uppercase tracking-wider">Quantité</span>
-                                <div className="flex items-center border border-slate-200 rounded-[20px] overflow-hidden bg-white shadow-sm">
+                                <span className="text-[14px] text-slate-300 font-bold uppercase tracking-wider">Quantité</span>
+                                <div className="flex items-center border border-white/10 rounded-[20px] overflow-hidden bg-white/5 shadow-sm">
                                     <input
                                         type="text"
                                         value={quantity}
                                         readOnly
-                                        className="w-[50px] h-[48px] text-center text-[15px] font-bold border-none outline-none bg-transparent text-slate-900"
+                                        className="w-[50px] h-[48px] text-center text-[15px] font-bold border-none outline-none bg-transparent text-white"
                                     />
-                                    <div className="flex flex-col border-l border-slate-100">
+                                    <div className="flex flex-col border-l border-white/5">
                                         <button
                                             onClick={() => setQuantity(q => Math.min(q + 1, product.stock || 99))}
-                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-400 hover:bg-slate-50 hover:text-[#BF1737] border-b border-slate-100 transition-colors"
+                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] border-b border-white/5 transition-colors"
                                         >
                                             <Plus className="w-3.5 h-3.5" />
                                         </button>
                                         <button
                                             onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-400 hover:bg-slate-50 hover:text-[#BF1737] transition-colors"
+                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
                                         >
                                             <Minus className="w-3.5 h-3.5" />
                                         </button>
@@ -350,7 +350,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                         imageUrl: product.imageUrl
                                     }, quantity);
                                 }}
-                                className="h-[48px] px-8 bg-[#BF1737] text-white text-[13px] font-black uppercase tracking-[0.1em] rounded-[20px] hover:bg-[#a01430] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-[#BF1737]/20 transform hover:-translate-y-0.5 active:translate-y-0"
+                                className="h-[48px] px-8 bg-[#99cc00] text-black text-[13px] font-black uppercase tracking-[0.1em] rounded-[20px] hover:bg-[#b4f500] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-[#99cc00]/20 transform hover:-translate-y-0.5 active:translate-y-0"
                             >
                                 <ShoppingCart className="w-4.5 h-4.5" />
                                 <span className="whitespace-nowrap">Ajouter au panier</span>
@@ -370,7 +370,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 }, settings?.phoneNumber);
                                 window.open(whatsappLink, '_blank');
                             }}
-                            className="w-full h-[52px] bg-[#1a1a2e] text-white rounded-[20px] hover:bg-[#111122] transition-all flex items-center justify-center relative overflow-hidden group mb-10 shadow-xl shadow-slate-200"
+                            className="w-full h-[52px] bg-white/5 border border-white/10 text-white rounded-[20px] hover:bg-white/10 transition-all flex items-center justify-center relative overflow-hidden group mb-10 shadow-xl shadow-black/50"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                             <div className="flex items-center gap-3 z-10">
@@ -380,11 +380,11 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         </button>
 
                         {/* Product Meta */}
-                        <div className="space-y-2 pt-5 border-t border-slate-100 text-[13px]">
+                        <div className="space-y-2 pt-5 border-t border-white/5 text-[13px]">
                             {product.sku && (
                                 <div className="flex items-center gap-2">
                                     <span className="text-slate-500 font-medium">SKU :</span>
-                                    <span className="text-slate-700">{product.sku}</span>
+                                    <span className="text-slate-300">{product.sku}</span>
                                 </div>
                             )}
                             {product.category && (
@@ -392,14 +392,14 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                     <span className="text-slate-500 font-medium">Catégories :</span>
                                     <Link
                                         href={`/products?categoryId=${product.categoryId}`}
-                                        className="text-[#BF1737] hover:underline"
+                                        className="text-[#99cc00] hover:underline"
                                     >
                                         {product.category.name}
                                     </Link>
                                 </div>
                             )}
                             {product.tags && product.tags.length > 0 && (
-                                <div className="flex items-center gap-2 flex-wrap text-[#BF1737]">
+                                <div className="flex items-center gap-2 flex-wrap text-[#99cc00]">
                                     <span className="text-slate-500 font-medium whitespace-nowrap">Tags :</span>
                                     {product.tags.map((tag, i) => (
                                         <div key={tag} className="flex items-center group">
@@ -410,7 +410,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                                 {tag}
                                             </Link>
                                             {i < product.tags!!.length - 1 && (
-                                                <span className="text-slate-400 ml-1 mr-2">,</span>
+                                                <span className="text-slate-500 ml-1 mr-2">,</span>
                                             )}
                                         </div>
                                     ))}
@@ -422,19 +422,19 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => handleShare('facebook')}
-                                        className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-[#1877F2] hover:text-white transition-colors"
+                                        className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#1877F2] hover:text-white transition-colors"
                                     >
                                         <Facebook className="w-3.5 h-3.5" />
                                     </button>
                                     <button
                                         onClick={() => handleShare('twitter')}
-                                        className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-black hover:text-white transition-colors"
+                                        className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-black hover:text-white transition-colors"
                                     >
                                         <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
                                     </button>
                                     <button
                                         onClick={() => handleShare('linkedin')}
-                                        className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-[#0A66C2] hover:text-white transition-colors"
+                                        className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#0A66C2] hover:text-white transition-colors"
                                     >
                                         <Linkedin className="w-3.5 h-3.5" />
                                     </button>
@@ -445,7 +445,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                     {/* ── RIGHT: Trust Badges Sidebar ── */}
                     <div className="w-full lg:w-[250px] flex-shrink-0">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 border border-slate-200 rounded-sm lg:divide-y divide-slate-100">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 border border-white/5 rounded-2xl lg:divide-y divide-white/5 bg-white/5">
                             {[
                                 {
                                     icon: <ShieldCheck className="w-6 h-6" />,
@@ -465,7 +465,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 {
                                     icon: <HelpCircle className="w-6 h-6" />,
                                     title: "CONSEILS D'EXPERTS",
-                                    desc: 'Experts en bricolage',
+                                    desc: 'Experts Mobilité',
                                 },
                                 {
                                     icon: <Headphones className="w-6 h-6" />,
@@ -473,13 +473,13 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                     desc: 'À votre écoute 7j/7',
                                 },
                             ].map((badge, i) => (
-                                <div key={i} className={`flex items-start gap-4 p-4 ${i % 2 === 0 && i !== 4 ? 'sm:border-r lg:border-r-0' : ''} ${i < 4 ? 'border-b' : ''} lg:border-none divide-slate-100`}>
-                                    <div className="text-[#BF1737] flex-shrink-0 mt-0.5">
+                                <div key={i} className={`flex items-start gap-4 p-4 ${i % 2 === 0 && i !== 4 ? 'sm:border-r lg:border-r-0' : ''} ${i < 4 ? 'border-b border-white/5' : ''} lg:border-none`}>
+                                    <div className="text-[#99cc00] flex-shrink-0 mt-0.5">
                                         {badge.icon}
                                     </div>
                                     <div>
-                                        <div className="text-[12px] font-bold text-[#1a1a2e] leading-tight">{badge.title}</div>
-                                        <div className="text-[12px] text-[#BF1737] leading-tight mt-0.5">{badge.desc}</div>
+                                        <div className="text-[12px] font-bold text-white leading-tight">{badge.title}</div>
+                                        <div className="text-[12px] text-[#99cc00] leading-tight mt-0.5">{badge.desc}</div>
                                     </div>
                                 </div>
                             ))}
@@ -490,7 +490,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                 {/* ═══════ TABS SECTION ═══════ */}
                 <div className="mb-16">
                     {/* Tab Headers */}
-                    <div className="flex justify-start sm:justify-center border-b border-slate-200 overflow-x-auto overflow-y-hidden custom-scrollbar-hide">
+                    <div className="flex justify-start sm:justify-center border-b border-white/5 overflow-x-auto overflow-y-hidden custom-scrollbar-hide">
                         {[
                             { key: 'description' as const, label: 'Description' },
                             { key: 'specification' as const, label: 'Spécification' },
@@ -500,13 +500,13 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 key={tab.key}
                                 onClick={() => setActiveTab(tab.key)}
                                 className={`relative px-6 sm:px-8 py-4 text-[14px] sm:text-[15px] font-semibold transition-colors whitespace-nowrap ${activeTab === tab.key
-                                    ? 'text-[#1a1a2e]'
-                                    : 'text-slate-400 hover:text-slate-600'
+                                    ? 'text-white'
+                                    : 'text-slate-500 hover:text-slate-300'
                                     }`}
                             >
                                 {tab.label}
                                 {activeTab === tab.key && (
-                                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 sm:w-3 sm:h-3 bg-[#BF1737] rounded-full translate-y-1.5" />
+                                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 sm:w-3 sm:h-3 bg-[#99cc00] rounded-full translate-y-1.5" />
                                 )}
                             </button>
                         ))}
@@ -520,13 +520,13 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                             <div className="max-w-3xl mx-auto">
                                 {product.description ? (
                                     <div 
-                                        className="text-[15px] text-slate-600 leading-relaxed max-w-none 
-                                        [&_h1]:text-2xl [&_h1]:font-black [&_h1]:text-slate-900 [&_h1]:mb-4 
+                                        className="text-[15px] text-slate-400 leading-relaxed max-w-none 
+                                        [&_h1]:text-2xl [&_h1]:font-black [&_h1]:text-white [&_h1]:mb-4 
                                         [&_p]:mb-4 [&_h1]:mt-8 [&_h1:first-child]:mt-0"
                                         dangerouslySetInnerHTML={{ __html: product.description }}
                                     />
                                 ) : (
-                                    <p className="text-[15px] text-slate-600 leading-relaxed text-center">
+                                    <p className="text-[15px] text-slate-400 leading-relaxed text-center">
                                         {product.name}. Produit professionnel de haute qualité, adapté aussi bien aux particuliers qu&apos;aux professionnels. Conçu pour offrir des performances optimales et une fiabilité durable. Livraison disponible partout au Maroc.
                                     </p>
                                 )}
@@ -537,7 +537,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         {activeTab === 'specification' && (
                             <div className="max-w-3xl mx-auto">
                                 <table className="w-full text-[14px]">
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-white/5">
                                         {[
                                             { label: 'Référence (SKU)', value: product.sku || 'N/A' },
                                             { label: 'Catégorie', value: product.category?.name || 'N/A' },
@@ -549,7 +549,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                         ].map((row, i) => (
                                             <tr key={i}>
                                                 <td className="py-3 pr-8 text-slate-500 font-medium w-[200px]">{row.label}</td>
-                                                <td className="py-3 text-slate-800 font-medium">{row.value}</td>
+                                                <td className="py-3 text-slate-300 font-medium">{row.value}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -561,14 +561,14 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         {activeTab === 'avis' && (
                             <div className="max-w-6xl mx-auto flex gap-12 lg:gap-20 flex-wrap lg:flex-nowrap justify-between items-start">
                                 {/* Left: Review Form */}
-                                <div className="flex-1 min-w-[300px] max-w-[450px] bg-slate-50/20 p-8 rounded-2xl border border-slate-100">
-                                    <h3 className="text-[18px] font-bold text-[#1a1a2e] mb-6">Ajouter un avis</h3>
+                                <div className="flex-1 min-w-[300px] max-w-[450px] bg-white/5 p-8 rounded-2xl border border-white/10">
+                                    <h3 className="text-[18px] font-bold text-white mb-6">Ajouter un avis</h3>
 
                                     <form onSubmit={handleSubmitReview}>
                                         {/* Star Rating */}
                                         <div className="mb-5">
-                                            <label className="text-[14px] font-semibold text-[#1a1a2e] mb-2 block">
-                                                Votre note <span className="text-[#BF1737]">*</span>
+                                            <label className="text-[14px] font-semibold text-white mb-2 block">
+                                                Votre note <span className="text-[#99cc00]">*</span>
                                             </label>
                                             <div className="flex gap-1.5">
                                                 {[1, 2, 3, 4, 5].map((s) => (
@@ -583,7 +583,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                                         <Star
                                                             className={`w-6 h-6 ${(hoverRating || reviewRating) >= s
                                                                 ? 'text-amber-400 fill-amber-400'
-                                                                : 'text-slate-200'
+                                                                : 'text-white/10'
                                                                 }`}
                                                         />
                                                     </button>
@@ -593,8 +593,8 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                                         {/* Name */}
                                         <div className="mb-5">
-                                            <label className="text-[14px] font-semibold text-[#1a1a2e] mb-2 block">
-                                                Nom <span className="text-[#BF1737]">*</span>
+                                            <label className="text-[14px] font-semibold text-white mb-2 block">
+                                                Nom <span className="text-[#99cc00]">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -602,14 +602,14 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                                 placeholder="Votre nom complet"
                                                 value={reviewName}
                                                 onChange={(e) => setReviewName(e.target.value)}
-                                                className="w-full h-[45px] border border-slate-200 rounded-xl px-4 text-[14px] outline-none focus:border-[#BF1737] focus:ring-4 focus:ring-[#BF1737]/5 transition-all bg-white"
+                                                className="w-full h-[45px] border border-white/10 rounded-xl px-4 text-[14px] outline-none focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all bg-[#070707] text-white"
                                             />
                                         </div>
 
                                         {/* Comment */}
                                         <div className="mb-6">
-                                            <label className="text-[14px] font-semibold text-[#1a1a2e] mb-2 block">
-                                                Commentaire <span className="text-[#BF1737]">*</span>
+                                            <label className="text-[14px] font-semibold text-white mb-2 block">
+                                                Commentaire <span className="text-[#99cc00]">*</span>
                                             </label>
                                             <textarea
                                                 required
@@ -617,14 +617,14 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                                 value={reviewComment}
                                                 onChange={(e) => setReviewComment(e.target.value)}
                                                 rows={5}
-                                                className="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] outline-none focus:border-[#BF1737] focus:ring-4 focus:ring-[#BF1737]/5 transition-all resize-vertical bg-white"
+                                                className="w-full border border-white/10 rounded-xl px-4 py-3 text-[14px] outline-none focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all resize-vertical bg-[#070707] text-white"
                                             />
                                         </div>
 
                                         {/* Submit */}
                                         <button 
                                             type="submit"
-                                            className="w-full h-[48px] bg-[#BF1737] text-white text-[14px] font-bold rounded-xl hover:bg-[#a01430] active:scale-[0.98] transition-all shadow-lg shadow-[#BF1737]/10"
+                                            className="w-full h-[48px] bg-[#99cc00] text-black text-[14px] font-bold rounded-xl hover:bg-[#b4f500] active:scale-[0.98] transition-all shadow-lg shadow-[#99cc00]/10"
                                         >
                                             Soumettre l&apos;avis
                                         </button>
@@ -634,17 +634,17 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 {/* Right: Reviews List */}
                                 <div className="flex-1 min-w-[300px]">
                                     <div className="flex items-center justify-between mb-8">
-                                        <h3 className="text-[18px] font-bold text-[#1a1a2e]">
+                                        <h3 className="text-[18px] font-bold text-white">
                                             Avis clients ({reviews.length})
                                         </h3>
                                         {reviews.length > 0 && (
-                                            <div className="flex items-center gap-3 bg-amber-50 px-4 py-2 rounded-lg border border-amber-100">
+                                            <div className="flex items-center gap-3 bg-amber-400/10 px-4 py-2 rounded-lg border border-amber-400/20">
                                                 <div className="flex">
                                                     {[1, 2, 3, 4, 5].map((s) => (
-                                                        <Star key={s} className={`w-3.5 h-3.5 ${Math.floor(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-slate-200'}`} />
+                                                        <Star key={s} className={`w-3.5 h-3.5 ${Math.floor(averageRating) >= s ? 'text-amber-400 fill-amber-400' : 'text-white/10'}`} />
                                                     ))}
                                                 </div>
-                                                <span className="text-[14px] font-bold text-amber-700">{averageRating.toFixed(1)}/5</span>
+                                                <span className="text-[14px] font-bold text-amber-500">{averageRating.toFixed(1)}/5</span>
                                             </div>
                                         )}
                                     </div>
@@ -652,30 +652,30 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                     {reviews.length > 0 ? (
                                         <div className="space-y-6 max-h-[550px] overflow-y-auto pr-4 custom-scrollbar">
                                             {reviews.map((rev, i) => (
-                                                <div key={i} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                                                <div key={i} className="bg-white/5 p-6 rounded-2xl border border-white/10 shadow-sm hover:shadow-md transition-shadow">
                                                     <div className="flex justify-between items-start mb-4">
                                                         <div>
-                                                            <h4 className="font-bold text-slate-900">{rev.name}</h4>
+                                                            <h4 className="font-bold text-white">{rev.name}</h4>
                                                             <div className="flex gap-1 mt-1">
                                                                 {[1, 2, 3, 4, 5].map((s) => (
-                                                                    <Star key={s} className={`w-3 h-3 ${rev.rating >= s ? 'text-amber-400 fill-amber-400' : 'text-slate-200'}`} />
+                                                                    <Star key={s} className={`w-3 h-3 ${rev.rating >= s ? 'text-amber-400 fill-amber-400' : 'text-white/10'}`} />
                                                                 ))}
                                                             </div>
                                                         </div>
-                                                        <span className="text-[12px] text-slate-400 font-medium">{new Date(rev.createdAt).toLocaleDateString('fr-FR')}</span>
+                                                        <span className="text-[12px] text-slate-500 font-medium">{new Date(rev.createdAt).toLocaleDateString('fr-FR')}</span>
                                                     </div>
-                                                    <p className="text-[14px] text-slate-600 leading-relaxed italic">
+                                                    <p className="text-[14px] text-slate-400 leading-relaxed italic">
                                                         &quot;{rev.comment}&quot;
                                                     </p>
                                                 </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <div className="flex flex-col items-center justify-center py-20 bg-slate-50/50 rounded-3xl border border-dashed border-slate-200">
-                                            <div className="w-16 h-16 mb-6 text-[#BF1737] opacity-20">
+                                        <div className="flex flex-col items-center justify-center py-20 bg-white/5 rounded-3xl border border-dashed border-white/10">
+                                            <div className="w-16 h-16 mb-6 text-[#99cc00] opacity-20">
                                                 <MessageCircleWarning size={64} strokeWidth={1} />
                                             </div>
-                                            <p className="text-[16px] text-slate-500 text-center font-medium">
+                                            <p className="text-[16px] text-slate-400 text-center font-medium">
                                                 Soyez le premier à évaluer ce produit.
                                             </p>
                                         </div>

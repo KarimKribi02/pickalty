@@ -28,6 +28,10 @@ import { Setting } from './settings/setting.entity';
 import { SettingsModule } from './settings/settings.module';
 import { Review } from './reviews/review.entity';
 import { ReviewsModule } from './reviews/reviews.module';
+import { Testimonial } from './testimonials/testimonial.entity';
+import { TestimonialsModule } from './testimonials/testimonials.module';
+import { ContactMessage } from './contact/contact.entity';
+import { ContactModule } from './contact/contact.module';
 
 
 @Module({
@@ -48,7 +52,7 @@ import { ReviewsModule } from './reviews/reviews.module';
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Category, Product, Order, User, BlogPost, Brand, NewsletterSubscriber, Tip, Setting, Review],
+        entities: [Category, Product, Order, User, BlogPost, Brand, NewsletterSubscriber, Tip, Setting, Review, Testimonial, ContactMessage],
         synchronize: true,
 
       }),
@@ -67,6 +71,8 @@ import { ReviewsModule } from './reviews/reviews.module';
     TipsModule,
     SettingsModule,
     ReviewsModule,
+    TestimonialsModule,
+    ContactModule,
   ],
 
   controllers: [AppController],

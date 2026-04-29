@@ -16,6 +16,11 @@ export class BrandsController {
         return this.brandsService.findActive();
     }
 
+    @Get('with-products')
+    findWithProducts() {
+        return this.brandsService.findWithProducts();
+    }
+
     @Post()
     create(@Body() data: CreateBrandDto) {
         return this.brandsService.create(data);

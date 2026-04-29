@@ -51,6 +51,10 @@ export class CreateProductDto {
   @IsBoolean()
   @IsOptional()
   ecoFriendly?: boolean;
+
+  @IsBoolean()
+  @IsOptional()
+  isFeatured?: boolean;
 }
 
 export class UpdateProductDto {
@@ -107,4 +111,8 @@ export class UpdateProductDto {
   @IsBoolean()
   @IsOptional()
   ecoFriendly?: boolean;
+
+  @IsBoolean()
+  @IsOptional()
+  isFeatured?: boolean;
 }
