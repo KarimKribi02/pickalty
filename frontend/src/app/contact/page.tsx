@@ -25,6 +25,7 @@ export default function ContactPage() {
     const coordEmailDesc = process.env.NEXT_PUBLIC_COORDONNEES_EMAIL_DESC || "Réponse sous 24h ouvrées";
 
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState<string>('');
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -56,13 +57,24 @@ export default function ContactPage() {
             
             if (response.ok) {
                 setStatus('success');
+                setErrorMessage('');
                 formTarget.reset();
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
+                let parsedMsg = "Une erreur s'est produite lors de l'envoi. Veuillez réessayer.";
+                try {
+                    const errData = await response.json();
+                    if (errData.message) {
+                        parsedMsg = Array.isArray(errData.message) ? errData.message.join(', ') : errData.message;
+                    }
+                } catch (e) {}
+                
+                setErrorMessage(parsedMsg);
                 setStatus('error');
                 setTimeout(() => setStatus('idle'), 5000);
             }
         } catch (error) {
+            setErrorMessage("Impossible de se connecter au serveur.");
             setStatus('error');
             setTimeout(() => setStatus('idle'), 5000);
         }
@@ -108,7 +120,7 @@ export default function ContactPage() {
                         {status === 'error' && (
                             <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-2xl flex items-center gap-3 border border-red-200">
                                 <XCircle className="shrink-0" />
-                                <p className="font-medium text-sm">Une erreur s'est produite lors de l'envoi. Veuillez réessayer.</p>
+                                <p className="font-medium text-sm">{errorMessage}</p>
                             </div>
                         )}
  
