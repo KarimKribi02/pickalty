@@ -21,9 +21,12 @@ async function bootstrap() {
     origin: [
       'http://localhost:3000', 
       'http://localhost:3001',
+      'http://localhost:3025',
       'http://127.0.0.1:3000',
       'http://127.0.0.1:3001',
-      frontendUrl
+      'https://moltrottinette.com',
+      'https://www.moltrottinette.com',
+      frontendUrl,
     ],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     credentials: true,

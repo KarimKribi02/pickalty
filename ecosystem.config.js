@@ -2,12 +2,11 @@ module.exports = {
   apps: [
     {
       name: 'mol-frontend',
-      script: 'npm',
-      args: 'start',
+      script: 'node_modules/.bin/next',
+      args: 'start -p 3025',
       cwd: './frontend',
       env: {
         NODE_ENV: 'production',
-        PORT: 3000,
       },
     },
     {
@@ -16,7 +15,7 @@ module.exports = {
       cwd: './backend',
       env: {
         NODE_ENV: 'production',
-        PORT: 3002,
+        PORT: 3024,
       },
     },
   ],
