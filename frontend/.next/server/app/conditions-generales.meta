@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/conditions-generales/layout,_N_T_/conditions-generales/page,_N_T_/conditions-generales"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/conditions-generales/__PAGE__",
+    "/conditions-generales",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,3 @@
+module.exports=[8816,a=>{"use strict";var b=a.i(87924),c=a.i(72131);function d({params:a}){let{test:d}=(0,c.use)(a);return(0,b.jsxs)("div",{className:"flex-1 flex flex-col p-20 text-center",children:[(0,b.jsx)("h1",{className:"text-4xl font-bold",children:"Debug Page"}),(0,b.jsxs)("p",{className:"mt-4",children:["Dynamic Param: ",(0,b.jsx)("span",{className:"text-red-500 font-mono",children:d})]})]})}a.s(["default",()=>d])}];
+
+//# sourceMappingURL=src_app_debug_%5Btest%5D_page_tsx_9da4a3cc._.js.map

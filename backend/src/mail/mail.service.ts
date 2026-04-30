@@ -101,7 +101,7 @@ export class MailService implements OnModuleInit {
                     </div>
                     <div class="content">
                         <p>Bonjour <strong>${order.customerName}</strong>,</p>
-                        <p>Nous avons le plaisir de vous confirmer la réception et la validation de votre commande chez <strong>Droguerie Maroc</strong>.</p>
+                        <p>Nous avons le plaisir de vous confirmer la réception et la validation de votre commande chez <strong>Mol Trottinette</strong>.</p>
                         
                         <div style="margin: 32px 0; padding: 20px; border: 1px solid #edf2f7; border-radius: 12px;">
                             <h3 style="margin-top: 0; font-size: 14px; text-transform: uppercase; color: #BF1737;">Détails de livraison</h3>
@@ -136,7 +136,7 @@ export class MailService implements OnModuleInit {
                     </div>
                     <div class="footer">
                         <p>Merci pour votre confiance.</p>
-                        <p>© ${new Date().getFullYear()} Droguerie Maroc - Casablanca</p>
+                        <p>© ${new Date().getFullYear()} Mol Trottinette - Marrakech</p>
                     </div>
                 </div>
             </body>
@@ -147,7 +147,7 @@ export class MailService implements OnModuleInit {
             const senderEmail = this.configService.get<string>('SMTP_USER');
 
             await this.transporter.sendMail({
-                from: `"Droguerie Maroc" <${senderEmail}>`,
+                from: `"Mol Trottinette" <${senderEmail}>`,
                 to: order.email,
                 subject: `Facture de votre commande #${order.id}`,
                 html: htmlContent,
@@ -205,8 +205,8 @@ export class MailService implements OnModuleInit {
                         <a href="${link}" class="button">${content.type === 'ARTICLE' ? 'Lire l\'article Complet' : 'Découvrir l\'Astuce'}</a>
                     </div>
                     <div class="footer">
-                        <p>Vous recevez cet email car vous êtes abonné à la Newsletter Pro de <strong>Droguerie Maroc</strong>.</p>
-                        <p>© ${new Date().getFullYear()} Droguerie Maroc - Casablanca</p>
+                        <p>Vous recevez cet email car vous êtes abonné à la Newsletter Pro de <strong>Mol Trottinette</strong>.</p>
+                        <p>© ${new Date().getFullYear()} Mol Trottinette - Marrakech</p>
                     </div>
                 </div>
             </body>
@@ -221,7 +221,7 @@ export class MailService implements OnModuleInit {
             try {
                 await Promise.all(batch.map(email =>
                     this.transporter.sendMail({
-                        from: `"Droguerie Maroc" <${senderEmail}>`,
+                        from: `"Mol Trottinette" <${senderEmail}>`,
                         to: email,
                         subject: subject,
                         html: htmlContent,
@@ -329,12 +329,12 @@ export class MailService implements OnModuleInit {
                         <h2>Bienvenue !</h2>
                     </div>
                     <div class="content">
-                        <p class="welcome-text">Merci de vous être abonné à la Newsletter de <strong>Droguerie Maroc</strong>. Vous recevrez désormais nos meilleures astuces et articles en avant-première.</p>
+                        <p class="welcome-text">Merci de vous être abonné à la Newsletter de <strong>Mol Trottinette</strong>. Vous recevrez désormais nos meilleures astuces et articles en avant-première.</p>
                         <a href="${baseUrl}/blog" class="button">Découvrir le Blog</a>
                     </div>
                     <div class="footer">
                         <p>Vous recevez cet email car vous venez de vous abonner à notre Newsletter.</p>
-                        <p>© ${new Date().getFullYear()} Droguerie Maroc - Casablanca</p>
+                        <p>© ${new Date().getFullYear()} Mol Trottinette - Marrakech</p>
                     </div>
                 </div>
             </body>
@@ -343,7 +343,7 @@ export class MailService implements OnModuleInit {
 
         try {
             await this.transporter.sendMail({
-                from: `"Droguerie Maroc" <${senderEmail}>`,
+                from: `"Mol Trottinette" <${senderEmail}>`,
                 to: email,
                 subject: '🚀 Bienvenue dans notre Newsletter !',
                 html: htmlContent,

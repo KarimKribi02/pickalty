@@ -23,15 +23,19 @@ jobs:
             cd /var/www/drougrer
             git pull origin main
 
-            echo "🔧 Installing frontend dependencies..."
+            echo "🔧 Installing and Building Backend..."
+            cd backend
             npm install --legacy-peer-deps
+            npm run build
 
-            echo "🏗️ Building frontend..."
+            echo "🔧 Installing and Building Frontend..."
+            cd ../frontend
+            npm install --legacy-peer-deps
             npm run build
 
             echo "🔄 Restarting PM2 processes..."
-            pm2 restart droguerie_api --update-env
-            pm2 restart droguerie_front --update-env
+            cd ..
+            pm2 restart ecosystem.config.js --update-env
             pm2 save
 
             echo "✅ Deployment complete!"

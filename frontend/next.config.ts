@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   reactCompiler: true,
   images: {
     remotePatterns: [
@@ -26,14 +27,15 @@ const nextConfig: NextConfig = {
         hostname: 'lh3.googleusercontent.com',
         pathname: '/**',
       },
+      // Production domains
       {
         protocol: 'https',
-        hostname: 'moldroguerie.ma',
+        hostname: '**.moltrottinettes.ma',
         pathname: '/uploads/**',
       },
       {
-        protocol: 'http',
-        hostname: 'moldroguerie.ma',
+        protocol: 'https',
+        hostname: '**.moldroguerie.ma',
         pathname: '/uploads/**',
       },
     ],

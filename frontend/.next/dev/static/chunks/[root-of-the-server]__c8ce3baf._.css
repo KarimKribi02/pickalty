@@ -9006,17 +9006,6 @@
 
   @media (min-width: 64rem) {
     @media (hover: hover) {
-      .lg\:group-hover\/card\:scale-105:is(:where(.group\/card):hover *) {
-        --tw-scale-x: 105%;
-        --tw-scale-y: 105%;
-        --tw-scale-z: 105%;
-        scale: var(--tw-scale-x) var(--tw-scale-y);
-      }
-    }
-  }
-
-  @media (min-width: 64rem) {
-    @media (hover: hover) {
       .lg\:group-hover\/card\:scale-110:is(:where(.group\/card):hover *) {
         --tw-scale-x: 110%;
         --tw-scale-y: 110%;
