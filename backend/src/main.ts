@@ -5,9 +5,13 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
+import { NestExpressApplication } from '@nestjs/platform-express';
+
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   
+  app.set('trust proxy', 1);
+
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
     transform: true,
@@ -19,19 +23,18 @@ async function bootstrap() {
 
   app.enableCors({
     origin: [
-      'http://localhost:3000', 
-      'http://localhost:3001',
-      'http://localhost:3025',
-      'http://127.0.0.1:3000',
-      'http://127.0.0.1:3001',
-      'https://moltrottinette.com',
-      'https://www.moltrottinette.com',
-      'https://admin.moltrottinette.com',
-      frontendUrl,
+      /https?:\/\/moltrottinette\.com$/,
+      /https?:\/\/www\.moltrottinette\.com$/,
+      /https?:\/\/admin\.moltrottinette\.com$/,
+      /https?:\/\/api\.moltrottinette\.com$/,
+      /http:\/\/localhost(:\d+)?$/,
+      /http:\/\/127\.0\.0\.1(:\d+)?$/,
     ],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
+    allowedHeaders: '*',
+    preflightContinue: false,
+    optionsSuccessStatus: 204,
   });
   await app.listen(port);
   console.log(`Backend running on http://localhost:${port}`);
