@@ -21,13 +21,14 @@ async function bootstrap() {
   const port = process.env.PORT || 3002;
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
 
-  // Laissez Nginx gérer les headers CORS en production. 
-  // On active quand même enableCors pour le développement local.
-  app.enableCors({
-    origin: true, // Autorise l'origine de la requête (sera filtré par Nginx en prod)
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-    credentials: true,
-  });
+  // Désactive CORS dans NestJS en production pour éviter les doublons avec Nginx.
+  if (process.env.NODE_ENV !== 'production') {
+    app.enableCors({
+      origin: true,
+      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+      credentials: true,
+    });
+  }
 
   await app.listen(port);
   console.log(`Backend running on port ${port}`);
