@@ -21,22 +21,30 @@ async function bootstrap() {
   const port = process.env.PORT || 3002;
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
 
-  app.enableCors({
-    origin: [
-      /https?:\/\/moltrottinette\.com$/,
-      /https?:\/\/www\.moltrottinette\.com$/,
-      /https?:\/\/admin\.moltrottinette\.com$/,
-      /https?:\/\/api\.moltrottinette\.com$/,
-      /http:\/\/localhost(:\d+)?$/,
-      /http:\/\/127\.0\.0\.1(:\d+)?$/,
-    ],
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-    credentials: true,
-    allowedHeaders: '*',
-    preflightContinue: false,
-    optionsSuccessStatus: 204,
+  app.use((req, res, next) => {
+    const origin = req.get('origin');
+    const allowedOrigins = [
+      'https://moltrottinette.com',
+      'https://www.moltrottinette.com',
+      'https://admin.moltrottinette.com',
+      'https://api.moltrottinette.com',
+    ];
+
+    if (origin && (allowedOrigins.includes(origin) || origin.includes('moltrottinette.com'))) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Access-Control-Allow-Credentials', 'true');
+    }
+
+    res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+
+    if (req.method === 'OPTIONS') {
+      return res.status(204).send();
+    }
+    next();
   });
+
   await app.listen(port);
-  console.log(`Backend running on http://localhost:${port}`);
+  console.log(`Backend running on port ${port}`);
 }
 bootstrap();
