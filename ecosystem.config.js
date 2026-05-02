@@ -11,7 +11,7 @@ module.exports = {
     },
     {
       name: 'mol-backend',
-      script: 'dist/main.js',
+      script: 'dist/src/main.js',
       cwd: './backend',
       env: {
         NODE_ENV: 'production',
