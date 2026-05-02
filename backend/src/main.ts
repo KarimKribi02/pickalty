@@ -26,9 +26,11 @@ async function bootstrap() {
       'http://127.0.0.1:3001',
       'https://moltrottinette.com',
       'https://www.moltrottinette.com',
+      'https://admin.moltrottinette.com',
       frontendUrl,
     ],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
     credentials: true,
   });
   await app.listen(port);
