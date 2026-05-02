@@ -8,7 +8,7 @@ interface User {
   id: number;
   email: string;
   fullName: string;
-  role: 'admin' | 'customer';
+  role: 'super_admin' | 'admin' | 'manager' | 'customer';
 }
 
 interface AuthContextType {

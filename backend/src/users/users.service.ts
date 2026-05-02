@@ -41,4 +41,25 @@ export class UsersService {
     }
     return user;
   }
+
+  async findAll(): Promise<User[]> {
+    return this.userRepository.find();
+  }
+
+  async update(id: number, updateData: Partial<User>): Promise<User> {
+    const user = await this.findById(id);
+    
+    if (updateData.password) {
+      const salt = await bcrypt.genSalt();
+      updateData.password = await bcrypt.hash(updateData.password, salt);
+    }
+
+    Object.assign(user, updateData);
+    return this.userRepository.save(user);
+  }
+
+  async remove(id: number): Promise<void> {
+    const user = await this.findById(id);
+    await this.userRepository.remove(user);
+  }
 }

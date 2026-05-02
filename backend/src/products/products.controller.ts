@@ -1,6 +1,10 @@
-import { Controller, Get, Post, Body, Query, Param, Patch, Delete, NotFoundException, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Query, Param, Patch, Delete, NotFoundException, UsePipes, ValidationPipe, UseGuards } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto, UpdateProductDto } from './dto/create-product.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { UserRole } from '../users/entities/user.entity';
 
 @Controller('products')
 export class ProductsController {
@@ -44,6 +48,8 @@ export class ProductsController {
         return this.productsService.getStats();
     }
 
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.SUPER_ADMIN)
     @Post('seed')
     seed() {
         return this.productsService.seed();
@@ -61,12 +67,16 @@ export class ProductsController {
         return product;
     }
 
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Post()
     @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
     create(@Body() data: CreateProductDto) {
         return this.productsService.create(data);
     }
 
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Patch(':id')
     @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
     async update(@Param('id') id: string, @Body() data: UpdateProductDto) {
@@ -77,6 +87,8 @@ export class ProductsController {
         }
     }
 
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Delete(':id')
     remove(@Param('id') id: string) {
         return this.productsService.remove(Number(id));

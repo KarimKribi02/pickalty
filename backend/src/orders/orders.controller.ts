@@ -4,12 +4,16 @@ import { Order } from './order.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { UserRole } from '../users/entities/user.entity';
 
 @Controller('orders')
 export class OrdersController {
     constructor(private readonly ordersService: OrdersService) { }
 
-    @UseGuards(JwtAuthGuard)
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Get()
     findAll(
         @Query('page') page = '1',
@@ -20,7 +24,8 @@ export class OrdersController {
         return this.ordersService.findAll(Number(page), Number(limit), status, search);
     }
 
-    @UseGuards(JwtAuthGuard)
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Get('stats')
     getStats() {
         return this.ordersService.getStats();
@@ -41,7 +46,8 @@ export class OrdersController {
         return this.ordersService.create(orderData);
     }
 
-    @UseGuards(JwtAuthGuard)
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     @Patch(':id/status')
     updateStatus(
         @Param('id') id: string,
@@ -50,7 +56,8 @@ export class OrdersController {
         return this.ordersService.updateStatus(Number(id), updateDto.status, updateDto.email);
     }
 
-    @UseGuards(JwtAuthGuard)
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     @Post(':id/resend-invoice')
     resendInvoice(@Param('id') id: string) {
         return this.ordersService.resendInvoice(Number(id));

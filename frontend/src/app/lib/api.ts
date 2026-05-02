@@ -84,6 +84,15 @@ export interface BlogPost {
     updatedAt: string;
 }
 
+export interface User {
+    id: number;
+    email: string;
+    fullName: string;
+    role: 'super_admin' | 'admin' | 'manager' | 'customer';
+    isActive: boolean;
+    createdAt: string;
+}
+
 export interface NewsletterSubscriber {
     id: number;
     email: string;
@@ -228,20 +237,14 @@ import Cookies from 'js-cookie';
 
 // ─── Image URL Helper ─────────────────────────────────────────────────────────
 
-/**
- * Converts a relative /uploads/... path to a full URL using the API base.
- * External URLs (http/https/data:) are returned as-is.
- */
 function normalizeImageUrl(url: string | null | undefined): string | null {
     if (!url) return null;
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
         return url;
     }
-    // Relative path like /uploads/file.jpg → http://localhost:3002/uploads/file.jpg
     return `${API_BASE.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
 }
 
-/** Recursively walk an object and fix any field named imageUrl or logoUrl. */
 function fixImageUrls<T>(data: T): T {
     if (data === null || data === undefined) return data;
     if (Array.isArray(data)) return data.map(fixImageUrls) as unknown as T;
@@ -266,7 +269,6 @@ function fixImageUrls<T>(data: T): T {
 
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
     const token = Cookies.get('auth_token');
-    
     const baseUrl = API_BASE.replace(/\/$/, '');
     const cleanPath = path.replace(/^\//, '');
     const url = `${baseUrl}/${cleanPath}`;
@@ -284,15 +286,11 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
         const err = await res.json().catch(() => ({}));
         throw new Error(err.message || `API error ${res.status}: ${path}`);
     }
-    
-    // Handle 204 No Content or empty responses
     if (res.status === 204 || res.headers.get('Content-Length') === '0') {
         return {} as T;
     }
-    
     const text = await res.text();
     if (!text) return {} as T;
-    
     try {
         const json = JSON.parse(text);
         return fixImageUrls(json) as T;
@@ -312,22 +310,23 @@ export const api = {
         });
         if (!query.page) params.append('page', '1');
         if (!query.limit) params.append('limit', '8');
-
         return apiFetch<PaginatedResponse<Product>>(`/products?${params.toString()}`);
     },
     getProductStats: () => apiFetch<ProductStats>('/products/stats'),
     getTags: () => apiFetch<string[]>('/products/tags'),
-    getProductById: (id: string | number) =>
-        apiFetch<Product>(`/products/${id}`),
-    createProduct: (data: Partial<Product> & { categoryName?: string }) =>
-        fetch(`${API_BASE}/products`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to create product');
-            return res.json() as Promise<Product>;
-        }),
+    getProductById: (id: string | number) => apiFetch<Product>(`/products/${id}`),
+    createProduct: (data: Partial<Product> & { categoryName?: string }) => apiFetch<Product>('/products', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateProduct: (id: number, data: Partial<Product> & { categoryName?: string }) => apiFetch<Product>(`/products/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteProduct: (id: number) => apiFetch<void>(`/products/${id}`, {
+        method: 'DELETE',
+    }),
+    
     uploadImage: (file: File) => {
         const formData = new FormData();
         formData.append('file', file);
@@ -339,7 +338,6 @@ export const api = {
         }).then(async (res) => {
             if (!res.ok) throw new Error('Failed to upload image');
             const json = await res.json() as { url: string; filename: string };
-            // Normalize relative URL to full URL
             json.url = normalizeImageUrl(json.url) || json.url;
             return json;
         });
@@ -355,38 +353,18 @@ export const api = {
         }).then(async (res) => {
             if (!res.ok) throw new Error('Failed to upload images');
             const json = await res.json() as { url: string; filename: string }[];
-            // Normalize relative URLs to full URLs
             return json.map(item => ({
                 ...item,
                 url: normalizeImageUrl(item.url) || item.url
             }));
         });
     },
-    updateProduct: (id: number, data: Partial<Product> & { categoryName?: string }) =>
-        fetch(`${API_BASE}/products/${id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to update product');
-            return res.json() as Promise<Product>;
-        }),
-    deleteProduct: (id: number) =>
-        fetch(`${API_BASE}/products/${id}`, {
-            method: 'DELETE',
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to delete product');
-        }),
 
     // Orders
     getOrders: (page = 1, limit = 10, status?: string, search?: string) => {
-        const params = new URLSearchParams({
-            page: page.toString(),
-            limit: limit.toString(),
-        });
+        const params = new URLSearchParams({ page: page.toString(), limit: limit.toString() });
         if (status) params.append('status', status);
         if (search) params.append('search', search);
-
         return apiFetch<PaginatedResponse<Order>>(`/orders?${params.toString()}`);
     },
     getOrderStats: () => apiFetch<OrderStats>('/orders/stats'),
@@ -408,86 +386,39 @@ export const api = {
     getCategories: (activeOnly = false) => apiFetch<Category[]>(`/categories${activeOnly ? '?active=true' : ''}`),
     getCategoriesWithProducts: () => apiFetch<Category[]>('/categories/with-products'),
     getUniqueCategories: () => apiFetch<string[]>('/blog/categories/unique'),
-    createCategory: (data: { name: string; description?: string; isActive?: boolean; parentId?: number | null }) =>
-        fetch(`${API_BASE}/categories`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to create category');
-            return res.json() as Promise<Category>;
-        }),
-    updateCategory: (id: number, data: { name?: string; description?: string; isActive?: boolean; parentId?: number | null }) =>
-        fetch(`${API_BASE}/categories/${id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to update category');
-            return res.json() as Promise<Category>;
-        }),
-    deleteCategory: (id: number) =>
-        fetch(`${API_BASE}/categories/${id}`, {
-            method: 'DELETE',
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to delete category');
-        }),
+    createCategory: (data: { name: string; description?: string; isActive?: boolean; parentId?: number | null }) => apiFetch<Category>('/categories', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateCategory: (id: number, data: { name?: string; description?: string; isActive?: boolean; parentId?: number | null }) => apiFetch<Category>(`/categories/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteCategory: (id: number) => apiFetch<void>(`/categories/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Blog
     getPosts: (page = 1, limit = 6, search?: string, tag?: string, category?: string, sort?: string) => {
-        const params = new URLSearchParams({
-            page: page.toString(),
-            limit: limit.toString(),
-        });
+        const params = new URLSearchParams({ page: page.toString(), limit: limit.toString() });
         if (search) params.append('search', search);
         if (tag) params.append('tag', tag);
         if (category) params.append('category', category);
         if (sort) params.append('sort', sort);
-
         return apiFetch<PaginatedResponse<BlogPost>>(`/blog?${params.toString()}`);
     },
-
-    getPostBySlug: (slug: string) => {
-        const url = `${API_BASE}/blog/slug/${slug}`;
-        console.log(`[API] Fetching post by slug from: ${url}`);
-        return fetch(url).then((res) => {
-            if (!res.ok) {
-                console.error(`[API ERROR] Status ${res.status} for URL ${url}`);
-                throw new Error('Failed to fetch post by slug');
-            }
-            return res.json() as Promise<BlogPost>;
-        }).catch(err => {
-            console.error(`[API EXCEPTION] ${err.message} for URL ${url}`);
-            throw err;
-        });
-    },
-
-    createPost: (data: Partial<BlogPost>) =>
-        fetch(`${API_BASE}/blog`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to create post');
-            return res.json() as Promise<BlogPost>;
-        }),
-
-    updatePost: (id: number, data: Partial<BlogPost>) =>
-        fetch(`${API_BASE}/blog/${id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to update post');
-            return res.json() as Promise<BlogPost>;
-        }),
-
-    deletePost: (id: number) =>
-        fetch(`${API_BASE}/blog/${id}`, {
-            method: 'DELETE',
-        }).then((res) => {
-            if (!res.ok) throw new Error('Failed to delete post');
-        }),
+    getPostBySlug: (slug: string) => apiFetch<BlogPost>(`/blog/slug/${slug}`),
+    createPost: (data: Partial<BlogPost>) => apiFetch<BlogPost>('/blog', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updatePost: (id: number, data: Partial<BlogPost>) => apiFetch<BlogPost>(`/blog/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deletePost: (id: number) => apiFetch<void>(`/blog/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Analytics
     getAnalytics: (from?: string, to?: string) => {
@@ -502,64 +433,46 @@ export const api = {
     getBrands: () => apiFetch<Brand[]>('/brands'),
     getActiveBrands: () => apiFetch<Brand[]>('/brands/active'),
     getBrandsWithProducts: () => apiFetch<Brand[]>('/brands/with-products'),
-    createBrand: (data: { name: string; logoUrl?: string; isActive?: boolean }) =>
-        apiFetch<Brand>('/brands', {
-            method: 'POST',
-            body: JSON.stringify(data),
-        }),
-    updateBrand: (id: number, data: { name?: string; logoUrl?: string; isActive?: boolean }) =>
-        apiFetch<Brand>(`/brands/${id}`, {
-            method: 'PATCH',
-            body: JSON.stringify(data),
-        }),
-    deleteBrand: (id: number) =>
-        apiFetch<void>(`/brands/${id}`, {
-            method: 'DELETE',
-        }),
+    createBrand: (data: { name: string; logoUrl?: string; isActive?: boolean }) => apiFetch<Brand>('/brands', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateBrand: (id: number, data: { name?: string; logoUrl?: string; isActive?: boolean }) => apiFetch<Brand>(`/brands/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteBrand: (id: number) => apiFetch<void>(`/brands/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Newsletter
-    subscribeNewsletter: (email: string) =>
-        apiFetch<NewsletterSubscriber>('/newsletter/subscribe', {
-            method: 'POST',
-            body: JSON.stringify({ email }),
-        }),
+    subscribeNewsletter: (email: string) => apiFetch<NewsletterSubscriber>('/newsletter/subscribe', {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+    }),
     getNewsletterSubscribers: () => apiFetch<NewsletterSubscriber[]>('/newsletter/subscribers'),
     getNewsletterStats: () => apiFetch<{ count: number }>('/newsletter/stats'),
-    deleteSubscriber: (id: number) =>
-        apiFetch<void>(`/newsletter/subscribers/${id}`, {
-            method: 'DELETE',
-        }),
+    deleteSubscriber: (id: number) => apiFetch<void>(`/newsletter/subscribers/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Tags
     getPopularTags: () => apiFetch<TagCount[]>('/blog/tags'),
 
     // Tips
-    getActiveTip: () =>
-        fetch(`${API_BASE}/tips/active`).then(async (res) => {
-            if (!res.ok) return null;
-            const data = await res.json();
-            return data as Tip | null;
-        }),
+    getActiveTip: () => apiFetch<Tip | null>('/tips/active'),
     getTips: () => apiFetch<Tip[]>('/tips'),
-    createTip: (data: Partial<Tip>) =>
-        apiFetch<Tip>('/tips', {
-            method: 'POST',
-            body: JSON.stringify(data),
-        }),
-    updateTip: (id: number, data: Partial<Tip>) =>
-        apiFetch<Tip>(`/tips/${id}`, {
-            method: 'PATCH',
-            body: JSON.stringify(data),
-        }),
-    deleteTip: (id: number) =>
-        fetch(`${API_BASE}/tips/${id}`, {
-            method: 'DELETE',
-        }).then(async (res) => {
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                throw new Error(err.message || 'Failed to delete tip');
-            }
-        }),
+    createTip: (data: Partial<Tip>) => apiFetch<Tip>('/tips', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateTip: (id: number, data: Partial<Tip>) => apiFetch<Tip>(`/tips/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteTip: (id: number) => apiFetch<void>(`/tips/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Settings
     getSettings: () => apiFetch<StoreSettings>('/settings'),
@@ -569,26 +482,22 @@ export const api = {
     }),
 
     // Reviews
-    submitReview: (data: { productId: number; name: string; rating: number; comment: string }) =>
-        apiFetch<Review>('/reviews', {
-            method: 'POST',
-            body: JSON.stringify(data),
-        }),
-    getProductReviews: (productId: number | string) =>
-        apiFetch<Review[]>(`/reviews/product/${productId}`), // Backend naturally filters to 'approved' only
+    submitReview: (data: { productId: number; name: string; rating: number; comment: string }) => apiFetch<Review>('/reviews', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    getProductReviews: (productId: number | string) => apiFetch<Review[]>(`/reviews/product/${productId}`),
     getAllReviews: (status?: string) => {
         const query = status ? `?status=${status}` : '';
-        return apiFetch<Review[]>(`/reviews${query}`); // Admin
+        return apiFetch<Review[]>(`/reviews${query}`);
     },
-    updateReviewStatus: (id: number, status: 'pending' | 'approved' | 'rejected') =>
-        apiFetch<Review>(`/reviews/${id}/status`, {
-            method: 'PATCH',
-            body: JSON.stringify({ status }),
-        }),
-    deleteReview: (id: number) =>
-        apiFetch<void>(`/reviews/${id}`, {
-            method: 'DELETE',
-        }),
+    updateReviewStatus: (id: number, status: 'pending' | 'approved' | 'rejected') => apiFetch<Review>(`/reviews/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+    }),
+    deleteReview: (id: number) => apiFetch<void>(`/reviews/${id}`, {
+        method: 'DELETE',
+    }),
 
     // Testimonials
     getTestimonials: () => apiFetch<Testimonial[]>('/testimonials'),
@@ -607,12 +516,26 @@ export const api = {
 
     // Contact
     getContactMessages: () => apiFetch<ContactMessage[]>('/contact'),
-    updateContactStatus: (id: number, status: ContactMessage['status'], adminNote?: string) => 
-        apiFetch<ContactMessage>(`/contact/${id}/status`, {
-            method: 'PATCH',
-            body: JSON.stringify({ status, adminNote }),
-        }),
+    updateContactStatus: (id: number, status: ContactMessage['status'], adminNote?: string) => apiFetch<ContactMessage>(`/contact/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status, adminNote }),
+    }),
     deleteContactMessage: (id: number) => apiFetch<void>(`/contact/${id}`, {
+        method: 'DELETE',
+    }),
+
+    // Users (Admin Only)
+    getUsers: () => apiFetch<User[]>('/users'),
+    getUserById: (id: number | string) => apiFetch<User>(`/users/${id}`),
+    createUser: (data: Partial<User> & { password?: string }) => apiFetch<User>('/users', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+    updateUser: (id: number | string, data: Partial<User> & { password?: string }) => apiFetch<User>(`/users/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    }),
+    deleteUser: (id: number | string) => apiFetch<void>(`/users/${id}`, {
         method: 'DELETE',
     }),
 };

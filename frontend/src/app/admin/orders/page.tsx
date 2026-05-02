@@ -24,6 +24,7 @@ import {
   Search
 } from 'lucide-react';
 import { useNotification } from '../../context/NotificationContext';
+import InvoiceModal from '../../components/admin/InvoiceModal';
 
 function Skeleton({ className }: { className?: string }) {
   return <div className={`animate-pulse bg-slate-200 rounded ${className}`} />;
@@ -74,6 +75,8 @@ export default function AdminOrdersPage() {
   const [error, setError] = useState<string | null>(null);
   const [expandedOrder, setExpandedOrder] = useState<number | null>(null);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
+  const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
+  const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
 
   // Debounce search query
   useEffect(() => {
@@ -352,13 +355,17 @@ export default function AdminOrdersPage() {
                                   </div>
                                 </div>
                                 <div className="flex gap-2">
-                                  <Link
-                                    href={`/invoice?orderId=${order.id}`}
-                                    className="p-2 text-slate-400 hover:text-[#BF1737] transition-all flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest border border-slate-100 rounded-lg"
+                                  <button
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSelectedOrderId(order.id);
+                                      setIsInvoiceModalOpen(true);
+                                    }}
+                                    className="p-2 text-slate-400 hover:text-primary transition-all flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest border border-slate-100 rounded-lg"
                                     title="Ouvrir la facture"
                                   >
                                     <Eye size={16} /> Aperçu
-                                  </Link>
+                                  </button>
                                   {(order.status === 'confirmed' || order.status === 'processing' || order.status === 'completed') && (
                                     <button
                                       onClick={() => handleResendInvoice(order.id)}
@@ -441,6 +448,12 @@ export default function AdminOrdersPage() {
           </div>
         </div>
       </div>
+
+      <InvoiceModal
+        orderId={selectedOrderId}
+        isOpen={isInvoiceModalOpen}
+        onClose={() => setIsInvoiceModalOpen(false)}
+      />
     </main>
   );
 }
