@@ -21,6 +21,8 @@ jobs:
             set -e
             echo "📦 Pulling latest code..."
             cd /var/www/mol-trottinettes
+            # Force reset to clear any local modifications to build files (like .next)
+            git reset --hard
             git pull origin main
 
             echo "🔧 Installing and Building Backend..."
