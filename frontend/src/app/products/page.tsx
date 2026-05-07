@@ -267,27 +267,27 @@ function ProductListingContent() {
     <div className="flex-1 flex flex-col bg-[#070707] font-sans text-white selection:bg-[#99cc00]/20 selection:text-white">
 
       {/* Mobile Sticky Filter Bar - Visible only on mobile/tablet */}
-      <div className="xl:hidden sticky top-[115px] sm:top-[135px] z-30 bg-[#070707]/95 backdrop-blur-md border-b border-white/5 py-3 px-4 shadow-sm">
+      <div className="xl:hidden sticky top-[84px] lg:top-[90px] z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/5 py-2 px-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <button 
+          <button
             onClick={() => setIsSidebarOpen(true)}
             className="flex-1 flex items-center justify-center gap-2 h-11 bg-white/5 border border-white/10 rounded-xl text-[13px] font-bold text-white hover:border-[#99cc00] transition-all"
           >
             <Filter size={18} className="text-[#99cc00]" />
             Filtrer
           </button>
-          
+
           <div className="flex-1 relative">
-            <button 
-                onClick={() => setIsSortOpen(!isSortOpen)}
-                className="w-full flex items-center justify-center gap-2 h-11 bg-white/5 border border-white/10 rounded-xl text-[13px] font-bold text-white hover:border-[#99cc00] transition-all"
+            <button
+              onClick={() => setIsSortOpen(!isSortOpen)}
+              className="w-full flex items-center justify-center gap-2 h-11 bg-white/5 border border-white/10 rounded-xl text-[13px] font-bold text-white hover:border-[#99cc00] transition-all"
             >
-                <ArrowUpDown size={18} className="text-slate-400" />
-                <span>{
-                  sort === 'newest' ? 'Derniers' :
-                    sort === 'priceAsc' ? 'Prix: Min' :
-                      sort === 'priceDesc' ? 'Prix: Max' : 'Trier'
-                }</span>
+              <ArrowUpDown size={18} className="text-slate-400 shrink-0" />
+              <span className="truncate">{
+                sort === 'newest' ? 'Derniers' :
+                  sort === 'priceAsc' ? 'Prix: Min' :
+                    sort === 'priceDesc' ? 'Prix: Max' : 'Trier'
+              }</span>
             </button>
             {isSortOpen && (
               <div className="absolute top-[calc(100%+12px)] left-0 right-0 z-[100] bg-[#111] rounded-xl shadow-lg border border-white/10 py-2 animate-in fade-in slide-in-from-top-2">
@@ -317,7 +317,7 @@ function ProductListingContent() {
         <div className="flex flex-col xl:flex-row gap-10">
 
           {/* Sidebar / Filter Drawer */}
-          <motion.aside 
+          <motion.aside
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
@@ -328,13 +328,13 @@ function ProductListingContent() {
           `}>
             {/* Mobile Sidebar Header */}
             <div className="xl:hidden flex items-center justify-between p-5 border-b border-white/5 bg-[#99cc00] text-black">
-                <div className="flex items-center gap-2">
-                    <Sliders size={20} />
-                    <span className="text-[17px] font-black uppercase tracking-widest">Filtres</span>
-                </div>
-                <button onClick={() => setIsSidebarOpen(false)} className="p-1">
-                    <X size={24} />
-                </button>
+              <div className="flex items-center gap-2">
+                <Sliders size={20} />
+                <span className="text-[17px] font-black uppercase tracking-widest">Filtres</span>
+              </div>
+              <button onClick={() => setIsSidebarOpen(false)} className="p-1">
+                <X size={24} />
+              </button>
             </div>
 
             <div className="p-6 xl:p-0 space-y-10">
@@ -541,11 +541,11 @@ function ProductListingContent() {
 
               {/* Mobile "Apply" Button */}
               <div className="xl:hidden pt-4 pb-10">
-                <button 
-                    onClick={() => setIsSidebarOpen(false)}
-                    className="w-full py-4 bg-[#99cc00] text-black font-black rounded-2xl shadow-lg shadow-[#99cc00]/20 uppercase tracking-widest"
+                <button
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="w-full py-4 bg-[#99cc00] text-black font-black rounded-2xl shadow-lg shadow-[#99cc00]/20 uppercase tracking-widest"
                 >
-                    Afficher les produits
+                  Afficher les produits
                 </button>
               </div>
             </div>
@@ -679,15 +679,15 @@ function ProductListingContent() {
                 <span className="material-symbols-outlined text-[48px] sm:text-[64px] text-white/10 mb-4">inventory_2</span>
                 <h3 className="text-lg sm:text-xl font-black text-white mb-2">Aucun produit trouvé</h3>
                 <p className="text-[14px] sm:text-[16px] text-slate-400 font-medium">Essayez d'ajuster vos filtres ou termes de recherche.</p>
-                <button 
-                    onClick={() => { setCategoryId(null); setBrandId(null); setSearch(''); setMinPrice(null); setMaxPrice(null); setInStock(false); setOnSale(false); setEcoFriendly(false); }} 
-                    className="mt-6 px-6 py-2.5 bg-[#99cc00] text-black font-bold rounded-xl shadow-sm hover:opacity-90 transition-opacity"
+                <button
+                  onClick={() => { setCategoryId(null); setBrandId(null); setSearch(''); setMinPrice(null); setMaxPrice(null); setInStock(false); setOnSale(false); setEcoFriendly(false); }}
+                  className="mt-6 px-6 py-2.5 bg-[#99cc00] text-black font-bold rounded-xl shadow-sm hover:opacity-90 transition-opacity"
                 >
-                    Réinitialiser les filtres
+                  Réinitialiser les filtres
                 </button>
               </div>
             ) : viewMode === 'grid' ? (
-              <motion.div 
+              <motion.div
                 initial="hidden"
                 animate="show"
                 variants={{
@@ -715,7 +715,7 @@ function ProductListingContent() {
                 ))}
               </motion.div>
             ) : (
-              <motion.div 
+              <motion.div
                 initial="hidden"
                 animate="show"
                 variants={{

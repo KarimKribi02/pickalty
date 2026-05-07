@@ -25,7 +25,7 @@ async function bootstrap() {
         email: adminEmail,
         password: adminPass,
         fullName: 'Administrateur Principal',
-        role: UserRole.ADMIN,
+        role: UserRole.SUPER_ADMIN,
       });
       console.log('Admin user created successfully!');
       console.log(`Email: ${adminEmail}`);

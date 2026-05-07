@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { api, type Product, type ProductStats, type Brand, type Category } from '../../lib/api';
 import { useNotification } from '../../context/NotificationContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 function Skeleton({ className }: { className?: string }) {
   return <div className={`animate-pulse bg-slate-200 rounded ${className}`} />;
@@ -479,305 +480,327 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Add Product Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between shrink-0">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900">
-                  {editingProduct ? 'Edit Product' : 'Add New Product'}
-                </h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  {editingProduct ? 'Update the details for this inventory item.' : 'Fill in the details for the new inventory item.'}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setIsModalOpen(false);
-                  setEditingProduct(null);
-                }}
-                className="size-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
-              >
-                <span className="material-symbols-outlined text-slate-400">close</span>
-              </button>
-            </div>
-            <form onSubmit={handleSubmit} className="flex flex-col overflow-hidden">
-              <div className="p-8 overflow-y-auto custom-scrollbar">
-                <div className="grid grid-cols-2 gap-6 mb-8">
-                  <div className="col-span-2">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Product Name</label>
-                    <input
-                      required
-                      value={newProduct.name}
-                      onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                      placeholder="e.g. Paracetamol 500mg"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Price (MAD)</label>
-                    <input
-                      required
-                      type="number"
-                      step="0.01"
-                      value={newProduct.price}
-                      onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                      placeholder="0.00"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Old Price (MAD)</label>
-                    <input
-                      type="number"
-                      step="0.01"
-                      value={newProduct.oldPrice}
-                      onChange={(e) => setNewProduct({ ...newProduct, oldPrice: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                      placeholder="Optional (e.g. 15.00)"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Stock Qty</label>
-                    <input
-                      required
-                      type="number"
-                      value={newProduct.stock}
-                      onChange={(e) => setNewProduct({ ...newProduct, stock: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <label className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition-all">
-                      <input
-                        type="checkbox"
-                        checked={newProduct.isFeatured}
-                        onChange={(e) => setNewProduct({ ...newProduct, isFeatured: e.target.checked })}
-                        className="size-5 accent-[#99cc00] cursor-pointer"
-                      />
-                      <div>
-                        <span className="block text-sm font-bold text-slate-900 uppercase tracking-tight">Afficher dans le Hero (Accueil)</span>
-                        <p className="text-[11px] text-slate-500 italic">Si activé, ce produit apparaîtra dans le carrousel principal de la page d&apos;accueil.</p>
-                      </div>
-                    </label>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Category</label>
-                  <select
-                    required
-                    value={newProduct.categoryId}
-                    onChange={(e) => setNewProduct({ ...newProduct, categoryId: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all text-slate-900"
-                  >
-                    <option value="">-- Sélectionner une catégorie --</option>
-                    {categories.map(cat => (
-                      <option key={cat.id} value={cat.id}>{cat.name}</option>
-                    ))}
-                  </select>
-                </div>
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                setIsModalOpen(false);
+                setEditingProduct(null);
+              }}
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden relative z-10"
+            >
+              <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/50">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Marque (Brand)</label>
-                  <select
-                    value={newProduct.brandId}
-                    onChange={(e) => setNewProduct({ ...newProduct, brandId: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all text-slate-900"
-                  >
-                    <option value="">-- Sans marque --</option>
-                    {brands.map(brand => (
-                      <option key={brand.id} value={brand.id}>{brand.name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">SKU (Optional)</label>
-                  <input
-                    value={newProduct.sku}
-                    onChange={(e) => setNewProduct({ ...newProduct, sku: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                    placeholder="PRD-001"
-                  />
-                </div>
-                <div className="col-span-2">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tags</label>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {newProduct.tags.map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-xs font-bold transition-all hover:bg-primary/20 group"
-                      >
-                        {tag}
-                        <button
-                          type="button"
-                          onClick={() => setNewProduct(prev => ({ ...prev, tags: prev.tags.filter((_, i) => i !== idx) }))}
-                          className="opacity-60 group-hover:opacity-100"
-                        >
-                          <span className="material-symbols-outlined text-sm">close</span>
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="relative flex-1">
-                      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">sell</span>
-                      <input
-                        value={currentTag}
-                        onChange={(e) => setCurrentTag(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            if (currentTag.trim() && !newProduct.tags.includes(currentTag.trim())) {
-                              setNewProduct(prev => ({ ...prev, tags: [...prev.tags, currentTag.trim()] }));
-                              setCurrentTag('');
-                            }
-                          }
-                        }}
-                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
-                        placeholder="Add a tag and press Enter..."
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (currentTag.trim() && !newProduct.tags.includes(currentTag.trim())) {
-                          setNewProduct(prev => ({ ...prev, tags: [...prev.tags, currentTag.trim()] }));
-                          setCurrentTag('');
-                        }
-                      }}
-                      className="px-4 bg-slate-100 text-slate-600 rounded-xl font-bold text-xs hover:bg-slate-200 transition-all"
-                    >
-                      Add
-                    </button>
-                  </div>
-                </div>
-
-                <div className="col-span-2">
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Description (Optionnelle)</label>
-                    <div className="flex bg-slate-100 rounded-lg p-1">
-                      <button
-                        type="button"
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => document.execCommand('formatBlock', false, 'p')}
-                        className="px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-white rounded transition-all flex items-center gap-1"
-                        title="Normal Text"
-                      >
-                        <span className="material-symbols-outlined text-[14px]">text_fields</span>
-                        Texte
-                      </button>
-                      <button
-                        type="button"
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => document.execCommand('formatBlock', false, 'H1')}
-                        className="px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-white rounded transition-all flex items-center gap-1 border-l border-slate-200"
-                        title="Heading 1"
-                      >
-                        <span className="material-symbols-outlined text-[14px]">title</span>
-                        H1
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    contentEditable
-                    suppressContentEditableWarning
-                    onBlur={(e) => setNewProduct({ ...newProduct, description: e.currentTarget.innerHTML })}
-                    dangerouslySetInnerHTML={{ __html: newProduct.description }}
-                    className="w-full min-h-[150px] max-h-[300px] overflow-y-auto px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm text-slate-800 [&_h1]:text-lg [&_h1]:font-black [&_h1]:text-slate-900 [&_h1]:my-2 [&_p]:my-1"
-                    data-placeholder="Describe the product details, benefits..."
-                  />
-                  <p className="mt-2 text-[10px] text-slate-400 italic">
-                    Utilisez les boutons ci-dessus pour basculer entre texte normal et titres.
+                  <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+                    {editingProduct ? 'Modifier le Produit' : 'Nouveau Produit'}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 font-medium italic">
+                    {editingProduct ? 'Mettez à jour les informations de votre stock.' : 'Remplissez les détails pour ajouter un nouvel article.'}
                   </p>
                 </div>
-
-                <div className="col-span-2">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Product Images</label>
-                  
-                  <div className="grid grid-cols-4 gap-4 mb-4">
-                    {/* Image Previews */}
-                    {newProduct.imageUrls.map((url, idx) => (
-                      <div key={idx} className="relative aspect-square rounded-xl border border-slate-200 bg-slate-50 overflow-hidden group">
-                        <img src={url} className="w-full h-full object-contain" alt={`Preview ${idx + 1}`} />
-                        
-                        {/* Primary Badge */}
-                        {newProduct.imageUrl === url && (
-                          <div className="absolute top-2 left-2 px-2 py-0.5 bg-primary text-[10px] font-black text-white uppercase rounded shadow-sm">
-                            Principal
-                          </div>
-                        )}
-                        
-                        {/* Hover Overlay */}
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
-                          <button 
-                            type="button" 
-                            onClick={() => setNewProduct(prev => ({ ...prev, imageUrl: url }))}
-                            className="text-[10px] bg-white text-slate-900 px-3 py-1 rounded font-black uppercase hover:bg-primary hover:text-white transition-colors"
-                          >
-                            DÉFINIR COMME PRINCIPALE
-                          </button>
-                          <button 
-                            type="button" 
-                            onClick={() => handleRemoveImage(idx)}
-                            className="text-[10px] bg-rose-500 text-white px-3 py-1 rounded font-black uppercase hover:bg-rose-600 transition-colors"
-                          >
-                            SUPPRIMER
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                    
-                    {/* Add Image Button */}
-                    <label className="relative aspect-square rounded-xl border-2 border-dashed border-slate-200 hover:border-primary flex flex-col items-center justify-center cursor-pointer transition-colors group overflow-hidden">
-                      {isUploading ? (
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="size-6 border-[3px] border-primary border-t-transparent rounded-full animate-spin" />
-                          <span className="text-[10px] font-bold text-slate-400">UPLOAD...</span>
-                        </div>
-                      ) : (
-                        <>
-                          <span className="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[32px]">add_a_photo</span>
-                          <span className="text-[10px] font-bold text-slate-400 mt-2">AJOUTER</span>
-                        </>
-                      )}
-                      <input 
-                        type="file" 
-                        multiple 
-                        accept="image/*" 
-                        onChange={handleImageChange} 
-                        className="absolute inset-0 opacity-0 cursor-pointer"
-                        disabled={isUploading}
-                      />
-                    </label>
-                  </div>
-                  
-                  <p className="text-[11px] text-slate-400">
-                    SÉLECTIONNEZ JUSQU&apos;À 10 IMAGES. LA PREMIÈRE IMAGE SERA UTILISÉE COMME IMAGE PRINCIPALE PAR DÉFAUT.
-                    FORMATS ACCEPTÉS : JPG, PNG, WEBP. MAX 5MB PAR FICHIER.
-                  </p>
-                </div>
-              </div>
-            </div>
-              <div className="flex gap-4 p-8 border-t border-slate-100 bg-white shrink-0">
                 <button
-                  type="button"
                   onClick={() => {
                     setIsModalOpen(false);
                     setEditingProduct(null);
                   }}
-                  className="flex-1 px-6 py-3 border border-slate-200 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all"
-                >Cancel</button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex-1 px-6 py-3 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all"
+                  className="size-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 text-slate-400 hover:text-slate-600 transition-all"
                 >
-                  {isSubmitting ? 'Processing...' : (editingProduct ? 'Update Product' : 'Add Product')}
+                  <span className="material-symbols-outlined">close</span>
                 </button>
               </div>
-            </form>
+              <form onSubmit={handleSubmit} className="flex flex-col overflow-hidden">
+                <div className="p-8 overflow-y-auto custom-scrollbar">
+                  <div className="grid grid-cols-2 gap-6 mb-8">
+                    <div className="col-span-2">
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Nom du Produit</label>
+                      <input
+                        required
+                        value={newProduct.name}
+                        onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                        placeholder="ex: Paracetamol 500mg"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Prix (MAD)</label>
+                      <input
+                        required
+                        type="number"
+                        step="0.01"
+                        value={newProduct.price}
+                        onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                        placeholder="0.00"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Ancien Prix (MAD)</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        value={newProduct.oldPrice}
+                        onChange={(e) => setNewProduct({ ...newProduct, oldPrice: e.target.value })}
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                        placeholder="Optionnel"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Quantité en Stock</label>
+                      <input
+                        required
+                        type="number"
+                        value={newProduct.stock}
+                        onChange={(e) => setNewProduct({ ...newProduct, stock: e.target.value })}
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                        placeholder="0"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Catégorie</label>
+                      <div className="relative">
+                        <select
+                          required
+                          value={newProduct.categoryId}
+                          onChange={(e) => setNewProduct({ ...newProduct, categoryId: e.target.value })}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all appearance-none"
+                        >
+                          <option value="">-- Sélectionner --</option>
+                          {categories.map(cat => (
+                            <option key={cat.id} value={cat.id}>{cat.name}</option>
+                          ))}
+                        </select>
+                        <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                      </div>
+                    </div>
+                    <div className="col-span-2">
+                      <label className="flex items-center gap-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-100 transition-all group">
+                        <div className={`size-6 rounded-md border-2 flex items-center justify-center transition-all ${newProduct.isFeatured ? 'bg-primary border-primary' : 'bg-white border-slate-300'}`}>
+                          {newProduct.isFeatured && <span className="material-symbols-outlined text-white text-sm font-black">check</span>}
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={newProduct.isFeatured}
+                          onChange={(e) => setNewProduct({ ...newProduct, isFeatured: e.target.checked })}
+                          className="hidden"
+                        />
+                        <div>
+                          <span className="block text-sm font-black text-slate-900 uppercase tracking-tight">Mise en avant (Hero)</span>
+                          <p className="text-[11px] text-slate-500 italic font-medium">Afficher ce produit dans le carrousel principal de l'accueil.</p>
+                        </div>
+                      </label>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Marque</label>
+                      <div className="relative">
+                        <select
+                          value={newProduct.brandId}
+                          onChange={(e) => setNewProduct({ ...newProduct, brandId: e.target.value })}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all appearance-none"
+                        >
+                          <option value="">-- Sans marque --</option>
+                          {brands.map(brand => (
+                            <option key={brand.id} value={brand.id}>{brand.name}</option>
+                          ))}
+                        </select>
+                        <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Référence (SKU)</label>
+                      <input
+                        value={newProduct.sku}
+                        onChange={(e) => setNewProduct({ ...newProduct, sku: e.target.value })}
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                        placeholder="ex: PRD-001"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Tags / Étiquettes</label>
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {newProduct.tags.map((tag, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-lg text-[10px] font-black uppercase tracking-widest transition-all group shadow-md"
+                          >
+                            {tag}
+                            <button
+                              type="button"
+                              onClick={() => setNewProduct(prev => ({ ...prev, tags: prev.tags.filter((_, i) => i !== idx) }))}
+                              className="text-white/60 hover:text-white"
+                            >
+                              <span className="material-symbols-outlined text-[14px]">close</span>
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex gap-2">
+                        <div className="relative flex-1">
+                          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">sell</span>
+                          <input
+                            value={currentTag}
+                            onChange={(e) => setCurrentTag(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                if (currentTag.trim() && !newProduct.tags.includes(currentTag.trim())) {
+                                  setNewProduct(prev => ({ ...prev, tags: [...prev.tags, currentTag.trim()] }));
+                                  setCurrentTag('');
+                                }
+                              }
+                            }}
+                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm font-bold text-slate-700 transition-all"
+                            placeholder="Tapez un tag et appuyez sur Entrée..."
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (currentTag.trim() && !newProduct.tags.includes(currentTag.trim())) {
+                              setNewProduct(prev => ({ ...prev, tags: [...prev.tags, currentTag.trim()] }));
+                              setCurrentTag('');
+                            }
+                          }}
+                          className="px-6 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all shadow-md"
+                        >
+                          Ajouter
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="col-span-2">
+                      <div className="flex items-center justify-between mb-3">
+                        <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Description Détaillée</label>
+                        <div className="flex bg-slate-100 rounded-lg p-1 border border-slate-200">
+                          <button
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => document.execCommand('formatBlock', false, 'p')}
+                            className="px-3 py-1 text-[10px] font-black text-slate-600 hover:bg-white rounded transition-all flex items-center gap-1 uppercase tracking-tighter"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">text_fields</span>
+                            Paragraphe
+                          </button>
+                          <button
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => document.execCommand('formatBlock', false, 'H1')}
+                            className="px-3 py-1 text-[10px] font-black text-slate-600 hover:bg-white rounded transition-all flex items-center gap-1 border-l border-slate-200 uppercase tracking-tighter"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">title</span>
+                            Titre
+                          </button>
+                        </div>
+                      </div>
+                      <div
+                        contentEditable
+                        suppressContentEditableWarning
+                        onBlur={(e) => setNewProduct({ ...newProduct, description: e.currentTarget.innerHTML })}
+                        dangerouslySetInnerHTML={{ __html: newProduct.description }}
+                        className="w-full min-h-[150px] max-h-[300px] overflow-y-auto px-5 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm font-medium text-slate-800 [&_h1]:text-lg [&_h1]:font-black [&_h1]:text-slate-900 [&_h1]:my-4 [&_p]:my-2 leading-relaxed"
+                        data-placeholder="Décrivez les détails du produit, ses avantages..."
+                      />
+                    </div>
+
+                    <div className="col-span-2">
+                      <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-5">Galerie Photos</label>
+                      
+                      <div className="grid grid-cols-4 gap-4 mb-6">
+                        {newProduct.imageUrls.map((url, idx) => (
+                          <div key={idx} className="relative aspect-square rounded-2xl border border-slate-200 bg-white overflow-hidden group shadow-sm">
+                            <img src={url} className="w-full h-full object-contain p-2" alt={`Preview ${idx + 1}`} />
+                            
+                            {newProduct.imageUrl === url && (
+                              <div className="absolute top-2 left-2 px-2 py-1 bg-primary text-[9px] font-black text-white uppercase tracking-widest rounded-lg shadow-lg">
+                                Principale
+                              </div>
+                            )}
+                            
+                            <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center gap-3 p-4">
+                              <button 
+                                type="button" 
+                                onClick={() => setNewProduct(prev => ({ ...prev, imageUrl: url }))}
+                                className="w-full text-[9px] bg-white text-slate-900 py-2 rounded-lg font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all transform translate-y-2 group-hover:translate-y-0"
+                              >
+                                Définir Principale
+                              </button>
+                              <button 
+                                type="button" 
+                                onClick={() => handleRemoveImage(idx)}
+                                className="w-full text-[9px] bg-rose-500 text-white py-2 rounded-lg font-black uppercase tracking-widest hover:bg-rose-600 transition-all transform translate-y-2 group-hover:translate-y-0 delay-75"
+                              >
+                                Supprimer
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                        
+                        <label className="relative aspect-square rounded-2xl border-2 border-dashed border-slate-200 hover:border-primary bg-slate-50 hover:bg-primary/5 flex flex-col items-center justify-center cursor-pointer transition-all group overflow-hidden">
+                          {isUploading ? (
+                            <div className="flex flex-col items-center gap-3">
+                              <div className="size-8 border-[3px] border-primary border-t-transparent rounded-full animate-spin" />
+                              <span className="text-[10px] font-black text-primary uppercase tracking-widest">Envoi...</span>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="size-10 rounded-full bg-white shadow-md flex items-center justify-center text-slate-400 group-hover:text-primary transition-all mb-2">
+                                <span className="material-symbols-outlined text-[24px]">add_a_photo</span>
+                              </div>
+                              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Ajouter</span>
+                            </>
+                          )}
+                          <input 
+                            type="file" 
+                            multiple 
+                            accept="image/*" 
+                            onChange={handleImageChange} 
+                            className="absolute inset-0 opacity-0 cursor-pointer"
+                            disabled={isUploading}
+                          />
+                        </label>
+                      </div>
+                      
+                      <div className="p-4 bg-blue-50/50 border border-blue-100 rounded-2xl flex gap-3">
+                        <span className="material-symbols-outlined text-blue-500 text-[18px]">info</span>
+                        <p className="text-[10px] text-blue-600 font-bold leading-relaxed uppercase tracking-tight">
+                          Sélectionnez jusqu'à 10 images. La première image sera utilisée par défaut sur la boutique.
+                          Formats: JPG, PNG, WEBP (Max 5MB).
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-4 p-8 border-t border-slate-100 bg-slate-50/50 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsModalOpen(false);
+                      setEditingProduct(null);
+                    }}
+                    className="flex-1 px-6 py-4 border border-slate-200 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 hover:bg-white transition-all"
+                  >Annuler</button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex-1 px-6 py-4 bg-primary text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
+                  >
+                    {isSubmitting ? 'Traitement...' : (editingProduct ? 'Mettre à jour' : 'Ajouter le Produit')}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* The global NotificationOverlay handles toasts and confirms now */}
     </main>

@@ -10,9 +10,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/app/lib/api.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$app$2f$context$2f$NotificationContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/app/context/NotificationContext.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
+;
 ;
 ;
 ;
@@ -93,12 +96,12 @@ function AdminTestimonialsPage() {
                 className: "animate-spin rounded-full h-10 w-10 border-[3px] border-slate-200 border-t-primary"
             }, void 0, false, {
                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                lineNumber: 78,
+                lineNumber: 79,
                 columnNumber: 17
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/app/admin/testimonials/page.tsx",
-            lineNumber: 77,
+            lineNumber: 78,
             columnNumber: 12
         }, this);
     }
@@ -118,14 +121,14 @@ function AdminTestimonialsPage() {
                                         children: "format_quote"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                        lineNumber: 85,
+                                        lineNumber: 86,
                                         columnNumber: 25
                                     }, this),
                                     "Témoignages"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 84,
+                                lineNumber: 85,
                                 columnNumber: 21
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -133,13 +136,13 @@ function AdminTestimonialsPage() {
                                 children: "Gérez les témoignages affichés sur la page d'accueil."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 88,
+                                lineNumber: 89,
                                 columnNumber: 21
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 83,
+                        lineNumber: 84,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -162,20 +165,20 @@ function AdminTestimonialsPage() {
                                 children: "add"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 104,
+                                lineNumber: 105,
                                 columnNumber: 21
                             }, this),
                             "Nouveau Témoignage"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 92,
+                        lineNumber: 93,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                lineNumber: 82,
+                lineNumber: 83,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -198,7 +201,7 @@ function AdminTestimonialsPage() {
                                                         children: testimonial_0.initial
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 115,
+                                                        lineNumber: 116,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -208,7 +211,7 @@ function AdminTestimonialsPage() {
                                                                 children: testimonial_0.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                                lineNumber: 119,
+                                                                lineNumber: 120,
                                                                 columnNumber: 49
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -216,13 +219,13 @@ function AdminTestimonialsPage() {
                                                                 children: testimonial_0.role
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                                lineNumber: 120,
+                                                                lineNumber: 121,
                                                                 columnNumber: 49
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 118,
+                                                        lineNumber: 119,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -230,13 +233,13 @@ function AdminTestimonialsPage() {
                                                         children: testimonial_0.active ? 'Actif' : 'Inactif'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 122,
+                                                        lineNumber: 123,
                                                         columnNumber: 45
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 114,
+                                                lineNumber: 115,
                                                 columnNumber: 41
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -248,7 +251,7 @@ function AdminTestimonialsPage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 126,
+                                                lineNumber: 127,
                                                 columnNumber: 41
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -261,14 +264,14 @@ function AdminTestimonialsPage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 130,
+                                                        lineNumber: 131,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "•"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 131,
+                                                        lineNumber: 132,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -278,19 +281,19 @@ function AdminTestimonialsPage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                        lineNumber: 132,
+                                                        lineNumber: 133,
                                                         columnNumber: 45
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 129,
+                                                lineNumber: 130,
                                                 columnNumber: 41
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                        lineNumber: 113,
+                                        lineNumber: 114,
                                         columnNumber: 37
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -305,12 +308,12 @@ function AdminTestimonialsPage() {
                                                     children: testimonial_0.active ? 'visibility_off' : 'visibility'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 138,
+                                                    lineNumber: 139,
                                                     columnNumber: 45
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 137,
+                                                lineNumber: 138,
                                                 columnNumber: 41
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -325,12 +328,12 @@ function AdminTestimonialsPage() {
                                                     children: "edit"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 144,
+                                                    lineNumber: 145,
                                                     columnNumber: 45
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 140,
+                                                lineNumber: 141,
                                                 columnNumber: 41
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -342,29 +345,29 @@ function AdminTestimonialsPage() {
                                                     children: "delete"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 147,
+                                                    lineNumber: 148,
                                                     columnNumber: 45
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                lineNumber: 146,
+                                                lineNumber: 147,
                                                 columnNumber: 41
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                        lineNumber: 136,
+                                        lineNumber: 137,
                                         columnNumber: 37
                                     }, this)
                                 ]
                             }, testimonial_0.id, true, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 112,
+                                lineNumber: 113,
                                 columnNumber: 64
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 111,
+                        lineNumber: 112,
                         columnNumber: 48
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-slate-200",
@@ -374,7 +377,7 @@ function AdminTestimonialsPage() {
                                 children: "format_quote"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 152,
+                                lineNumber: 153,
                                 columnNumber: 29
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -382,7 +385,7 @@ function AdminTestimonialsPage() {
                                 children: "Aucun témoignage trouvé."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 153,
+                                lineNumber: 154,
                                 columnNumber: 29
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -402,304 +405,375 @@ function AdminTestimonialsPage() {
                                 children: "Créer le premier témoignage"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                lineNumber: 154,
+                                lineNumber: 155,
                                 columnNumber: 29
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 151,
+                        lineNumber: 152,
                         columnNumber: 34
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                    lineNumber: 110,
+                    lineNumber: 111,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                lineNumber: 109,
+                lineNumber: 110,
                 columnNumber: 13
             }, this),
-            isModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-[100] flex items-center justify-center p-4",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute inset-0 bg-slate-900/60 backdrop-blur-sm",
-                        onClick: ()=>setIsModalOpen(false)
-                    }, void 0, false, {
-                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 174,
-                        columnNumber: 21
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "relative bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
-                            onSubmit: handleSave,
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
+                children: isModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "fixed inset-0 z-[110] flex items-center justify-center p-4",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                            initial: {
+                                opacity: 0
+                            },
+                            animate: {
+                                opacity: 1
+                            },
+                            exit: {
+                                opacity: 0
+                            },
+                            onClick: ()=>setIsModalOpen(false),
+                            className: "absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                            lineNumber: 176,
+                            columnNumber: 25
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                            initial: {
+                                opacity: 0,
+                                scale: 0.95,
+                                y: 20
+                            },
+                            animate: {
+                                opacity: 1,
+                                scale: 1,
+                                y: 0
+                            },
+                            exit: {
+                                opacity: 0,
+                                scale: 0.95,
+                                y: 20
+                            },
+                            className: "relative bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden z-10",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "p-8 pb-0",
+                                    className: "px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                            className: "text-2xl font-black text-slate-800 mb-6",
-                                            children: editingTestimonial?.id ? 'Modifier le témoignage' : 'Nouveau Témoignage'
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                            lineNumber: 178,
-                                            columnNumber: 33
-                                        }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "grid grid-cols-2 gap-6",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2 sm:col-span-1",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Nom Complet"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 184,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                                            required: true,
-                                                            value: editingTestimonial?.name || '',
-                                                            onChange: (e_0)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    name: e_0.target.value
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
-                                                            placeholder: "Ex: Mohammed Alami"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 185,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                    className: "text-xl font-black text-slate-900 uppercase tracking-tight",
+                                                    children: editingTestimonial?.id ? 'Modifier le Témoignage' : 'Nouveau Témoignage'
+                                                }, void 0, false, {
                                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 183,
+                                                    lineNumber: 198,
                                                     columnNumber: 37
                                                 }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2 sm:col-span-1",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Initiale (2 lettres)"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 191,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                                            required: true,
-                                                            maxLength: 2,
-                                                            value: editingTestimonial?.initial || '',
-                                                            onChange: (e_1)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    initial: e_1.target.value.toUpperCase()
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-center",
-                                                            placeholder: "MA"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 192,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "text-xs text-slate-500 mt-1 font-medium italic",
+                                                    children: "Gérez les retours clients affichés sur la boutique."
+                                                }, void 0, false, {
                                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 190,
-                                                    columnNumber: 37
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Rôle / Ville"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 198,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                                            required: true,
-                                                            value: editingTestimonial?.role || '',
-                                                            onChange: (e_2)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    role: e_2.target.value
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
-                                                            placeholder: "Ex: Chef de chantier — Casablanca"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 199,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 197,
-                                                    columnNumber: 37
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Contenu du témoignage"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 205,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                                                            required: true,
-                                                            rows: 4,
-                                                            value: editingTestimonial?.content || '',
-                                                            onChange: (e_3)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    content: e_3.target.value
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none",
-                                                            placeholder: "Saisissez le texte du témoignage..."
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 206,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 204,
-                                                    columnNumber: 37
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2 sm:col-span-1",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Tag (Badge)"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 212,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                                            required: true,
-                                                            value: editingTestimonial?.tag || '',
-                                                            onChange: (e_4)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    tag: e_4.target.value
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
-                                                            placeholder: "Ex: Qualité Professionnelle"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 213,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 211,
-                                                    columnNumber: 37
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "col-span-2 sm:col-span-1",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                            className: "block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2",
-                                                            children: "Date (Texte)"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 219,
-                                                            columnNumber: 41
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                                            required: true,
-                                                            value: editingTestimonial?.date || '',
-                                                            onChange: (e_5)=>setEditingTestimonial({
-                                                                    ...editingTestimonial,
-                                                                    date: e_5.target.value
-                                                                }),
-                                                            className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
-                                                            placeholder: "Ex: Il y a 2 jours"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                            lineNumber: 220,
-                                                            columnNumber: 41
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                                    lineNumber: 218,
+                                                    lineNumber: 201,
                                                     columnNumber: 37
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                            lineNumber: 182,
-                                            columnNumber: 33
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                    lineNumber: 177,
-                                    columnNumber: 29
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "p-8 bg-slate-50 mt-6 flex gap-3 justify-end",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "button",
-                                            onClick: ()=>setIsModalOpen(false),
-                                            className: "px-6 py-2.5 rounded-xl font-bold text-slate-500 hover:bg-slate-200 transition-all",
-                                            children: "Annuler"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                            lineNumber: 229,
+                                            lineNumber: 197,
                                             columnNumber: 33
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "submit",
-                                            className: "px-8 py-2.5 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg",
-                                            children: "Enregistrer"
+                                            onClick: ()=>setIsModalOpen(false),
+                                            className: "size-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 text-slate-400 hover:text-slate-600 transition-all",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "material-symbols-outlined",
+                                                children: "close"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                lineNumber: 206,
+                                                columnNumber: 37
+                                            }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                            lineNumber: 232,
+                                            lineNumber: 205,
                                             columnNumber: 33
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                                    lineNumber: 228,
+                                    lineNumber: 196,
+                                    columnNumber: 29
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                                    onSubmit: handleSave,
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "p-8",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "grid grid-cols-2 gap-6",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2 sm:col-span-1",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Nom Complet"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 213,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                required: true,
+                                                                value: editingTestimonial?.name || '',
+                                                                onChange: (e_0)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        name: e_0.target.value
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all",
+                                                                placeholder: "Ex: Mohammed Alami"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 214,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 212,
+                                                        columnNumber: 41
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2 sm:col-span-1",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Initiale (2 lettres)"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 220,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                required: true,
+                                                                maxLength: 2,
+                                                                value: editingTestimonial?.initial || '',
+                                                                onChange: (e_1)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        initial: e_1.target.value.toUpperCase()
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all text-center",
+                                                                placeholder: "MA"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 221,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 219,
+                                                        columnNumber: 41
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Rôle / Ville"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 227,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                required: true,
+                                                                value: editingTestimonial?.role || '',
+                                                                onChange: (e_2)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        role: e_2.target.value
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all",
+                                                                placeholder: "Ex: Chef de chantier — Casablanca"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 228,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 226,
+                                                        columnNumber: 41
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Contenu du Témoignage"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 234,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                                                required: true,
+                                                                rows: 4,
+                                                                value: editingTestimonial?.content || '',
+                                                                onChange: (e_3)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        content: e_3.target.value
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none leading-relaxed",
+                                                                placeholder: "Saisissez le texte du témoignage..."
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 235,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 233,
+                                                        columnNumber: 41
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2 sm:col-span-1",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Tag (Badge)"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 241,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                required: true,
+                                                                value: editingTestimonial?.tag || '',
+                                                                onChange: (e_4)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        tag: e_4.target.value
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all",
+                                                                placeholder: "Ex: Qualité Professionnelle"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 242,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 240,
+                                                        columnNumber: 41
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "col-span-2 sm:col-span-1",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                className: "block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2",
+                                                                children: "Date (Texte)"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 248,
+                                                                columnNumber: 45
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                required: true,
+                                                                value: editingTestimonial?.date || '',
+                                                                onChange: (e_5)=>setEditingTestimonial({
+                                                                        ...editingTestimonial,
+                                                                        date: e_5.target.value
+                                                                    }),
+                                                                className: "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all",
+                                                                placeholder: "Ex: Il y a 2 jours"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                                lineNumber: 249,
+                                                                columnNumber: 45
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                        lineNumber: 247,
+                                                        columnNumber: 41
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                lineNumber: 211,
+                                                columnNumber: 37
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                            lineNumber: 210,
+                                            columnNumber: 33
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "p-8 bg-slate-50 flex gap-4",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>setIsModalOpen(false),
+                                                    className: "flex-1 px-6 py-4 border border-slate-200 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 hover:bg-white transition-all",
+                                                    children: "Annuler"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                    lineNumber: 258,
+                                                    columnNumber: 37
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "submit",
+                                                    className: "flex-1 px-6 py-4 bg-primary text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 transition-all active:scale-95",
+                                                    children: "Enregistrer"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                                    lineNumber: 261,
+                                                    columnNumber: 37
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                            lineNumber: 257,
+                                            columnNumber: 33
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                                    lineNumber: 209,
                                     columnNumber: 29
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                            lineNumber: 176,
+                            lineNumber: 183,
                             columnNumber: 25
                         }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                        lineNumber: 175,
-                        columnNumber: 21
-                    }, this)
-                ]
-            }, void 0, true, {
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/app/admin/testimonials/page.tsx",
+                    lineNumber: 175,
+                    columnNumber: 33
+                }, this)
+            }, void 0, false, {
                 fileName: "[project]/src/app/admin/testimonials/page.tsx",
-                lineNumber: 173,
-                columnNumber: 29
+                lineNumber: 174,
+                columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/admin/testimonials/page.tsx",
-        lineNumber: 81,
+        lineNumber: 82,
         columnNumber: 10
     }, this);
 }

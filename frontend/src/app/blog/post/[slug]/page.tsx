@@ -8,7 +8,7 @@ import { calculateReadTime } from '../../../lib/utils';
 import { Share2, Facebook, Twitter, Instagram, ChevronRight, User, ArrowRight, ArrowLeft, Clock, Eye } from 'lucide-react';
 import BlogTicker from '../../../components/BlogTicker';
 import BlogSidebar from '../../../components/BlogSidebar';
-import BlogSocialShare from '../../../components/BlogSocialShare';
+
 import BlogCard from '../../../components/BlogCard';
 import { motion } from 'framer-motion';
 
@@ -20,6 +20,21 @@ export default function BlogPostDetailsPage({ params }: { params: Promise<{ slug
     const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    const handleShare = async () => {
+        const url = window.location.href;
+        const title = post?.title || 'Article';
+        if (navigator.share) {
+            try {
+                await navigator.share({ title, url });
+            } catch (_) {}
+        } else {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }
+    };
 
     const loadData = useCallback(async () => {
         if (!slug) return;
@@ -194,8 +209,11 @@ export default function BlogPostDetailsPage({ params }: { params: Promise<{ slug
                                 </div>
                             </div>
 
-                            <button className="flex items-center gap-4 px-10 py-4.5 rounded-2xl bg-white/5 border border-white/10 text-white font-black text-[12px] uppercase tracking-[0.2em] transition-all hover:bg-[#99cc00] hover:text-black hover:border-transparent group">
-                                Partager
+                            <button
+                                onClick={handleShare}
+                                className="flex items-center gap-4 px-10 py-4.5 rounded-2xl bg-white/5 border border-white/10 text-white font-black text-[12px] uppercase tracking-[0.2em] transition-all hover:bg-[#99cc00] hover:text-black hover:border-transparent group"
+                            >
+                                {copied ? 'Copié ✓' : 'Partager'}
                                 <Share2 size={16} className="transition-transform group-hover:rotate-12" strokeWidth={3} />
                             </button>
                         </motion.div>
@@ -265,7 +283,7 @@ export default function BlogPostDetailsPage({ params }: { params: Promise<{ slug
                 </motion.div>
             </main>
 
-            <BlogSocialShare />
+
 
             <section className="mx-auto max-w-[1400px] px-6 lg:px-12 pb-40">
                 <div className="flex items-center justify-between mb-16">

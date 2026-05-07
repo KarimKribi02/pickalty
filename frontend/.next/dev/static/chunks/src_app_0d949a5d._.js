@@ -980,11 +980,11 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 function CategoryTreeItem(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(36);
-    if ($[0] !== "7e34c40fb1f410714d70891e6afeb58cea7a65914eead008be9e6025ca2c239d") {
+    if ($[0] !== "12d4540d6e25931c702ad86197c31f41ac4383ebfc4913ede3667606e2e06f49") {
         for(let $i = 0; $i < 36; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "7e34c40fb1f410714d70891e6afeb58cea7a65914eead008be9e6025ca2c239d";
+        $[0] = "12d4540d6e25931c702ad86197c31f41ac4383ebfc4913ede3667606e2e06f49";
     }
     const { category, selectedId, onSelect, level: t1 } = t0;
     const level = t1 === undefined ? 0 : t1;
@@ -1463,7 +1463,7 @@ function ProductListingContent() {
         className: "flex-1 flex flex-col bg-[#070707] font-sans text-white selection:bg-[#99cc00]/20 selection:text-white",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "xl:hidden sticky top-[115px] sm:top-[135px] z-30 bg-[#070707]/95 backdrop-blur-md border-b border-white/5 py-3 px-4 shadow-sm",
+                className: "xl:hidden sticky top-[84px] lg:top-[90px] z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/5 py-2 px-4 shadow-sm",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "flex items-center gap-3",
                     children: [
@@ -1495,18 +1495,19 @@ function ProductListingContent() {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpDown$3e$__["ArrowUpDown"], {
                                             size: 18,
-                                            className: "text-slate-400"
+                                            className: "text-slate-400 shrink-0"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/products/page.tsx",
                                             lineNumber: 324,
-                                            columnNumber: 17
+                                            columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "truncate",
                                             children: sort === 'newest' ? 'Derniers' : sort === 'priceAsc' ? 'Prix: Min' : sort === 'priceDesc' ? 'Prix: Max' : 'Trier'
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/products/page.tsx",
                                             lineNumber: 325,
-                                            columnNumber: 17
+                                            columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
@@ -1597,7 +1598,7 @@ function ProductListingContent() {
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/products/page.tsx",
                                                     lineNumber: 368,
-                                                    columnNumber: 21
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-[17px] font-black uppercase tracking-widest",
@@ -1605,13 +1606,13 @@ function ProductListingContent() {
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/products/page.tsx",
                                                     lineNumber: 369,
-                                                    columnNumber: 21
+                                                    columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/products/page.tsx",
                                             lineNumber: 367,
-                                            columnNumber: 17
+                                            columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             onClick: ()=>setIsSidebarOpen(false),
@@ -1621,12 +1622,12 @@ function ProductListingContent() {
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/products/page.tsx",
                                                 lineNumber: 372,
-                                                columnNumber: 21
+                                                columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/products/page.tsx",
                                             lineNumber: 371,
-                                            columnNumber: 17
+                                            columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
@@ -2777,11 +2778,11 @@ _s1(ProductListingContent, "b8t1M7ca+8HSLF7lM7vjdxE01k8=", false, function() {
 _c1 = ProductListingContent;
 function ProductListingPage() {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(2);
-    if ($[0] !== "7e34c40fb1f410714d70891e6afeb58cea7a65914eead008be9e6025ca2c239d") {
+    if ($[0] !== "12d4540d6e25931c702ad86197c31f41ac4383ebfc4913ede3667606e2e06f49") {
         for(let $i = 0; $i < 2; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "7e34c40fb1f410714d70891e6afeb58cea7a65914eead008be9e6025ca2c239d";
+        $[0] = "12d4540d6e25931c702ad86197c31f41ac4383ebfc4913ede3667606e2e06f49";
     }
     let t0;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {

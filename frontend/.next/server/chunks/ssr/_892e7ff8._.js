@@ -1,0 +1,14 @@
+module.exports=[67453,a=>{"use strict";let b=(0,a.i(70106).default)("circle-check",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m9 12 2 2 4-4",key:"dzmm74"}]]);a.s(["CheckCircle2",()=>b],67453)},32860,a=>{"use strict";let b=(0,a.i(70106).default)("arrow-right",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"m12 5 7 7-7 7",key:"xquz4c"}]]);a.s(["ArrowRight",()=>b],32860)},46842,a=>{"use strict";let b=(0,a.i(70106).default)("user",[["path",{d:"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",key:"975kel"}],["circle",{cx:"12",cy:"7",r:"4",key:"17ys0d"}]]);a.s(["User",()=>b],46842)},4720,a=>{"use strict";let b=(0,a.i(70106).default)("file-text",[["path",{d:"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",key:"1oefj6"}],["path",{d:"M14 2v5a1 1 0 0 0 1 1h5",key:"wfsgrz"}],["path",{d:"M10 9H8",key:"b1mrlr"}],["path",{d:"M16 13H8",key:"t4e002"}],["path",{d:"M16 17H8",key:"z1uh3a"}]]);a.s(["FileText",()=>b],4720)},38784,a=>{"use strict";let b=(0,a.i(70106).default)("shopping-cart",[["circle",{cx:"8",cy:"21",r:"1",key:"jimo8o"}],["circle",{cx:"19",cy:"21",r:"1",key:"13723u"}],["path",{d:"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12",key:"9zh506"}]]);a.s(["ShoppingCart",()=>b],38784)},15618,a=>{"use strict";let b=(0,a.i(70106).default)("plus",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"M12 5v14",key:"s699le"}]]);a.s(["Plus",()=>b],15618)},81560,a=>{"use strict";let b=(0,a.i(70106).default)("trash-2",[["path",{d:"M10 11v6",key:"nco0om"}],["path",{d:"M14 11v6",key:"outv1u"}],["path",{d:"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",key:"miytrc"}],["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",key:"e791ji"}]]);a.s(["Trash2",()=>b],81560)},23025,a=>{"use strict";let b=(0,a.i(70106).default)("minus",[["path",{d:"M5 12h14",key:"1ays0h"}]]);a.s(["Minus",()=>b],23025)},72133,a=>{"use strict";function b(a,b){let c=a.items.map(a=>`• *${a.name}*
+  Quantit\xe9: ${a.quantity}
+  Prix: ${Number(a.price).toFixed(2)} MAD`).join("\n\n"),d=`
+
+💰 *TOTAL: ${Number(a.totalPrice).toFixed(2)} MAD*`,e="";a.customerInfo&&(a.customerInfo.name||a.customerInfo.phone||a.customerInfo.address)&&(e="\n\n👤 *INFOS CLIENT*:\n",a.customerInfo.name&&(e+=`Nom: ${a.customerInfo.name}
+`),a.customerInfo.phone&&(e+=`T\xe9l: ${a.customerInfo.phone}
+`),a.customerInfo.address&&(e+=`Adresse: ${a.customerInfo.address}
+`));let f=encodeURIComponent(`🛒 *NOUVELLE COMMANDE - MOLTROTTINETTE*
+
+${c}${d}${e}
+
+_Commande g\xe9n\xe9r\xe9e via MolTrottinette_`),g=function(a){if(!a)return"";let b=a.replace(/\D/g,"");return 10===b.length&&(b.startsWith("06")||b.startsWith("07"))&&(b="212"+b.substring(1)),b.startsWith("00")&&(b=b.substring(2)),b}(b||"+212716198411");return`https://wa.me/${g}?text=${f}`}a.s(["generateWhatsAppLink",()=>b])}];
+
+//# sourceMappingURL=_892e7ff8._.js.map

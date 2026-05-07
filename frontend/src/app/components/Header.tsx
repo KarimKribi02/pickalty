@@ -9,7 +9,8 @@ import { useWishlist } from '../context/WishlistContext';
 import { useCompare } from '../context/CompareContext';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
-import { Search, Heart, GitCompare, ShoppingBag, ChevronDown, Mail, MessageCircle, X, Menu } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, Heart, GitCompare, ShoppingBag, ChevronDown, Mail, MessageCircle, X, Menu, User } from 'lucide-react';
 
 export default function Header() {
     const { settings, loading: settingsLoading } = useSettings();
@@ -112,9 +113,9 @@ export default function Header() {
     };
 
     return (
-        <header className="w-full bg-[#070707] sticky top-0 md:relative z-[100] md:z-auto shadow-sm md:shadow-none">
-            {/* Top Bar - Hidden on small mobile */}
-            <div className="border-b border-white/5 py-2.5 hidden sm:block">
+        <header className="w-full bg-[#070707]/95 backdrop-blur-md sticky top-0 lg:relative z-[100] lg:z-auto lg:shadow-none border-b border-white/5">
+            {/* Top Bar - Visible on mobile/tablet */}
+            <div className="border-b border-white/5 py-2.5">
                 <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
                     <div className="text-[13px] sm:text-[14px] font-medium text-slate-400 truncate">
                         {(!mounted || settingsLoading) ? (
@@ -125,266 +126,291 @@ export default function Header() {
                     </div>
                     <div className="flex items-center gap-4 sm:gap-6">
                         <Link href="/contact" className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors">
-                            <Mail size={16} className="text-[#99cc00]" /> <span>Contact</span>
+                            <Mail size={16} className="text-[#99cc00]" /> <span className="hidden sm:inline">Contact</span>
                         </Link>
-                        <a 
-                            href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || settings?.phoneNumber || '').replace(/\D/g, '')}`} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
+                        <a
+                            href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || settings?.phoneNumber || '').replace(/\D/g, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors"
                         >
-                            <MessageCircle size={16} className="text-[#99cc00]" /> <span>Besoin d&apos;aide ?</span>
+                            <MessageCircle size={16} className="text-[#99cc00]" /> <span className="hidden sm:inline">Besoin d&apos;aide ?</span>
                         </a>
                     </div>
                 </div>
             </div>
 
             {/* Main Header */}
-            <div className="py-2.5 sm:py-3 relative">
-                <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 md:gap-10">
-                    
-                    {/* Logo Container - Balanced with Icons */}
-                    <div className="flex-1 flex items-center justify-start min-w-[160px]">
-                        <div className="flex items-center gap-3">
-                            {/* Mobile Menu Button - Displayed on mobile only */}
-                            <button 
-                                className="md:hidden p-2 -ml-2 text-white hover:text-[#99cc00] transition-colors"
+            <div className="h-[48px] flex items-center relative">
+                    {/* Mobile Header Layout (< 1024px) */}
+                    <div className="lg:hidden flex w-full items-center justify-between px-5 sm:px-10 h-[48px]">
+                        {/* Left: Burger Menu */}
+                        <div className="flex-1 flex justify-start">
+                            <button
+                                className="p-2.5 -ml-2 text-white hover:text-[#99cc00] transition-all active:scale-95 focus:outline-none"
                                 onClick={() => {
-                                    // Trigger custom event for Navbar to open
                                     document.dispatchEvent(new CustomEvent('open-mobile-menu'));
                                 }}
+                                aria-label="Menu"
                             >
-                                <Menu size={24} />
+                                <div className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                                    <Menu size={24} strokeWidth={2.5} />
+                                </div>
                             </button>
+                        </div>
 
-                            <Link href="/" className="shrink-0 group">
-                                <div className="relative w-[110px] h-[48px] sm:w-[140px] sm:h-[56px] md:w-[160px] md:h-[64px]">
+                        {/* Center: Logo */}
+                        <div className="flex-none flex justify-center">
+                            <Link href="/" className="shrink-0">
+                                <div className="relative w-[110px] h-[48px]">
                                     {(!mounted || settingsLoading) ? (
                                         <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
                                     ) : (
-                                            <Image
-                                                src={settings?.logoUrl || "/mol2.jpeg"}
-                                                alt={settings?.storeName || "MOL Trottinette – Mobilité Urbaine"}
-                                                fill
-                                                style={{ objectFit: 'contain' }}
-                                                priority
-                                                unoptimized={true}
-                                                sizes="(max-width: 640px) 110px, (max-width: 1024px) 140px, 160px"
-                                            />
+                                        <Image
+                                            src={settings?.logoUrl || "/mol2.jpeg"}
+                                            alt={settings?.storeName || "MOL Trottinette"}
+                                            fill
+                                            style={{ objectFit: 'contain' }}
+                                            priority
+                                            unoptimized={true}
+                                            sizes="110px"
+                                        />
                                     )}
                                 </div>
                             </Link>
                         </div>
-                    </div>
 
-                    {/* Desktop Search Bar - Hidden on mobile, shown on md+ */}
-                    <div className="hidden md:flex flex-1 max-w-[720px] relative" ref={searchContainerRef}>
-                        {/* Backdrop for focus */}
-                        {showSuggestions && (
-                            <div className="fixed inset-0 bg-black/5 z-[80]" onClick={() => setShowSuggestions(false)} />
-                        )}
-
-                        <div className={`flex w-full items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative z-[90] ${showSuggestions ? 'bg-[#111] ring-8 ring-black/20 border-[#99cc00]/20' : 'focus-within:bg-[#111] focus-within:border-[#99cc00]/30'}`}>
-                            <input
-                                type="text"
-                                placeholder="Rechercher des produits"
-                                value={searchQuery}
-                                onChange={(e) => {
-                                    setSearchQuery(e.target.value);
-                                    setShowSuggestions(true);
-                                }}
-                                onFocus={() => setShowSuggestions(true)}
-                                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                                className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
-                            />
-
-                            {searchQuery && (
-                                    <button
-                                    onClick={() => {
-                                        setSearchQuery('');
-                                        setSuggestedProducts([]);
-                                    }}
-                                    className="p-2 text-slate-500 hover:text-[#99cc00] transition-colors"
-                                >
-                                    <X size={16} />
-                                </button>
-                            )}
-
-                            <div className="flex items-center h-full pr-1.5 gap-2">
-                                <div className="relative h-[32px]" ref={dropdownRef}>
-                                    <button
-                                        onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                                        className="flex items-center gap-2 px-4 h-full text-[13px] font-semibold text-white bg-white/10 rounded-[7px] hover:bg-white/20 transition-colors whitespace-nowrap min-w-[160px] justify-between"
-                                    >
-                                        <span className="truncate">{selectedCategory ? selectedCategory.name : 'Toutes Les Catégories'}</span>
-                                        <ChevronDown size={14} strokeWidth={2.5} className={`text-slate-400 transition-transform duration-300 ${isCategoryOpen ? 'rotate-180' : ''}`} />
-                                    </button>
-
-                                    {isCategoryOpen && (
-                                        <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[240px] bg-[#111] rounded-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
-                                            {/* Arrow Pointer */}
-                                            <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#111] border-t border-l border-white/10 rotate-45"></div>
-
-                                            <div className="max-h-[360px] overflow-y-auto custom-scrollbar">
-                                                <button
-                                                    onClick={() => {
-                                                        setSelectedCategory(null);
-                                                        setIsCategoryOpen(false);
-                                                    }}
-                                                    className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-500 border-b border-white/5 hover:bg-white/5 transition-colors"
-                                                >
-                                                    Toutes les catég...
-                                                </button>
-                                                {flatCategories.map((cat) => (
-                                                    <button
-                                                        key={cat.id}
-                                                        onClick={() => {
-                                                            setSelectedCategory(cat);
-                                                            setIsCategoryOpen(false);
-                                                        }}
-                                                        className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-white/5 ${selectedCategory?.id === cat.id ? 'text-[#99cc00] bg-white/5' : 'text-slate-300'} ${cat.parentId ? 'pl-8 text-[13px] border-l-2 border-transparent' : ''}`}
-                                                    >
-                                                        {cat.name}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-
+                        {/* Right: Action Icons */}
+                        <div className="flex-1 flex justify-end">
+                            <div className="flex items-center gap-2 sm:gap-4">
                                 <button
-                                    onClick={handleSearch}
-                                    className="flex h-[34px] w-[34px] shrink-0 items-center justify-center bg-[#99cc00] text-black rounded-[7px] transition-all hover:bg-[#b4f500] active:scale-95 shadow-sm"
+                                    className="hidden min-[800px]:flex p-1.5 text-white hover:text-[#99cc00] transition-colors border border-white/40 rounded-lg"
+                                    onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
                                 >
-                                    <Search size={18} strokeWidth={3} />
+                                    <Search size={20} />
                                 </button>
+                                <Link href="/compare" className="hidden min-[800px]:flex relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
+                                    <GitCompare size={22} />
+                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                        {mounted ? compareCount : 0}
+                                    </span>
+                                </Link>
+                                <Link href="/wishlist" className="hidden min-[800px]:flex relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
+                                    <Heart size={22} />
+                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                        {mounted ? wishlistCount : 0}
+                                    </span>
+                                </Link>
+                                <Link href="/cart" className="relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
+                                    <ShoppingBag size={22} />
+                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                        {mounted ? totalItems : 0}
+                                    </span>
+                                </Link>
                             </div>
                         </div>
+                    </div>
 
-                        {/* Search Suggestions Panel */}
-                        {showSuggestions && searchQuery.length >= 2 && (
-                            <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[100] bg-[#0D0D0D] rounded-b-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                                <div className="max-h-[500px] overflow-y-auto custom-scrollbar pb-2">
+                    {/* Desktop Header Layout (>= 1024px) */}
+                    <div className="hidden lg:flex w-full max-w-[1400px] mx-auto items-center justify-between px-4 sm:px-6 lg:px-8 gap-10">
+                        {/* Left Block: Logo (Desktop) */}
+                        <div className="lg:min-w-[240px] flex items-center justify-start">
+                            <Link href="/" className="shrink-0 group">
+                                <div className="relative w-[160px] h-[64px]">
+                                    {(!mounted || settingsLoading) ? (
+                                        <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
+                                    ) : (
+                                        <Image
+                                            src={settings?.logoUrl || "/mol2.jpeg"}
+                                            alt={settings?.storeName || "MOL Trottinette"}
+                                            fill
+                                            style={{ objectFit: 'contain' }}
+                                            priority
+                                            unoptimized={true}
+                                            sizes="160px"
+                                        />
+                                    )}
+                                </div>
+                            </Link>
+                        </div>
 
-                                    {/* Category Suggestions */}
-                                    <div className="mt-2">
-                                        <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
-                                            <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
-                                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de catégories</span>
-                                        </div>
-                                        <div className="mt-1">
-                                            {flatCategories
-                                                .filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                .slice(0, 3)
-                                                .map(cat => (
-                                                    <button
-                                                        key={cat.id}
-                                                        onClick={() => {
-                                                            setSelectedCategory(cat);
-                                                            handleSearch();
-                                                        }}
-                                                        className="w-full text-left px-10 py-2.5 text-[14px] font-medium text-slate-400 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
-                                                    >
-                                                        {cat.name}
-                                                    </button>
-                                                ))
-                                            }
-                                            {flatCategories.filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase())).length === 0 && (
-                                                <div className="px-10 py-3 text-[13px] text-slate-400 italic">Aucune catégorie trouvée</div>
-                                            )}
-                                        </div>
-                                    </div>
+                        {/* Center Block: Search Bar (Desktop) */}
+                        <div className="flex-1 flex items-center justify-center">
+                            <div className="w-full max-w-[720px] relative" ref={searchContainerRef}>
+                                {showSuggestions && (
+                                    <div className="fixed inset-0 bg-black/5 z-[80]" onClick={() => setShowSuggestions(false)} />
+                                )}
 
-                                    {/* Product Suggestions */}
-                                    <div className="mt-4">
-                                        <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
-                                            <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
-                                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de produits</span>
-                                        </div>
-                                        <div className="mt-2 px-6 space-y-1">
-                                            {suggestedProducts.map(product => (
-                                                <button
-                                                    key={product.id}
-                                                    onClick={() => {
-                                                        router.push(`/products/${product.id}`);
-                                                        setShowSuggestions(false);
-                                                    }}
-                                                    className="w-full flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group text-left"
-                                                >
-                                                    <div className="w-12 h-12 rounded-md bg-[#111] border border-white/10 flex-shrink-0 overflow-hidden">
-                                                        <img
-                                                            src={product.imageUrl || '/placeholder-product.png'}
-                                                            alt={product.name}
-                                                            className="w-full h-full object-contain p-1 group-hover:scale-110 transition-transform"
-                                                        />
+                                <div className={`flex w-full items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative z-[90] ${showSuggestions ? 'bg-[#111] ring-8 ring-black/20 border-[#99cc00]/20' : 'focus-within:bg-[#111] focus-within:border-[#99cc00]/30'}`}>
+                                    <input
+                                        type="text"
+                                        placeholder="Rechercher des produits"
+                                        value={searchQuery}
+                                        onChange={(e) => {
+                                            setSearchQuery(e.target.value);
+                                            setShowSuggestions(true);
+                                        }}
+                                        onFocus={() => setShowSuggestions(true)}
+                                        onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                                        className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
+                                    />
+
+                                    {searchQuery && (
+                                        <button
+                                            onClick={() => {
+                                                setSearchQuery('');
+                                                setSuggestedProducts([]);
+                                            }}
+                                            className="p-2 text-slate-500 hover:text-[#99cc00] transition-colors"
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    )}
+
+                                    <div className="flex items-center h-full pr-1.5 gap-2">
+                                        <div className="relative h-[32px]" ref={dropdownRef}>
+                                            <button
+                                                onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+                                                className="flex items-center gap-2 px-4 h-full text-[13px] font-semibold text-white bg-white/10 rounded-[7px] hover:bg-white/20 transition-colors whitespace-nowrap min-w-[160px] justify-between"
+                                            >
+                                                <span className="truncate">{selectedCategory ? selectedCategory.name : 'Toutes Les Catégories'}</span>
+                                                <ChevronDown size={14} strokeWidth={2.5} className={`text-slate-400 transition-transform duration-300 ${isCategoryOpen ? 'rotate-180' : ''}`} />
+                                            </button>
+
+                                            {isCategoryOpen && (
+                                                <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[240px] bg-[#111] rounded-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
+                                                    <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#111] border-t border-l border-white/10 rotate-45"></div>
+                                                    <div className="max-h-[360px] overflow-y-auto custom-scrollbar">
+                                                        <button
+                                                            onClick={() => {
+                                                                setSelectedCategory(null);
+                                                                setIsCategoryOpen(false);
+                                                            }}
+                                                            className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-500 border-b border-white/5 hover:bg-white/5 transition-colors"
+                                                        >
+                                                            Toutes les catég...
+                                                        </button>
+                                                        {flatCategories.map((cat) => (
+                                                            <button
+                                                                key={cat.id}
+                                                                onClick={() => {
+                                                                    setSelectedCategory(cat);
+                                                                    setIsCategoryOpen(false);
+                                                                }}
+                                                                className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-white/5 ${selectedCategory?.id === cat.id ? 'text-[#99cc00] bg-white/5' : 'text-slate-300'} ${cat.parentId ? 'pl-8 text-[13px] border-l-2 border-transparent' : ''}`}
+                                                            >
+                                                                {cat.name}
+                                                            </button>
+                                                        ))}
                                                     </div>
-                                                    <div className="flex flex-col min-w-0">
-                                                        <span className="text-[14px] font-medium text-slate-300 truncate group-hover:text-[#99cc00] transition-colors">
-                                                            {highlightText(product.name, searchQuery)}
-                                                        </span>
-                                                        <span className="text-[13px] font-bold text-[#99cc00] mt-0.5">
-                                                            {product.price.toLocaleString('fr-MA', { minimumFractionDigits: 2 })} MAD
-                                                        </span>
-                                                    </div>
-                                                </button>
-                                            ))}
-                                            {!isLoading && suggestedProducts.length === 0 && (
-                                                <div className="px-4 py-3 text-[13px] text-slate-400 italic">Aucun produit trouvé</div>
-                                            )}
-                                            {isLoading && (
-                                                <div className="px-4 py-3 flex items-center gap-2 text-[13px] text-slate-400">
-                                                    <div className="w-4 h-4 border-2 border-[#99cc00] border-t-transparent rounded-full animate-spin"></div>
-                                                    Recherche en cours...
                                                 </div>
                                             )}
                                         </div>
+
+                                        <button
+                                            onClick={handleSearch}
+                                            className="flex h-[34px] w-[34px] shrink-0 items-center justify-center bg-[#99cc00] text-black rounded-[7px] transition-all hover:bg-[#b4f500] active:scale-95 shadow-sm"
+                                        >
+                                            <Search size={18} strokeWidth={3} />
+                                        </button>
                                     </div>
-
-                                    <button
-                                        onClick={handleSearch}
-                                        className="w-full mt-4 py-3 border-t border-white/5 text-[13px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
-                                    >
-                                        Voir tous les résultats
-                                    </button>
                                 </div>
-                            </div>
-                        )}
-                    {/* Action Icons & Mobile Search Trigger - Balanced with Logo */}
-                    <div className="flex-1 flex items-center justify-end min-w-[160px] gap-2 sm:gap-4 md:gap-6">
-                        {/* Mobile Search Button - Only shown on mobile */}
-                        <button 
-                            className="md:hidden p-2 text-white hover:text-[#99cc00] transition-colors"
-                            onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
-                        >
-                            {isMobileSearchOpen ? <X size={22} /> : <Search size={22} />}
-                        </button>
 
-                        {/* Mobile Only Action Icons */}
-                        <div className="flex md:hidden items-center gap-2">
-                            <Link href="/compare" className="group relative transition-all p-1">
-                                <GitCompare size={20} className="text-white" />
-                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">
-                                    {mounted ? compareCount : 0}
-                                </span>
-                            </Link>
-                            <Link href="/wishlist" className="group relative transition-all p-1">
-                                <Heart size={20} className="text-white" />
-                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">{mounted ? wishlistCount : 0}</span>
-                            </Link>
-                            <Link href="/cart" className="group relative transition-all p-1">
-                                <ShoppingBag size={20} className="text-white" />
-                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[9px] font-black text-black ring-2 ring-[#070707]">
-                                    {mounted ? totalItems : 0}
-                                </span>
-                            </Link>
+                                {/* Search Suggestions Panel */}
+                                {showSuggestions && searchQuery.length >= 2 && (
+                                    <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[100] bg-[#0D0D0D] rounded-b-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                                        <div className="max-h-[500px] overflow-y-auto custom-scrollbar pb-2">
+                                            <div className="mt-2">
+                                                <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
+                                                    <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
+                                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de catégories</span>
+                                                </div>
+                                                <div className="mt-1">
+                                                    {flatCategories
+                                                        .filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                        .slice(0, 3)
+                                                        .map(cat => (
+                                                            <button
+                                                                key={cat.id}
+                                                                onClick={() => {
+                                                                    setSelectedCategory(cat);
+                                                                    handleSearch();
+                                                                }}
+                                                                className="w-full text-left px-10 py-2.5 text-[14px] font-medium text-slate-400 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
+                                                            >
+                                                                {cat.name}
+                                                            </button>
+                                                        ))
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div className="mt-4">
+                                                <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
+                                                    <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
+                                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de produits</span>
+                                                </div>
+                                                <div className="mt-2 px-6 space-y-1">
+                                                    {suggestedProducts.map(product => (
+                                                        <button
+                                                            key={product.id}
+                                                            onClick={() => {
+                                                                router.push(`/products/${product.id}`);
+                                                                setShowSuggestions(false);
+                                                            }}
+                                                            className="w-full flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group text-left"
+                                                        >
+                                                            <div className="w-12 h-12 rounded-md bg-[#111] border border-white/10 flex-shrink-0 overflow-hidden">
+                                                                <img
+                                                                    src={product.imageUrl || '/placeholder-product.png'}
+                                                                    alt={product.name}
+                                                                    className="w-full h-full object-contain p-1 group-hover:scale-110 transition-transform"
+                                                                />
+                                                            </div>
+                                                            <div className="flex flex-col min-w-0">
+                                                                <span className="text-[14px] font-medium text-slate-300 truncate group-hover:text-[#99cc00] transition-colors">
+                                                                    {highlightText(product.name, searchQuery)}
+                                                                </span>
+                                                                <span className="text-[13px] font-bold text-[#99cc00] mt-0.5">
+                                                                    {product.price.toLocaleString('fr-MA')} MAD
+                                                                </span>
+                                                            </div>
+                                                        </button>
+                                                    ))}
+                                                    {isLoading && (
+                                                        <div className="px-4 py-3 flex items-center gap-2 text-[13px] text-slate-400">
+                                                            <div className="w-4 h-4 border-2 border-[#99cc00] border-t-transparent rounded-full animate-spin"></div>
+                                                            Recherche en cours...
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+
+                                            <button
+                                                onClick={handleSearch}
+                                                className="w-full mt-4 py-3 border-t border-white/5 text-[13px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
+                                            >
+                                                Voir tous les résultats
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         </div>
+
+                        {/* Right Block: Empty for Desktop (Icons moved to Navbar) */}
+                        <div className="lg:min-w-[240px]"></div>
                     </div>
-  </div>
                 </div>
 
-                {/* Mobile Search Bar - Collapsible */}
+            {/* Mobile Search Bar - Collapsible */}
+            <AnimatePresence>
                 {isMobileSearchOpen && (
-                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#070707] border-b border-white/10 p-4 shadow-xl z-[110] animate-in slide-in-from-top duration-300">
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        className="lg:hidden absolute top-full left-0 right-0 bg-[#070707] border-b border-white/10 p-4 shadow-xl z-[110]"
+                    >
                         <div className="relative flex items-center" ref={searchContainerRef}>
                             <div className="flex flex-1 items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative">
                                 <Search size={18} className="ml-4 text-slate-500" />
@@ -410,16 +436,16 @@ export default function Header() {
                                     </button>
                                 )}
                             </div>
-                            <button 
+                            <button
                                 onClick={handleSearch}
                                 className="ml-2 h-[46px] px-5 bg-[#99cc00] text-black rounded-[7px] font-bold text-sm"
                             >
                                 OK
                             </button>
                         </div>
-                    </div>
+                    </motion.div>
                 )}
-            </div>
+            </AnimatePresence>
         </header>
     );
 }

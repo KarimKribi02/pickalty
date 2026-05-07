@@ -131,7 +131,9 @@ export class ProductsService {
 
     async create(data: CreateProductDto): Promise<Product> {
         const product = this.productRepository.create(data);
-        return this.productRepository.save(product);
+        const saved = await this.productRepository.save(product);
+        await this.categoriesService.syncActiveStatus();
+        return saved;
     }
 
     async findOne(id: number): Promise<Product | null> {
@@ -169,6 +171,7 @@ export class ProductsService {
         if (!updatedProduct) {
             throw new Error('Product not found after update');
         }
+        await this.categoriesService.syncActiveStatus();
         return updatedProduct;
     }
 
@@ -176,6 +179,7 @@ export class ProductsService {
         console.log('DELETING PRODUCT ID:', id);
         const result = await this.productRepository.delete(id);
         console.log('DELETE RESULT:', result);
+        await this.categoriesService.syncActiveStatus();
     }
 
     async getUniqueTags(): Promise<string[]> {

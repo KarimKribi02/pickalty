@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { api, type Brand } from '../../lib/api';
 import { useNotification } from '../../context/NotificationContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AdminBrandsPage() {
     const { showToast, showConfirm } = useNotification();
@@ -116,90 +117,124 @@ export default function AdminBrandsPage() {
                 </button>
             </div>
 
-            {/* Add/Edit Form */}
-            {showForm && (
-                <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-8">
-                    <h2 className="text-lg font-bold text-slate-800 mb-4">
-                        {editingBrand ? 'Modifier la Marque' : 'Ajouter une Marque'}
-                    </h2>
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                        <div>
-                            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Nom de la marque</label>
-                            <input
-                                type="text"
-                                required
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                placeholder="Ex: Bosch, Makita..."
-                                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                            />
-                        </div>
+            {/* Add/Edit Modal */}
+            <AnimatePresence>
+                {showForm && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+                        {/* Backdrop */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={resetForm}
+                            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+                        />
 
-                        <div>
-                            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Logo</label>
-                            <div className="flex items-center gap-4">
-                                {formData.logoUrl && (
-                                    <div className="w-20 h-20 rounded-lg border border-slate-200 overflow-hidden bg-white flex items-center justify-center p-2">
-                                        <img
-                                            src={formData.logoUrl.startsWith('http') ? formData.logoUrl : `${process.env.NEXT_PUBLIC_API_URL}${formData.logoUrl}`}
-                                            alt="Logo preview"
-                                            className="max-w-full max-h-full object-contain"
-                                        />
-                                    </div>
-                                )}
-                                <label className="cursor-pointer flex items-center gap-2 px-4 py-2.5 border border-dashed border-slate-300 rounded-lg text-sm text-slate-600 hover:border-primary hover:text-primary transition-colors">
-                                    <span className="material-symbols-outlined text-[20px]">upload</span>
-                                    {uploading ? 'Uploading...' : 'Choisir une image'}
-                                    <input
-                                        type="file"
-                                        accept="image/*"
-                                        onChange={handleImageUpload}
-                                        className="hidden"
-                                    />
-                                </label>
+                        {/* Modal Content */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden"
+                        >
+                            <div className="flex items-center justify-between p-6 border-b border-slate-100">
+                                <h2 className="text-xl font-bold text-slate-800">
+                                    {editingBrand ? 'Modifier la Marque' : 'Ajouter une Marque'}
+                                </h2>
+                                <button
+                                    onClick={resetForm}
+                                    className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400 hover:text-slate-600"
+                                >
+                                    <span className="material-symbols-outlined">close</span>
+                                </button>
                             </div>
-                        </div>
 
-                        <div className="flex items-center gap-2">
-                            <input
-                                type="checkbox"
-                                id="isActive"
-                                checked={formData.isActive}
-                                onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                                className="rounded border-slate-300"
-                            />
-                            <label htmlFor="isActive" className="text-sm font-medium text-slate-700">Active (visible sur le site)</label>
-                        </div>
+                            <form onSubmit={handleSubmit} className="p-6 space-y-6">
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Nom de la marque</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={formData.name}
+                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                        placeholder="Ex: Bosch, Makita..."
+                                        className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
+                                    />
+                                </div>
 
-                        <div className="flex gap-3 pt-2">
-                            <button
-                                type="submit"
-                                className="px-6 py-2.5 bg-primary text-white rounded-lg font-semibold text-sm hover:opacity-90 transition-all"
-                            >
-                                {editingBrand ? 'Mettre à jour' : 'Ajouter'}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={resetForm}
-                                className="px-6 py-2.5 bg-slate-100 text-slate-700 rounded-lg font-semibold text-sm hover:bg-slate-200 transition-all"
-                            >
-                                Annuler
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            )}
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Logo de la marque</label>
+                                    <div className="flex items-center gap-5 p-4 border border-slate-100 rounded-xl bg-slate-50/50">
+                                        {formData.logoUrl && (
+                                            <div className="w-20 h-20 rounded-lg border border-slate-200 overflow-hidden bg-white flex items-center justify-center p-2 shadow-sm shrink-0">
+                                                <img
+                                                    src={formData.logoUrl.startsWith('http') ? formData.logoUrl : `${process.env.NEXT_PUBLIC_API_URL}${formData.logoUrl}`}
+                                                    alt="Logo preview"
+                                                    className="max-w-full max-h-full object-contain"
+                                                />
+                                            </div>
+                                        )}
+                                        <div className="flex-1">
+                                            <label className="cursor-pointer flex flex-col items-center justify-center w-full py-4 border-2 border-dashed border-slate-300 rounded-xl text-sm text-slate-500 hover:border-primary hover:text-primary hover:bg-white transition-all">
+                                                <span className="material-symbols-outlined text-[24px] mb-1">cloud_upload</span>
+                                                <span className="font-semibold">{uploading ? 'Téléchargement...' : 'Choisir une image'}</span>
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={handleImageUpload}
+                                                    className="hidden"
+                                                />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-3 p-1">
+                                    <div 
+                                        onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
+                                        className={`w-12 h-6 rounded-full relative transition-colors cursor-pointer ${formData.isActive ? 'bg-primary' : 'bg-slate-300'}`}
+                                    >
+                                        <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${formData.isActive ? 'left-7' : 'left-1'}`} />
+                                    </div>
+                                    <label className="text-sm font-semibold text-slate-700 cursor-pointer" onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}>
+                                        Visible sur le site
+                                    </label>
+                                </div>
+
+                                <div className="flex gap-3 pt-4">
+                                    <button
+                                        type="submit"
+                                        disabled={uploading}
+                                        className="flex-1 py-3.5 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-90 disabled:opacity-50 transition-all uppercase tracking-wider"
+                                    >
+                                        {editingBrand ? 'Enregistrer les modifications' : 'Créer la marque'}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={resetForm}
+                                        className="px-6 py-3.5 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm hover:bg-slate-200 transition-all uppercase tracking-wider"
+                                    >
+                                        Annuler
+                                    </button>
+                                </div>
+                            </form>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
 
             {/* Brands Table */}
             {loading ? (
-                <div className="flex items-center justify-center py-20">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="flex items-center justify-center py-20 flex-1">
+                    <div className="animate-spin rounded-full h-10 w-10 border-[3px] border-primary border-t-transparent"></div>
                 </div>
             ) : brands.length === 0 ? (
-                <div className="text-center py-20 text-slate-400">
-                    <span className="material-symbols-outlined text-5xl mb-2">verified</span>
-                    <p className="text-lg font-medium">Aucune marque enregistrée</p>
-                    <p className="text-sm">Commencez par ajouter une marque.</p>
+                <div className="text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span className="material-symbols-outlined text-4xl text-slate-300">verified</span>
+                    </div>
+                    <p className="text-lg font-bold text-slate-800">Aucune marque enregistrée</p>
+                    <p className="text-slate-500 mt-1">Commencez par ajouter une nouvelle marque à votre catalogue.</p>
                 </div>
             ) : (
                 <div className="bg-white rounded-2xl border border-slate-100 shadow-sm">

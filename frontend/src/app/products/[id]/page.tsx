@@ -160,7 +160,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                 </nav>
 
                 {/* ═══════ PRODUCT MAIN SECTION ═══════ */}
-                <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-12">
+                <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 mb-12">
 
                     {/* ── LEFT: Product Image & Gallery ── */}
                     <div className="w-full lg:w-[450px] flex-shrink-0 z-20">
@@ -313,33 +313,38 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                             )}
                         </div>
 
-                        {/* Quantity & Add to Cart */}
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-6">
-                            <div className="flex items-center gap-4">
-                                <span className="text-[14px] text-slate-300 font-bold uppercase tracking-wider">Quantité</span>
-                                <div className="flex items-center border border-white/10 rounded-[20px] overflow-hidden bg-white/5 shadow-sm">
-                                    <input
-                                        type="text"
-                                        value={quantity}
-                                        readOnly
-                                        className="w-[50px] h-[48px] text-center text-[15px] font-bold border-none outline-none bg-transparent text-white"
-                                    />
-                                    <div className="flex flex-col border-l border-white/5">
-                                        <button
-                                            onClick={() => setQuantity(q => Math.min(q + 1, product.stock || 99))}
-                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] border-b border-white/5 transition-colors"
-                                        >
-                                            <Plus className="w-3.5 h-3.5" />
-                                        </button>
-                                        <button
-                                            onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                                            className="w-[32px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
-                                        >
-                                            <Minus className="w-3.5 h-3.5" />
-                                        </button>
-                                    </div>
+
+
+                        {/* Quantity row */}
+                        <div className="flex items-center gap-4 mb-4">
+                            <span className="text-[12px] sm:text-[13px] text-slate-400 font-black uppercase tracking-widest shrink-0">Quantité</span>
+                            <div className="flex items-center border border-white/10 rounded-2xl overflow-hidden bg-white/5 shadow-sm">
+                                <input
+                                    type="text"
+                                    value={quantity}
+                                    readOnly
+                                    className="w-[50px] h-[48px] text-center text-[15px] font-black border-none outline-none bg-transparent text-white"
+                                />
+                                <div className="flex flex-col border-l border-white/5">
+                                    <button
+                                        onClick={() => setQuantity(q => Math.min(q + 1, product.stock || 99))}
+                                        className="w-[36px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] border-b border-white/5 transition-colors"
+                                    >
+                                        <Plus className="w-3.5 h-3.5" strokeWidth={3} />
+                                    </button>
+                                    <button
+                                        onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                                        className="w-[36px] h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
+                                    >
+                                        <Minus className="w-3.5 h-3.5" strokeWidth={3} />
+                                    </button>
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Action Buttons Group */}
+                        <div className="flex flex-col gap-3 mb-8">
+                            {/* Ajouter au panier — full width */}
                             <button
                                 disabled={product.stock === 0}
                                 onClick={() => {
@@ -350,34 +355,38 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                         imageUrl: product.imageUrl
                                     }, quantity);
                                 }}
-                                className="h-[48px] px-8 bg-[#99cc00] text-black text-[13px] font-black uppercase tracking-[0.1em] rounded-[20px] hover:bg-[#b4f500] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-[#99cc00]/20 transform hover:-translate-y-0.5 active:translate-y-0"
+                                className="w-full h-[54px] bg-[#99cc00] text-black rounded-[20px] hover:bg-[#b4f500] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-[#99cc00]/20 hover:-translate-y-0.5 active:translate-y-0"
                             >
-                                <ShoppingCart className="w-4.5 h-4.5" />
-                                <span className="whitespace-nowrap">Ajouter au panier</span>
+                                <ShoppingCart className="w-5 h-5" strokeWidth={2.5} />
+                                <span className="text-[clamp(11px,3.5vw,14px)] font-black uppercase tracking-wider whitespace-nowrap">
+                                    Ajouter au panier
+                                </span>
+                            </button>
+
+                            {/* Commander via WhatsApp — full width */}
+                            <button
+                                onClick={() => {
+                                    if (!settings?.phoneNumber && !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
+                                        showToast('Numéro WhatsApp non configuré.', 'error');
+                                        return;
+                                    }
+                                    const whatsappLink = generateWhatsAppLink({
+                                        items: [{ name: product.name, quantity, price: Number(product.price) }],
+                                        totalPrice: Number(product.price) * quantity
+                                    }, settings?.phoneNumber);
+                                    window.open(whatsappLink, '_blank');
+                                }}
+                                className="w-full h-[54px] bg-white/5 border border-white/10 text-white rounded-[20px] hover:bg-white/10 transition-all flex items-center justify-center relative overflow-hidden group shadow-xl"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                                <div className="flex items-center gap-3 z-10 px-4">
+                                    <MessageCircle size={22} className="text-[#25D366] group-hover:scale-110 transition-transform shrink-0" />
+                                    <span className="text-[clamp(10px,3.2vw,13px)] font-black uppercase tracking-wider truncate">
+                                        Commander via WhatsApp
+                                    </span>
+                                </div>
                             </button>
                         </div>
-
-                        {/* WhatsApp Ordering Button (Direct) */}
-                        <button
-                            onClick={() => {
-                                if (!settings?.phoneNumber && !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
-                                    showToast('Numéro WhatsApp non configuré.', 'error');
-                                    return;
-                                }
-                                const whatsappLink = generateWhatsAppLink({
-                                    items: [{ name: product.name, quantity, price: Number(product.price) }],
-                                    totalPrice: Number(product.price) * quantity
-                                }, settings?.phoneNumber);
-                                window.open(whatsappLink, '_blank');
-                            }}
-                            className="w-full h-[52px] bg-white/5 border border-white/10 text-white rounded-[20px] hover:bg-white/10 transition-all flex items-center justify-center relative overflow-hidden group mb-10 shadow-xl shadow-black/50"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                            <div className="flex items-center gap-3 z-10">
-                                <MessageCircle size={22} className="text-[#25D366] group-hover:scale-110 transition-transform" />
-                                <span className="text-[12px] font-black uppercase tracking-[0.15em] whitespace-nowrap">Commander via WhatsApp</span>
-                            </div>
-                        </button>
 
                         {/* Product Meta */}
                         <div className="space-y-2 pt-5 border-t border-white/5 text-[13px]">
@@ -444,42 +453,25 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                     </div>
 
                     {/* ── RIGHT: Trust Badges Sidebar ── */}
-                    <div className="w-full lg:w-[250px] flex-shrink-0">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 border border-white/5 rounded-2xl lg:divide-y divide-white/5 bg-white/5">
+                    <div className="w-full lg:w-[240px] flex-shrink-0 lg:sticky lg:top-24 self-start">
+                        <div className="grid grid-cols-2 lg:grid-cols-1 gap-px bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
                             {[
-                                {
-                                    icon: <ShieldCheck className="w-6 h-6" />,
-                                    title: 'QUALITÉ GARANTIE',
-                                    desc: 'Qualité professionnelle',
-                                },
-                                {
-                                    icon: <Truck className="w-6 h-6" />,
-                                    title: 'LIVRAISON SOIGNÉE',
-                                    desc: 'Partout au Maroc',
-                                },
-                                {
-                                    icon: <CreditCard className="w-6 h-6" />,
-                                    title: 'PAIEMENT À LA LIVRAISON',
-                                    desc: 'Payez à la réception',
-                                },
-                                {
-                                    icon: <HelpCircle className="w-6 h-6" />,
-                                    title: "CONSEILS D'EXPERTS",
-                                    desc: 'Experts Mobilité',
-                                },
-                                {
-                                    icon: <Headphones className="w-6 h-6" />,
-                                    title: 'SERVICE CLIENT',
-                                    desc: 'À votre écoute 7j/7',
-                                },
+                                { icon: <ShieldCheck className="w-5 h-5" />, title: 'QUALITÉ GARANTIE',        desc: 'Qualité professionnelle' },
+                                { icon: <Truck className="w-5 h-5" />,        title: 'LIVRAISON SOIGNÉE',        desc: 'Partout au Maroc' },
+                                { icon: <CreditCard className="w-5 h-5" />,   title: 'PAIEMENT LIVRAISON',       desc: 'Payez à la réception' },
+                                { icon: <HelpCircle className="w-5 h-5" />,   title: "CONSEILS D'EXPERTS",       desc: 'Experts Mobilité' },
+                                { icon: <Headphones className="w-5 h-5" />,   title: 'SERVICE CLIENT',           desc: 'À votre écoute 7j/7' },
                             ].map((badge, i) => (
-                                <div key={i} className={`flex items-start gap-4 p-4 ${i % 2 === 0 && i !== 4 ? 'sm:border-r lg:border-r-0' : ''} ${i < 4 ? 'border-b border-white/5' : ''} lg:border-none`}>
-                                    <div className="text-[#99cc00] flex-shrink-0 mt-0.5">
-                                        {badge.icon}
-                                    </div>
-                                    <div>
-                                        <div className="text-[12px] font-bold text-white leading-tight">{badge.title}</div>
-                                        <div className="text-[12px] text-[#99cc00] leading-tight mt-0.5">{badge.desc}</div>
+                                <div
+                                    key={i}
+                                    className={`flex items-start gap-3 p-3 sm:p-4 bg-[#0d0d0d] ${
+                                        i === 4 ? 'col-span-2 lg:col-span-1' : ''
+                                    }`}
+                                >
+                                    <div className="text-[#99cc00] flex-shrink-0 mt-0.5">{badge.icon}</div>
+                                    <div className="min-w-0">
+                                        <div className="text-[11px] sm:text-[12px] font-bold text-white leading-tight">{badge.title}</div>
+                                        <div className="text-[11px] sm:text-[12px] text-[#99cc00] leading-tight mt-0.5">{badge.desc}</div>
                                     </div>
                                 </div>
                             ))}

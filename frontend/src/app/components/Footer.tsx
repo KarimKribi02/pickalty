@@ -3,45 +3,27 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Tag } from 'lucide-react';
-import { api, Category } from '../lib/api';
+import { Mail, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
+import { api, Category, BlogPost } from '../lib/api';
 import { useSettings } from '../context/SettingsContext';
 
 export default function Footer() {
     const { settings, loading: settingsLoading } = useSettings();
     const [categories, setCategories] = useState<Category[]>([]);
-    const [tags, setTags] = useState<string[]>([]);
+    const [recentPosts, setRecentPosts] = useState<BlogPost[]>([]);
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
+
         api.getCategoriesWithProducts().then(res => {
-            // Take the first 6 main categories or subcategories that have products
             setCategories(res.slice(0, 6));
         }).catch(err => console.error('Footer categories fetch error:', err));
 
-        api.getTags().then(res => {
-            if (res && res.length > 0) {
-                setTags(res);
-            }
-        }).catch(err => console.error('Footer tags fetch error:', err));
+        api.getPosts(1, 5, undefined, undefined, undefined, 'createdAt').then(res => {
+            setRecentPosts(res.data);
+        }).catch(err => console.error('Footer blog fetch error:', err));
     }, []);
-
-    const cleanTag = (t: string) => t.replace(/[\[\]"]+/g, '').trim();
-    const defaultTags = [
-        'Trottinette Électrique', 'Mobilité Douce', 'Dualtron',
-        'Kugoo Kirin', 'Xiaomi Scooter', 'Batterie 48V', 'Accessoires Premium'
-    ];
-
-    // Filter and clean tags, ensuring uniqueness
-    const allAvailableTags = Array.from(new Set(
-        (tags.length > 0 ? tags : defaultTags)
-            .map(cleanTag)
-            .filter((t: string) => t.length > 1) // Remove single-char noise if any
-    ));
-    
-    // Limit to 10 tags for balance with other columns
-    const displayTags = allAvailableTags.slice(0, 10);
 
     return (
         <footer className="border-t border-white/5 bg-[#070707] pt-10 sm:pt-20 pb-10 mt-auto">
@@ -89,10 +71,12 @@ export default function Footer() {
                         </div>
                     </div>
 
+                    {/* Service Client */}
                     <div className="lg:col-span-1">
                         <h4 className="text-[20px] font-bold text-white mb-8 font-display">Service Client</h4>
                         <ul className="space-y-3">
                             <li><Link href="/contact" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Contact</Link></li>
+                            <li><Link href="/blog" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Blog</Link></li>
                             <li><Link href="/faqs" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">FAQ</Link></li>
                             <li><Link href="/livraison" className="text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Livraison</Link></li>
                             <li><Link href="/track-order" className="text-[15px] font-bold text-[#99cc00] hover:text-[#b4f500] transition-colors">Suivre ma commande</Link></li>
@@ -130,22 +114,35 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Tags Section */}
+                    {/* Blog Section — replaces Tags */}
                     <div className="lg:col-span-1">
-                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Tags</h4>
-                        <div className="flex flex-wrap gap-2">
-                            {displayTags.map((tag) => (
-                                <Link
-                                    key={tag}
-                                    href={`/products?search=${encodeURIComponent(tag)}`}
-                                    className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg text-[13px] font-medium text-slate-500 hover:border-[#99cc00] hover:text-[#99cc00] transition-all group"
-                                >
-                                    <Tag size={12} className="text-slate-400 group-hover:text-[#99cc00] transition-colors" />
-                                    {tag}
+                        <h4 className="text-[20px] font-bold text-white mb-8 font-display">Blog</h4>
+                        <ul className="space-y-3">
+                            {recentPosts.length > 0 ? (
+                                recentPosts.map((post) => (
+                                    <li key={post.id}>
+                                        <Link
+                                            href={`/blog/post/${post.slug}`}
+                                            className="text-[14px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors line-clamp-2 leading-snug"
+                                        >
+                                            {post.title}
+                                        </Link>
+                                    </li>
+                                ))
+                            ) : (
+                                // Skeleton while loading
+                                Array.from({ length: 5 }).map((_, i) => (
+                                    <li key={i}>
+                                        <div className="h-4 bg-white/5 animate-pulse rounded w-full" />
+                                    </li>
+                                ))
+                            )}
+                            <li className="pt-1">
+                                <Link href="/blog" className="text-[12px] font-black text-[#99cc00] hover:text-[#b4f500] uppercase tracking-wider transition-colors">
+                                    Voir tous les articles →
                                 </Link>
-                            ))}
-                        </div>
-                        {/* Fixed height - no expand toggle */}
+                            </li>
+                        </ul>
                     </div>
 
                     {/* Contact Info */}

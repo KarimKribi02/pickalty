@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { api, type BlogPost, type Tip, type NewsletterSubscriber, type TagCount } from '../../lib/api';
 import { Mail, Quote, Tag, FileText, Check, AlertCircle, Plus, Eye, Trash2, Edit } from 'lucide-react';
 import { useNotification } from '../../context/NotificationContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 function Skeleton({ className }: { className?: string }) {
     return <div className={`animate-pulse bg-slate-200 rounded ${className}`} />;
@@ -668,354 +669,381 @@ export default function AdminBlogPage() {
                         )}
                     </div>
                 )}
-            </div>
-
-            {/* Modal */}
-            {isModalOpen && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[32px] shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
-                        {/* Modal Header */}
-                        <div className="px-10 py-8 border-b border-slate-100 flex items-center justify-between bg-white/50 backdrop-blur-xl">
-                            <div>
-                                <h3 className="text-2xl font-black text-slate-900 leading-none tracking-tight uppercase italic flex items-center gap-3">
-                                    <span className="h-8 w-2 bg-primary rounded-full"></span>
-                                    {editingPost ? 'Modifier l\'Article' : 'Nouvel Article'}
-                                </h3>
-                                <p className="text-[13px] text-slate-500 mt-2 font-medium">Structurez votre contenu pour un impact maximal et un meilleur référencement.</p>
+              {/* Blog Post Modal */}
+            <AnimatePresence>
+                {isModalOpen && (
+                    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsModalOpen(false)}
+                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="bg-white rounded-[40px] shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col relative z-10"
+                        >
+                            <div className="px-10 py-8 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/50">
+                                <div>
+                                    <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight italic flex items-center gap-3">
+                                        <FileText className="text-primary" />
+                                        {editingPost ? 'Modifier l\'Article' : 'Nouveau Chef-d\'œuvre'}
+                                    </h3>
+                                    <p className="text-xs text-slate-500 mt-1 font-medium italic">Composez et gérez votre contenu éditorial avec précision.</p>
+                                </div>
+                                <button
+                                    onClick={() => setIsModalOpen(false)}
+                                    className="size-12 flex items-center justify-center rounded-2xl bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-900 transition-all shadow-sm"
+                                >
+                                    <span className="material-symbols-outlined">close</span>
+                                </button>
                             </div>
-                            <button onClick={() => setIsModalOpen(false)} className="size-12 flex items-center justify-center rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-all group">
-                                <span className="material-symbols-outlined transition-transform group-hover:rotate-90">close</span>
-                            </button>
-                        </div>
-
-                        {/* Modal Body (Scrollable) */}
-                        <div className="flex-1 overflow-y-auto p-10 bg-slate-50/30">
-                            <form onSubmit={handleSubmit} className="space-y-12 pb-10">
-                                {/* Section 1: Basic Information */}
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12">
-                                    <div>
-                                        <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">1. Informations de Base</h4>
-                                        <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Identifiez votre article avec un titre percutant et une URL optimisée.</p>
-                                    </div>
-                                    <div className="lg:col-span-2 space-y-6">
-                                        <div className="space-y-2">
-                                            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Titre de l'article</label>
-                                            <input
-                                                required
-                                                value={form.title}
-                                                onChange={e => handleTitleChange(e.target.value)}
-                                                className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-[15px] font-bold transition-all placeholder:text-slate-300 shadow-sm"
-                                                placeholder="Comment choisir sa perceuse..."
-                                            />
+                            <div className="flex-1 overflow-y-auto custom-scrollbar p-10 bg-white">
+                                <form onSubmit={handleSubmit} id="blog-post-form">
+                                    {/* Section 1: Basic Info */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12 mb-12">
+                                        <div>
+                                            <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">1. Informations de base</h4>
+                                            <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Définissez le titre et l'accroche de votre article pour vos lecteurs.</p>
                                         </div>
-                                        <div className="space-y-2">
-                                            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Slug (URL)</label>
-                                            <div className="relative">
-                                                <input
-                                                    required
-                                                    value={form.slug}
-                                                    onChange={e => setForm({ ...form, slug: e.target.value })}
-                                                    className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-[14px] font-medium transition-all font-mono text-slate-500 shadow-sm"
-                                                />
-                                                <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                                                    <span className="material-symbols-outlined text-[18px] text-slate-300">link</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="space-y-2">
-                                            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Résumé court (Excerpt)</label>
-                                            <textarea
-                                                rows={3}
-                                                value={form.excerpt}
-                                                onChange={e => setForm({ ...form, excerpt: e.target.value })}
-                                                className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-[14px] font-medium transition-all resize-none shadow-sm"
-                                                placeholder="Une brève description pour accrocher vos lecteurs..."
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Section 2: Content */}
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12">
-                                    <div>
-                                        <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">2. Contenu Principal</h4>
-                                        <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Rédigez le corps de votre article. Utilisez des balises HTML pour la mise en forme.</p>
-                                    </div>
-                                    <div className="lg:col-span-2">
-                                        <div className="bg-white border border-slate-200 rounded-[32px] overflow-hidden shadow-sm">
-                                            <div className="flex items-center gap-1 border-b border-slate-100 p-2 bg-slate-50/50">
-                                                <button type="button" onClick={() => insertTag('b', 'Texte en gras')} className="p-2 hover:bg-white rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_bold</span></button>
-                                                <button type="button" onClick={() => insertTag('i', 'Texte en italique')} className="p-2 hover:bg-white rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_italic</span></button>
-                                                <button type="button" onClick={() => insertTag('ul', 'Élément de liste')} className="p-2 hover:bg-white rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
-                                                <button type="button" onClick={() => insertTag('a', 'Lien')} className="p-2 hover:bg-white rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">link</span></button>
-                                                <button type="button" onClick={() => editorImageInputRef.current?.click()} className="p-2 hover:bg-white rounded-lg text-slate-500 transition-colors">
-                                                    <span className="material-symbols-outlined text-[20px]">image</span>
-                                                </button>
-                                                <input
-                                                    type="file"
-                                                    ref={editorImageInputRef}
-                                                    onChange={handleEditorImageUpload}
-                                                    accept="image/*"
-                                                    className="hidden"
-                                                />
-                                                <div className="h-6 w-px bg-slate-200 mx-2" />
-                                                <button type="button" onClick={() => setShowPreview(!showPreview)} className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase transition-all border ${showPreview ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' : 'text-primary border-primary/20 hover:bg-primary hover:text-white'}`}>
-                                                    {showPreview ? 'Éditeur' : 'Aperçu'}
-                                                </button>
-                                            </div>
-                                            {showPreview ? (
-                                                <div className="w-full px-8 py-8 min-h-[400px] bg-white overflow-y-auto prose max-w-none">
-                                                    <div dangerouslySetInnerHTML={{ __html: form.content || '<p class="text-slate-300 italic">Aucun contenu à prévisualiser...</p>' }} className="blog-content-preview text-[16px] leading-[1.8] font-medium" />
-                                                </div>
-                                            ) : (
-                                                <textarea
-                                                    ref={contentRef}
-                                                    required
-                                                    rows={15}
-                                                    value={form.content}
-                                                    onChange={e => setForm({ ...form, content: e.target.value })}
-                                                    className="w-full px-8 py-8 bg-transparent border-none outline-none text-[16px] leading-[1.8] font-medium transition-all resize-none placeholder:text-slate-200"
-                                                    placeholder="Commencez à raconter votre histoire..."
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Section 3: Media */}
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12">
-                                    <div>
-                                        <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">3. Média à la Une</h4>
-                                        <p className="text-[13px] text-slate-500 font-medium leading-relaxed">L'image de couverture qui apparaîtra dans les listes et en haut de l'article.</p>
-                                    </div>
-                                    <div className="lg:col-span-2">
-                                        <div className="relative group aspect-[16/7] rounded-[32px] bg-white border-2 border-dashed border-slate-200 flex flex-col items-center justify-center overflow-hidden transition-all hover:border-green-500/50 shadow-sm cursor-pointer">
-                                            {form.imageUrl ? (
-                                                <>
-                                                    <img src={form.imageUrl} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Preview" />
-                                                    <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
-                                                        <div className="px-6 py-3 bg-white text-slate-900 rounded-xl font-black text-[12px] uppercase tracking-wider">Changer l'image</div>
-                                                    </div>
-                                                </>
-                                            ) : (
-                                                <div className="text-center p-8">
-                                                    <div className="size-20 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-4 border border-slate-100 shadow-sm group-hover:scale-110 transition-transform">
-                                                        <span className="material-symbols-outlined text-4xl text-slate-300 group-hover:text-green-500">add_photo_alternate</span>
-                                                    </div>
-                                                    <p className="text-[13px] font-black text-slate-400 uppercase tracking-widest">Cliquez ou glissez pour uploader</p>
-                                                    <p className="text-[11px] text-slate-400 mt-2 font-medium">Recommandé: 1200x630px (PNG, JPG)</p>
-                                                </div>
-                                            )}
-                                            {isUploading && (
-                                                <div className="absolute inset-0 bg-white/80 flex flex-col items-center justify-center backdrop-blur-md z-20">
-                                                    <div className="size-12 border-[3px] border-primary border-t-transparent rounded-full animate-spin mb-4" />
-                                                    <p className="text-[12px] font-black uppercase text-primary tracking-widest">Téléchargement...</p>
-                                                </div>
-                                            )}
-                                            <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer z-30" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Section 4: Classification */}
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12">
-                                    <div>
-                                        <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">4. Classification</h4>
-                                        <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Organisez votre contenu pour aider les utilisateurs à le trouver.</p>
-                                    </div>
-                                    <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
-                                        <div className="space-y-2">
-                                            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Catégorie</label>
-                                            <div className="relative">
-                                                <select
-                                                    value={form.category}
-                                                    onChange={e => setForm({ ...form, category: e.target.value })}
-                                                    className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-bold transition-all appearance-none cursor-pointer shadow-sm"
-                                                >
-                                                    <option value="">Sélectionner une catégorie</option>
-                                                    {categories.map(cat => (
-                                                        <option key={cat.id} value={cat.name}>{cat.name}</option>
-                                                    ))}
-                                                </select>
-                                                <span className="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">unfold_more</span>
-                                            </div>
-                                        </div>
-                                        <div className="space-y-2">
-                                            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Tags (Mots-clés)</label>
-                                            <div className="space-y-3">
-                                                <input
-                                                    onKeyDown={(e: any) => {
-                                                        if (e.key === 'Enter') {
-                                                            e.preventDefault();
-                                                            const tag = e.target.value.trim();
-                                                            if (tag && !form.tags.includes(tag)) {
-                                                                setForm({ ...form, tags: [...form.tags, tag] });
-                                                                e.target.value = '';
-                                                            }
-                                                        }
-                                                    }}
-                                                    className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-[14px] font-medium transition-all shadow-sm"
-                                                    placeholder="Tapez et appuyez sur Entrée..."
-                                                />
-                                                <div className="flex flex-wrap gap-2">
-                                                    {form.tags.map(tag => (
-                                                        <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 rounded-xl text-[12px] font-black uppercase tracking-tight">
-                                                            {tag}
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setForm({ ...form, tags: form.tags.filter(t => t !== tag) })}
-                                                                className="hover:scale-125 transition-transform"
-                                                            >
-                                                                <span className="material-symbols-outlined text-[14px]">close</span>
-                                                            </button>
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Section 6: Publication */}
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                                    <div>
-                                        <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">6. Publication</h4>
-                                        <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Définissez les paramètres de sortie de l'article.</p>
-                                    </div>
-                                    <div className="lg:col-span-2 space-y-8">
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div className="lg:col-span-2 space-y-6">
                                             <div className="space-y-2">
-                                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Date de publication</label>
+                                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Titre de l'article</label>
+                                                <input
+                                                    required
+                                                    value={form.title}
+                                                    onChange={e => handleTitleChange(e.target.value)}
+                                                    className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[15px] font-bold transition-all placeholder:text-slate-300"
+                                                    placeholder="Comment choisir sa perceuse..."
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Slug (URL)</label>
                                                 <div className="relative">
+                                                    <input
+                                                        required
+                                                        value={form.slug}
+                                                        onChange={e => setForm({ ...form, slug: e.target.value })}
+                                                        className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-medium transition-all font-mono text-slate-500"
+                                                    />
+                                                    <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                                                        <span className="material-symbols-outlined text-[18px] text-slate-300">link</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-2">
+                                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Résumé court (Excerpt)</label>
+                                                <textarea
+                                                    rows={3}
+                                                    value={form.excerpt}
+                                                    onChange={e => setForm({ ...form, excerpt: e.target.value })}
+                                                    className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-medium transition-all resize-none"
+                                                    placeholder="Une brève description pour accrocher vos lecteurs..."
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Section 2: Content */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12 mb-12">
+                                        <div>
+                                            <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">2. Contenu Principal</h4>
+                                            <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Rédigez le corps de votre article. Utilisez des balises HTML pour la mise en forme.</p>
+                                        </div>
+                                        <div className="lg:col-span-2">
+                                            <div className="bg-slate-50 border border-slate-200 rounded-[32px] overflow-hidden">
+                                                <div className="flex items-center gap-1 border-b border-slate-200 p-3 bg-white">
+                                                    <button type="button" onClick={() => insertTag('b', 'Texte en gras')} className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_bold</span></button>
+                                                    <button type="button" onClick={() => insertTag('i', 'Texte en italique')} className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_italic</span></button>
+                                                    <button type="button" onClick={() => insertTag('ul', 'Élément de liste')} className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+                                                    <button type="button" onClick={() => insertTag('a', 'Lien')} className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"><span className="material-symbols-outlined text-[20px]">link</span></button>
+                                                    <button type="button" onClick={() => editorImageInputRef.current?.click()} className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors">
+                                                        <span className="material-symbols-outlined text-[20px]">image</span>
+                                                    </button>
+                                                    <input
+                                                        type="file"
+                                                        ref={editorImageInputRef}
+                                                        onChange={handleEditorImageUpload}
+                                                        accept="image/*"
+                                                        className="hidden"
+                                                    />
+                                                    <div className="h-6 w-px bg-slate-200 mx-2" />
+                                                    <button type="button" onClick={() => setShowPreview(!showPreview)} className={`px-4 py-1.5 rounded-xl text-[11px] font-black uppercase transition-all border shadow-sm ${showPreview ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-white'}`}>
+                                                        {showPreview ? 'Éditeur' : 'Aperçu'}
+                                                    </button>
+                                                </div>
+                                                {showPreview ? (
+                                                    <div className="w-full px-8 py-8 min-h-[400px] bg-white overflow-y-auto prose max-w-none">
+                                                        <div dangerouslySetInnerHTML={{ __html: form.content || '<p class="text-slate-300 italic">Aucun contenu à prévisualiser...</p>' }} className="blog-content-preview text-[16px] leading-[1.8] font-medium" />
+                                                    </div>
+                                                ) : (
+                                                    <textarea
+                                                        ref={contentRef}
+                                                        required
+                                                        rows={15}
+                                                        value={form.content}
+                                                        onChange={e => setForm({ ...form, content: e.target.value })}
+                                                        className="w-full px-8 py-8 bg-transparent border-none outline-none text-[16px] leading-[1.8] font-medium transition-all resize-none placeholder:text-slate-200"
+                                                        placeholder="Commencez à raconter votre histoire..."
+                                                    />
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Section 3: Media */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-b border-slate-100 pb-12 mb-12">
+                                        <div>
+                                            <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">3. Média à la Une</h4>
+                                            <p className="text-[13px] text-slate-500 font-medium leading-relaxed">L'image de couverture qui apparaîtra dans les listes et en haut de l'article.</p>
+                                        </div>
+                                        <div className="lg:col-span-2">
+                                            <div className="relative group aspect-[16/7] rounded-[32px] bg-slate-50 border-2 border-dashed border-slate-200 flex flex-col items-center justify-center overflow-hidden transition-all hover:border-primary/50 cursor-pointer shadow-inner">
+                                                {form.imageUrl ? (
+                                                    <>
+                                                        <img src={form.imageUrl} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Preview" />
+                                                        <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center backdrop-blur-sm">
+                                                            <div className="px-8 py-3 bg-white text-slate-900 rounded-2xl font-black text-[12px] uppercase tracking-widest shadow-xl">Changer l'image</div>
+                                                        </div>
+                                                    </>
+                                                ) : (
+                                                    <div className="text-center p-8">
+                                                        <div className="size-20 rounded-3xl bg-white flex items-center justify-center mx-auto mb-4 border border-slate-200 shadow-sm group-hover:scale-110 transition-transform">
+                                                            <span className="material-symbols-outlined text-4xl text-slate-300 group-hover:text-primary transition-colors">add_photo_alternate</span>
+                                                        </div>
+                                                        <p className="text-[13px] font-black text-slate-400 uppercase tracking-[0.2em]">Upload Cover Image</p>
+                                                        <p className="text-[11px] text-slate-400 mt-2 font-medium italic">1200x630px recommandé (PNG, JPG, WEBP)</p>
+                                                    </div>
+                                                )}
+                                                {isUploading && (
+                                                    <div className="absolute inset-0 bg-white/80 flex flex-col items-center justify-center backdrop-blur-md z-20 animate-pulse">
+                                                        <div className="size-12 border-[3px] border-primary border-t-transparent rounded-full animate-spin mb-4" />
+                                                        <p className="text-[12px] font-black uppercase text-primary tracking-widest">Uploading...</p>
+                                                    </div>
+                                                )}
+                                                <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer z-30" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Section 4: Classification */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-12">
+                                        <div>
+                                            <h4 className="text-[15px] font-black text-slate-900 uppercase tracking-wider italic mb-2">4. Classification & État</h4>
+                                            <p className="text-[13px] text-slate-500 font-medium leading-relaxed">Organisez votre contenu et définissez son état de sortie.</p>
+                                        </div>
+                                        <div className="lg:col-span-2 space-y-8">
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                                <div className="space-y-2">
+                                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Catégorie</label>
+                                                    <div className="relative">
+                                                        <select
+                                                            value={form.category}
+                                                            onChange={e => setForm({ ...form, category: e.target.value })}
+                                                            className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-bold transition-all appearance-none cursor-pointer"
+                                                        >
+                                                            <option value="">Sélectionner une catégorie</option>
+                                                            {categories.map(cat => (
+                                                                <option key={cat.id} value={cat.name}>{cat.name}</option>
+                                                            ))}
+                                                        </select>
+                                                        <span className="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">unfold_more</span>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Date de publication</label>
                                                     <input
                                                         type="date"
                                                         value={form.publishDate}
                                                         onChange={e => setForm({ ...form, publishDate: e.target.value })}
-                                                        className="w-full px-6 py-4.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/10 focus:border-green-500 outline-none text-[14px] font-bold transition-all shadow-sm"
+                                                        className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-bold transition-all"
                                                     />
                                                 </div>
                                             </div>
-                                            <div className="space-y-2">
-                                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">État de l'article</label>
-                                                <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200 shadow-inner">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setForm({ ...form, status: 'Draft' })}
-                                                        className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Draft' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-600'}`}
-                                                    >
-                                                        Brouillon
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setForm({ ...form, status: 'Published' })}
-                                                        className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Published' ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-600'}`}
-                                                    >
-                                                        Publié
-                                                    </button>
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                                <div className="space-y-2">
+                                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">État de l'article</label>
+                                                    <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200 shadow-inner">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setForm({ ...form, status: 'Draft' })}
+                                                            className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Draft' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-600'}`}
+                                                        >
+                                                            Brouillon
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setForm({ ...form, status: 'Published' })}
+                                                            className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Published' ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-600'}`}
+                                                        >
+                                                            Publié
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Tags (Séparez par Entrée)</label>
+                                                    <input
+                                                        onKeyDown={(e: any) => {
+                                                            if (e.key === 'Enter') {
+                                                                e.preventDefault();
+                                                                const tag = e.target.value.trim();
+                                                                if (tag && !form.tags.includes(tag)) {
+                                                                    setForm({ ...form, tags: [...form.tags, tag] });
+                                                                    e.target.value = '';
+                                                                }
+                                                            }
+                                                        }}
+                                                        className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none text-[14px] font-bold transition-all shadow-sm"
+                                                        placeholder="Ajouter un tag..."
+                                                    />
+                                                    <div className="flex flex-wrap gap-2 mt-3">
+                                                        {form.tags.map(tag => (
+                                                            <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.1em] shadow-lg">
+                                                                {tag}
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => setForm({ ...form, tags: form.tags.filter(t => t !== tag) })}
+                                                                    className="hover:scale-125 transition-transform"
+                                                                >
+                                                                    <span className="material-symbols-outlined text-[14px]">close</span>
+                                                                </button>
+                                                            </span>
+                                                        ))}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </form>
-                        </div>
-
-                        {/* Modal Footer */}
-                        <div className="px-10 py-8 border-t border-slate-100 bg-white flex items-center justify-between gap-6">
-                            <button
-                                type="button"
-                                onClick={() => setIsModalOpen(false)}
-                                className="px-10 py-4.5 border border-slate-200 rounded-2xl text-[13px] font-black text-slate-500 uppercase tracking-widest hover:bg-slate-50 transition-all active:scale-95"
-                            >
-                                Annuler
-                            </button>
-                            <button
-                                disabled={isSubmitting}
-                                onClick={(e: any) => {
-                                    const formEl = e.currentTarget.closest('div').previousSibling.firstChild as HTMLFormElement;
-                                    formEl.requestSubmit();
-                                }}
-                                className="flex-1 py-4.5 bg-primary text-white rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
-                            >
-                                {isSubmitting ? 'Enregistrement...' : (editingPost ? 'Mettre à jour l\'Article' : 'Publier Maintenant')}
-                                {!isSubmitting && <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">rocket_launch</span>}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* Tip Modal */}
-            {isTipModalOpen && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[32px] shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
-                        <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
-                            <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight italic flex items-center gap-3">
-                                <Quote size={24} className="text-emerald-600" />
-                                {editingTip ? 'Modifier l\'Astuce' : 'Nouvelle Astuce Expert'}
-                            </h3>
-                            <button onClick={() => setIsTipModalOpen(false)} className="size-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors">
-                                <span className="material-symbols-outlined">close</span>
-                            </button>
-                        </div>
-                        <form onSubmit={handleTipSubmit} className="p-8 space-y-6">
-                            <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Contenu de l'astuce</label>
-                                <textarea
-                                    required
-                                    rows={4}
-                                    value={tipForm.content}
-                                    onChange={e => setTipForm({ ...tipForm, content: e.target.value })}
-                                    className="w-full px-6 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[15px] font-medium transition-all resize-none shadow-sm"
-                                    placeholder="Partagez un conseil d'expert..."
-                                />
+                                </form>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nom de l'auteur</label>
-                                    <input
-                                        required
-                                        value={tipForm.authorName}
-                                        onChange={e => setTipForm({ ...tipForm, authorName: e.target.value })}
-                                        className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[14px] font-bold transition-all shadow-sm"
-                                    />
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Rôle/Titre</label>
-                                    <input
-                                        required
-                                        value={tipForm.authorRole}
-                                        onChange={e => setTipForm({ ...tipForm, authorRole: e.target.value })}
-                                        className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[14px] font-bold transition-all shadow-sm"
-                                    />
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3 p-4 bg-emerald-50/30 rounded-2xl border border-emerald-100">
-                                <input
-                                    type="checkbox"
-                                    id="tip-active"
-                                    checked={tipForm.isActive}
-                                    onChange={e => setTipForm({ ...tipForm, isActive: e.target.checked })}
-                                    className="size-5 accent-emerald-600 rounded cursor-pointer"
-                                />
-                                <label htmlFor="tip-active" className="text-[13px] font-bold text-slate-700 cursor-pointer">Activer cette astuce immédiatement (désactive les autres)</label>
-                            </div>
-                            <div className="pt-4 flex gap-4">
-                                <button type="button" onClick={() => setIsTipModalOpen(false)} className="px-8 py-4 border border-slate-200 rounded-2xl text-[13px] font-black text-slate-400 uppercase tracking-widest hover:bg-slate-50 transition-all active:scale-95">Annuler</button>
-                                <button disabled={isSubmitting} type="submit" className="flex-1 py-4 bg-emerald-700 text-white rounded-2xl text-[13px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-900/20 hover:bg-emerald-800 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
-                                    {isSubmitting ? (
-                                        <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                    ) : (editingTip ? 'Mettre à jour' : 'Créer l\'astuce')}
+                            {/* Modal Footer */}
+                            <div className="px-10 py-8 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between gap-6 shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsModalOpen(false)}
+                                    className="px-12 py-4.5 border border-slate-200 rounded-2xl text-[13px] font-black text-slate-500 uppercase tracking-widest hover:bg-white transition-all active:scale-95"
+                                >
+                                    Annuler
+                                </button>
+                                <button
+                                    disabled={isSubmitting}
+                                    onClick={(e: any) => {
+                                        const formEl = document.getElementById('blog-post-form') as HTMLFormElement;
+                                        formEl.requestSubmit();
+                                    }}
+                                    className="flex-1 py-4.5 bg-primary text-white rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
+                                >
+                                    {isSubmitting ? 'Traitement...' : (editingPost ? 'Mettre à jour l\'Article' : 'Publier Maintenant')}
+                                    {!isSubmitting && <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">rocket_launch</span>}
                                 </button>
                             </div>
-                        </form>
+                        </motion.div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatePresence>
 
+            {/* Tip Modal */}
+            <AnimatePresence>
+                {isTipModalOpen && (
+                    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsTipModalOpen(false)}
+                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="bg-white rounded-[40px] shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col relative z-10"
+                        >
+                            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                                <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight italic flex items-center gap-3">
+                                    <Quote size={24} className="text-emerald-600" />
+                                    {editingTip ? 'Modifier l\'Astuce' : 'Nouvelle Astuce Expert'}
+                                </h3>
+                                <button
+                                    onClick={() => setIsTipModalOpen(false)}
+                                    className="size-10 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-slate-900 transition-all shadow-sm"
+                                >
+                                    <span className="material-symbols-outlined text-[20px]">close</span>
+                                </button>
+                            </div>
+                            <form onSubmit={handleTipSubmit} className="p-8 space-y-6 bg-white">
+                                <div className="space-y-2">
+                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Contenu de l'astuce</label>
+                                    <textarea
+                                        required
+                                        rows={4}
+                                        value={tipForm.content}
+                                        onChange={e => setTipForm({ ...tipForm, content: e.target.value })}
+                                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[15px] font-bold text-slate-700 transition-all resize-none"
+                                        placeholder="Partagez un conseil d'expert..."
+                                    />
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-2">
+                                        <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nom de l'auteur</label>
+                                        <input
+                                            required
+                                            value={tipForm.authorName}
+                                            onChange={e => setTipForm({ ...tipForm, authorName: e.target.value })}
+                                            className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[14px] font-bold text-slate-700 transition-all shadow-sm"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Rôle/Titre</label>
+                                        <input
+                                            required
+                                            value={tipForm.authorRole}
+                                            onChange={e => setTipForm({ ...tipForm, authorRole: e.target.value })}
+                                            className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none text-[14px] font-bold text-slate-700 transition-all shadow-sm"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-4 p-5 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                                    <div className={`size-6 rounded-md border-2 flex items-center justify-center transition-all ${tipForm.isActive ? 'bg-emerald-600 border-emerald-600' : 'bg-white border-slate-300'}`}>
+                                        {tipForm.isActive && <span className="material-symbols-outlined text-white text-sm font-black">check</span>}
+                                    </div>
+                                    <input
+                                        type="checkbox"
+                                        id="tip-active"
+                                        checked={tipForm.isActive}
+                                        onChange={e => setTipForm({ ...tipForm, isActive: e.target.checked })}
+                                        className="hidden"
+                                    />
+                                    <label htmlFor="tip-active" className="text-[13px] font-black text-emerald-900 cursor-pointer uppercase tracking-tight">Activer cette astuce immédiatement</label>
+                                </div>
+                                <div className="pt-4 flex gap-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsTipModalOpen(false)}
+                                        className="flex-1 px-8 py-4 border border-slate-200 rounded-2xl text-[11px] font-black text-slate-400 uppercase tracking-widest hover:bg-slate-50 transition-all active:scale-95"
+                                    >Annuler</button>
+                                    <button
+                                        disabled={isSubmitting}
+                                        type="submit"
+                                        className="flex-[2] py-4 bg-emerald-600 text-white rounded-2xl text-[12px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-900/20 hover:bg-emerald-700 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
+                                    >
+                                        {isSubmitting ? (
+                                            <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                        ) : (editingTip ? 'Mettre à jour l\'astuce' : 'Lancer l\'astuce')}
+                                        {!isSubmitting && <span className="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-12">auto_awesome</span>}
+                                    </button>
+                                </div>
+                            </form>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+
+        </div>
             {/* The global NotificationOverlay handles toasts and confirms now */}
         </main>
     );
 }
-
-

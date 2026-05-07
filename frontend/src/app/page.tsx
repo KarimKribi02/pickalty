@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  ChevronLeft,
   ChevronRight,
   Star,
   ShieldCheck,
@@ -36,30 +37,6 @@ import ProductRating from './components/ProductRating';
 import ProductCard from './components/ProductCard';
 import { useCart } from './context/CartContext';
 
-/* ─── Hero Slide Data Fallback ─── */
-const HERO_SLIDES_FALLBACK = [
-  {
-    id: 0,
-    image: '/hero-slide-imgs/10c92c631a77cd2ef312aa9786f9cf0d.jpg',
-    name: 'Dualtron Thunder 3',
-    price: '34 900 MAD',
-    badge: 'PUISSANCE BRUTE',
-  },
-  {
-    id: 1,
-    image: '/hero-slide-imgs/8015ae7a86ee94b57ea983be2c0f8b95.jpg',
-    name: 'Xiaomi Scooter 4 Pro',
-    price: '6 490 MAD',
-    badge: 'BEST-SELLER',
-  },
-  {
-    id: 2,
-    image: '/hero-slide-imgs/dbbdd5880017ec421d278a58c3970db5.jpg',
-    name: 'Segway Ninebot G2',
-    price: '9 200 MAD',
-    badge: 'NOUVEAUTÉ',
-  },
-];
 
 
 export default function HomePage() {
@@ -110,7 +87,7 @@ export default function HomePage() {
     if (!ref.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = ref.current;
     if (scrollWidth <= clientWidth) return;
-    
+
     // Calculate page based on scroll progress
     // We assume pages are divided evenly
     const maxScroll = scrollWidth - clientWidth;
@@ -178,22 +155,17 @@ export default function HomePage() {
 
     // Fetch products for hero (e.g., top rated or on sale)
     api.getProducts({ isFeatured: true, active: true }).then(res => {
-      if (res.data.length > 0) {
-        const slides = res.data.map((p) => ({
-          id: p.id,
-          image: p.imageUrl || '/placeholder-product.png',
-          name: p.name,
-          price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
-          badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE'
-        }));
-        setHeroSlides(slides);
-      } else {
-        setHeroSlides(HERO_SLIDES_FALLBACK);
-      }
+      const slides = res.data.map((p) => ({
+        id: p.id,
+        image: p.imageUrl || '/placeholder-product.png',
+        name: p.name,
+        price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
+        badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE'
+      }));
+      setHeroSlides(slides);
       setIsLoadingHero(false);
     }).catch(err => {
       console.error(err);
-      setHeroSlides(HERO_SLIDES_FALLBACK);
       setIsLoadingHero(false);
     });
   }, []);
@@ -247,62 +219,16 @@ export default function HomePage() {
 
   // Fetch testimonials
   useEffect(() => {
-    const staticTestimonials = [
-      {
-        initial: 'MA',
-        name: 'Mohammed Alami',
-        role: 'Chef de chantier — Casablanca',
-        date: 'Il y a 2 jours',
-        tag: 'Qualité Professionnelle',
-        content: "La qualité des outils est irréprochable. J'achète régulièrement pour mes équipes et je n'ai jamais été déçu. Les meuleuses INGCO sont parfaites pour le bâtiment. Livraison rapide même en pleine saison."
-      },
-      {
-        initial: 'KB',
-        name: 'Karim Bensaid',
-        role: "Architecte d'intérieur — Rabat",
-        date: 'Il y a 1 semaine',
-        tag: 'Service Premium',
-        content: "Un service client exceptionnel et des finissions de peinture magnifiques. Mes projets haut de gamme gagnent en prestige avec leurs produits. Je recommande vivement pour les professionnels."
-      },
-      {
-        initial: 'FZ',
-        name: 'Fatine Zahra',
-        role: 'Propriétaire — Marrakech',
-        date: 'Il y a 3 jours',
-        tag: 'Conseil & Expertise',
-        content: "J'ai refait toute ma plomberie avec leur matériel. Installation facile et conseils précieux du support technique. C'est rare de trouver une telle expertise en ligne au Maroc."
-      },
-      {
-        initial: 'YT',
-        name: 'Youssef Tazi',
-        role: 'Électricien — Tanger',
-        date: 'Il y a 5 jours',
-        tag: 'Rapport Qualité/Prix',
-        content: "Le meilleur rapport qualité-prix du marché. Les équipements électriques sont robustes et respectent toutes les normes de sécurité. Livraison ultra-rapide sur mes chantiers à Tanger."
-      },
-      {
-        initial: 'HM',
-        name: 'Hind Mansouri',
-        role: 'Décoratrice — Agadir',
-        date: 'Il y a 2 semaines',
-        tag: 'Choix & Design',
-        content: "Large choix de finitions et accessoires. DroguerieApp est devenu mon partenaire privilégié. Le gain de temps sur la sélection et la logistique est un vrai plus pour mon activité."
-      }
-    ];
-
     setIsLoadingTestimonials(true);
     api.getTestimonials()
       .then(res => {
         if (res && res.length > 0) {
           setTestimonials(res);
-        } else {
-          setTestimonials(staticTestimonials);
         }
         setIsLoadingTestimonials(false);
       })
       .catch(err => {
         console.error(err);
-        setTestimonials(staticTestimonials);
         setIsLoadingTestimonials(false);
       });
   }, []);
@@ -391,7 +317,7 @@ export default function HomePage() {
     if (heroSlides.length === 0) return;
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   }, [heroSlides.length]);
-  
+
   useEffect(() => {
     const timer = setInterval(nextSlide, 4000);
     return () => clearInterval(timer);
@@ -412,23 +338,30 @@ export default function HomePage() {
     <div className="flex-1 flex flex-col bg-[#070707] font-display overflow-x-hidden">
 
       {/* ─── HERO SECTION ─── */}
-      <section className="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
-        {/* Background Image with Dynamic Overlays */}
+      <section className="relative min-h-[85vh] lg:min-h-[95vh] flex items-center pt-12 lg:pt-20 overflow-hidden">
+        {/* Background Image Layer */}
         <div className="absolute inset-0 z-0">
+          {/* Desktop Background */}
           <img
             src="/hero-trottinette-v2.png"
-            alt="MOL Trottinette Showroom"
-            className="w-full h-full object-cover"
+            alt="MOL Trottinette Showroom Desktop"
+            className="hidden lg:block w-full h-full object-cover animate-[slow-zoom_20s_infinite_alternate]"
           />
-          {/* Main Dark Gradient Overlay (Right to Left) — Softened to show more warehouse */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/60 via-[#070707]/20 to-transparent z-0" />
-          {/* Bottom Fade Overlay — Softened */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-60 z-0" />
+          {/* Mobile Futuristic Background */}
+          <img
+            src="/hero mobile.png"
+            alt="MOL Trottinette Spotlight Mobile"
+            className="block lg:hidden w-full h-full object-cover"
+          />
+
+          {/* Desktop-only Overlays */}
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/60 via-[#070707]/20 to-transparent z-[2]" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-60 z-[2]" />
         </div>
 
-        {/* Technical Lined Grid Overlay — Boldened Horizontal and Vertical Lines */}
+        {/* Technical Lined Grid Overlay - Desktop only to keep mobile clean */}
         <div
-          className="absolute inset-0 opacity-[0.3] pointer-events-none z-0"
+          className="hidden lg:block absolute inset-0 opacity-[0.2] pointer-events-none z-[3] animate-[grid-glow_4s_infinite]"
           style={{
             backgroundImage: `
               linear-gradient(rgba(153, 204, 0, 0.2) 1.5px, transparent 1.5px), 
@@ -438,175 +371,169 @@ export default function HomePage() {
           }}
         />
 
-        <div className="mx-auto max-w-[1400px] w-full px-6 lg:px-10 relative z-10 flex flex-col lg:flex-row items-center gap-16">
-          <div className="flex-1 space-y-10">
-            {/* Top badge row */}
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-6"
-            >
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 border-2 border-[#99cc00]/40 rounded-full bg-[#99cc00]/5">
-                <span className="flex h-2 w-2 rounded-full bg-[#99cc00] animate-pulse" />
-                <span className="text-xs font-black uppercase tracking-[0.25em] text-[#99cc00]">N°1 AU MAROC</span>
-              </div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/30">5000+ avis</span>
-            </motion.div>
+        {/* ─── DESKTOP CONTENT LAYOUT ─── */}
+        <div className="hidden lg:block mx-auto max-w-[1400px] w-full px-10 relative z-10">
+          <div className="flex items-center gap-16">
+            <div className="flex-1 space-y-10">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="flex items-center gap-6"
+              >
+                <div className="inline-flex items-center gap-3 px-5 py-2.5 border-2 border-[#99cc00]/40 rounded-full bg-[#99cc00]/5">
+                  <span className="flex h-2 w-2 rounded-full bg-[#99cc00] animate-pulse" />
+                  <span className="text-xs font-black uppercase tracking-[0.25em] text-[#99cc00]">N°1 AU MAROC</span>
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/30">5000+ avis</span>
+              </motion.div>
 
-            {/* Giant display typography */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-0 sm:space-y-0 tracking-[-0.05em] leading-[0.85]"
-            >
-              <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black text-white uppercase drop-shadow-2xl">
-                MOBILITÉ
-              </div>
-              <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black uppercase flex items-center gap-3 sm:gap-6 flex-wrap">
-                <span className="text-[#99cc00]">UR</span>
-                <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>BAINE</span>
-              </div>
-              <div className="text-[34px] sm:text-[45px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-black uppercase">
-                <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>PREMIUM</span>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-0 tracking-[-0.05em] leading-[0.85]"
+              >
+                <div className="text-[75px] xl:text-[90px] font-black text-white uppercase drop-shadow-2xl">
+                  MOBILITÉ
+                </div>
+                <div className="text-[75px] xl:text-[90px] font-black uppercase flex items-center gap-6 flex-wrap">
+                  <span className="text-[#99cc00]">UR</span>
+                  <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>BAINE</span>
+                </div>
+                <div className="text-[75px] xl:text-[90px] font-black uppercase">
+                  <span className="text-transparent" style={{ WebkitTextStroke: '2px #99cc00' }}>PREMIUM</span>
+                </div>
+                <div className="pt-8">
+                  <div className="h-[2px] w-full max-w-[280px] bg-gradient-to-r from-[#99cc00] to-transparent opacity-80" />
+                </div>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="max-w-lg text-base text-white/60 leading-relaxed font-medium"
+              >
+                Découvrez le futur du déplacement avec MOL Trottinette. Performance brute, design futuriste et mobilité électrique haut de gamme partout au Maroc.
+              </motion.p>
+
+              <div className="flex gap-5 pt-2">
+                <Link href="/products" className="px-12 py-4.5 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
+                  VOIR NOS TROTTINETTES
+                </Link>
+                <Link href="#categories" className="px-12 py-4.5 border-2 border-white/10 hover:border-white/20 text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] transition-all">
+                  CATÉGORIES
+                </Link>
               </div>
 
-              {/* Decorative Red Accent Line */}
-              <div className="pt-6 sm:pt-8">
-                <div className="h-[2px] w-full max-w-[280px] bg-gradient-to-r from-[#99cc00] to-transparent opacity-80" />
-              </div>
-            </motion.div>
-
-            <motion.p 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="max-w-lg text-[14px] sm:text-base text-white/40 leading-relaxed font-medium"
-            >
-              MOL Trottinette — votre source premium pour la mobilité électrique au Maroc. Performantes, stylées et service expert.
-            </motion.p>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-2"
-            >
-              <Link href="/products" className="px-8 sm:px-12 py-3.5 sm:py-4.5 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-2xl font-black text-[12px] sm:text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#99cc00]/20 transition-all transform hover:-translate-y-1 min-w-[200px] sm:min-w-[220px] flex items-center justify-center text-center">
-                VOIR NOS TROTTINETTES
-              </Link>
-              <Link href="#categories" className="px-8 sm:px-12 py-3.5 sm:py-4.5 border-2 border-white/10 hover:border-white/20 text-white rounded-2xl font-black text-[12px] sm:text-sm uppercase tracking-[0.2em] transition-all min-w-[180px] flex items-center justify-center text-center">
-                CATÉGORIES
-              </Link>
-            </motion.div>
-
-            {/* Bottom Stats */}
-            <div className="flex items-start gap-4 sm:gap-6 pb-4 sm:pb-8">
-              <div>
-                <p className="text-2xl sm:text-3xl font-black text-white leading-none">1200+</p>
-                <p className="text-[8px] sm:text-[9px] font-medium text-white/30 uppercase tracking-[0.1em] sm:tracking-wider mt-1">Produits</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-black text-white leading-none">25+</p>
-                <p className="text-[8px] sm:text-[9px] font-medium text-white/30 uppercase tracking-[0.1em] sm:tracking-wider mt-1">Ans d'expérience</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-black text-white leading-none">98%</p>
-                <p className="text-[8px] sm:text-[9px] font-medium text-white/30 uppercase tracking-[0.1em] sm:tracking-wider mt-1">Satisfaction</p>
+              <div className="flex items-start gap-8 pb-8">
+                <div>
+                  <p className="text-3xl font-black text-white leading-none">1200+</p>
+                  <p className="text-[9px] font-medium text-white/30 uppercase tracking-wider mt-1">Produits</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-black text-white leading-none">25+</p>
+                  <p className="text-[9px] font-medium text-white/30 uppercase tracking-wider mt-1">Ans d'expérience</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-black text-white leading-none">98%</p>
+                  <p className="text-[9px] font-medium text-white/30 uppercase tracking-wider mt-1">Satisfaction</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Showcase — Auto-Sliding */}
-          <div className="flex-1 relative group w-full mt-10 lg:mt-0">
+            <div className="flex-1 relative group w-full">
+              <div className="relative z-10 w-full max-w-[380px] aspect-square mx-auto floating">
+                <div className="absolute top-1/2 left-1/2 w-[140%] aspect-square rounded-full border-2 border-[#99cc00]/[0.08] pulse-scale" />
+                <div className="absolute top-1/2 left-1/2 w-[120%] aspect-square rounded-full border-2 border-[#99cc00]/[0.12] pulse-scale-reverse" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] aspect-square rounded-full bg-[#99cc00]/[0.06] blur-[80px]" />
 
-            {/* Image carousel container — floating animation */}
-            <div className="relative z-10 w-full max-w-[280px] sm:max-w-[380px] aspect-square mx-auto floating">
-              {/* Concentric decorative rings — centered behind image */}
-              <div className="absolute top-1/2 left-1/2 w-[140%] aspect-square rounded-full border-2 border-[#99cc00]/[0.08] pulse-scale" />
-              <div className="absolute top-1/2 left-1/2 w-[120%] aspect-square rounded-full border-2 border-[#99cc00]/[0.12] pulse-scale-reverse" />
-              {/* Warm radial background glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] aspect-square rounded-full bg-[#99cc00]/[0.06] blur-[80px]" />
-              
-              {isLoadingHero ? (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 border-4 border-[#99cc00]/20 border-t-[#99cc00] rounded-full animate-spin"></div>
-                </div>
-              ) : heroSlides.map((slide, index) => (
-                <div
-                  key={slide.id}
-                  className="absolute inset-0 flex items-center justify-center transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    opacity: currentSlide === index ? 1 : 0,
-                    transform: currentSlide === index
-                      ? 'scale(1) translateX(0)'
-                      : index > currentSlide || (currentSlide === heroSlides.length - 1 && index === 0)
-                        ? 'scale(0.92) translateX(60px)'
-                        : 'scale(0.92) translateX(-60px)',
-                    pointerEvents: currentSlide === index ? 'auto' : 'none',
-                  }}
-                >
-                  <Link
-                    href={`/products/${slide.id}`}
-                    className="relative w-[85%] aspect-[4/5] bg-[#151515] rounded-[2rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] cursor-pointer group/card"
+                {isLoadingHero ? (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-12 h-12 border-4 border-[#99cc00]/20 border-t-[#99cc00] rounded-full animate-spin"></div>
+                  </div>
+                ) : heroSlides.map((slide, index) => (
+                  <div
+                    key={slide.id}
+                    className="absolute inset-0 flex items-center justify-center transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    style={{
+                      opacity: currentSlide === index ? 1 : 0,
+                      transform: currentSlide === index ? 'scale(1) translateX(0)' : 'scale(0.92) translateX(60px)',
+                      pointerEvents: currentSlide === index ? 'auto' : 'none',
+                    }}
                   >
-                    <img
-                      src={slide.image}
-                      alt={slide.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/card:opacity-100 transition-opacity" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-
-            {/* Floating Product Info Badge */}
-            <Link
-              href={`/products/${heroSlides[currentSlide]?.id}`}
-              key={`badge-left-${currentSlide}`}
-              className="absolute left-[5%] sm:-left-4 lg:left-[-10%] bottom-[8%] sm:bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[160px] sm:max-w-[200px] cursor-pointer hover:scale-105 transition-transform"
-              style={{
-                background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(153, 204, 0, 0.15))`
-              }}
-            >
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-2 h-2 rounded-full bg-[#99cc00] animate-pulse" />
-                <span className="text-[8px] sm:text-[9px] font-black text-[#99cc00] uppercase tracking-widest">Disponible</span>
+                    <Link href={`/products/${slide.id}`} className="relative w-[85%] aspect-[4/5] bg-[#151515] rounded-[2rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] cursor-pointer group/card">
+                      <img src={slide.image} alt={slide.name} className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
+                    </Link>
+                  </div>
+                ))}
               </div>
-              <p className="text-white font-black text-[12px] sm:text-sm uppercase tracking-tight leading-tight">{heroSlides[currentSlide]?.name}</p>
-              <p className="text-[#99cc00] font-black text-[12px] sm:text-sm mt-1">{heroSlides[currentSlide]?.price}</p>
-            </Link>
 
-            {/* Floating Offer Badge */}
-            <Link
-              href={`/products/${heroSlides[currentSlide]?.id}`}
-              key={`badge-right-${currentSlide}`}
-              className="absolute right-[5%] sm:-right-2 lg:right-[-2%] top-[10%] sm:top-[15%] z-0 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-[0_30px_60px_-15px_rgba(153,204,0,0.2)] floating-reverse rotate-4 cursor-pointer hover:scale-105 transition-transform"
-              style={{
-                background: `linear-gradient(135deg, rgba(153, 204, 0, 0.75), rgba(153, 204, 0, 0.35))`
-              }}
-            >
-              <p className="text-black font-black text-[10px] sm:text-xs uppercase tracking-widest mb-0.5">{heroSlides[currentSlide]?.badge}</p>
-              <p className="text-black/70 text-[9px] sm:text-[10px] font-semibold">Exclusivité Web</p>
-            </Link>            <div className="relative z-20 flex items-center justify-center gap-3 mt-8 sm:mt-6">
-              {heroSlides.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`rounded-full transition-all duration-500 ${currentSlide === index
-                    ? 'w-6 h-1.5 sm:w-8 sm:h-2 bg-[#99cc00]'
-                    : 'w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/20 hover:bg-white/40'
-                    }`}
-                />
-              ))}
+              <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="absolute left-[-10%] bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-5 py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[200px] cursor-pointer hover:scale-105 transition-transform" style={{ background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(153, 204, 0, 0.15))` }}>
+                <div className="flex items-center gap-2 mb-1.5"><div className="w-1.5 h-1.5 rounded-full bg-[#99cc00] animate-pulse" /><span className="text-[9px] font-black text-[#99cc00] uppercase tracking-widest">Disponible</span></div>
+                <p className="text-white font-black text-sm uppercase tracking-tight leading-tight truncate">{heroSlides[currentSlide]?.name}</p>
+                <p className="text-[#99cc00] font-black text-sm mt-1">{heroSlides[currentSlide]?.price}</p>
+              </Link>
+
+              <div className="relative z-20 flex items-center justify-center gap-3 mt-6">
+                {heroSlides.map((_, index) => (
+                  <button key={index} onClick={() => setCurrentSlide(index)} className={`rounded-full transition-all duration-500 ${currentSlide === index ? 'w-8 h-2 bg-[#99cc00]' : 'w-2 h-2 bg-white/20 hover:bg-white/40'}`} />
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Left "Défiler" indicator */}
-        <div className="absolute bottom-10 left-10 flex flex-col items-center gap-4 opacity-30">
+        {/* ─── MOBILE CONTENT LAYOUT (FUTURISTIC SPOTLIGHT) ─── */}
+        <div className="lg:hidden w-full h-full relative z-10 flex flex-col justify-between items-center px-6 pt-16 pb-12">
+          {/* Top Tagline - Floating in the upper area */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center space-y-1"
+          >
+            <h2 className="text-[#99cc00] font-black text-[10px] uppercase tracking-[0.4em]">Future Mobility</h2>
+            <h1 className="text-white font-black text-3xl uppercase tracking-tighter">Premium Choice</h1>
+          </motion.div>
+
+          {/* Center-Bottom Stack: Product Spotlight & Info */}
+          <div className="w-full flex flex-col items-center mt-auto">
+            {/* Spotlight Carousel */}
+            <div className="relative w-full flex flex-col items-center justify-center">
+              {/* Subtle Glow behind product wheels */}
+              <div className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-full max-w-[200px] h-[40px] bg-[#99cc00]/20 blur-[30px] rounded-full z-0" />
+
+              <AnimatePresence mode="wait">
+                {heroSlides.length > 0 && (
+                  <motion.div
+                    key={currentSlide}
+                    initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 1.05, y: -10 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative z-10 w-full flex flex-col items-center"
+                  >
+                    {/* Grounded Product Image - Pushed down significantly to sit on the platform */}
+                    <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="block w-full translate-y-[100px] z-10">
+                      <img
+                        src={heroSlides[currentSlide]?.image}
+                        alt={heroSlides[currentSlide]?.name}
+                        className="w-full max-w-[340px] h-auto object-contain mx-auto drop-shadow-[0_10px_40px_rgba(153,204,0,0.3)]"
+                      />
+                    </Link>
+
+                    {/* Product Name - Floating lower near platform area */}
+                    <div className="relative z-20 text-center translate-y-[110px] mb-24">
+                      <p className="text-white font-black text-[11px] uppercase tracking-[0.2em] drop-shadow-lg">{heroSlides[currentSlide]?.name}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator - Desktop only */}
+        <div className="hidden lg:flex absolute bottom-10 left-10 flex-col items-center gap-4 opacity-30">
           <span className="text-[10px] font-black uppercase tracking-[0.4em] rotate-90 origin-left mt-16 text-white whitespace-nowrap">DÉFILER</span>
         </div>
       </section>
@@ -635,7 +562,7 @@ export default function HomePage() {
 
       {/* ─── FEATURES / VALUE PROPOSITIONS ─── */}
       <section className="relative z-30 my-6 sm:my-8 px-4 sm:px-6 lg:px-10">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -643,44 +570,44 @@ export default function HomePage() {
           className="mx-auto max-w-[1400px]"
         >
           <div className="bg-[#111] border border-white/5 rounded-2xl shadow-2xl shadow-black/50 py-5 sm:py-7 px-5 sm:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-8 lg:gap-0 items-center">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-y-8 gap-x-5 sm:gap-8 lg:gap-0 items-center">
               {[
                 {
                   title: 'PERFORMANCE',
                   desc: 'Vitesse & Autonomie',
-                  icon: <Zap size={28} className="text-[#99cc00]" />
+                  icon: <Zap size={24} className="text-[#99cc00]" />
                 },
                 {
-                  title: 'LIVRAISON SOIGNÉE',
+                  title: 'LIVRAISON',
                   desc: 'Partout au Maroc',
-                  icon: <Truck size={28} className="text-[#99cc00]" />
+                  icon: <Truck size={24} className="text-[#99cc00]" />
                 },
                 {
-                  title: 'PAIEMENT SÉCURISÉ',
+                  title: 'PAIEMENT',
                   desc: 'Paiement à la livraison',
-                  icon: <HandCoins size={28} className="text-[#99cc00]" />
+                  icon: <HandCoins size={24} className="text-[#99cc00]" />
                 },
                 {
-                  title: 'CONSEILS D\'EXPERTS',
-                  desc: 'Techniciens spécialisés',
-                  icon: <Wrench size={28} className="text-[#99cc00]" />
+                  title: 'CONSEILS',
+                  desc: 'Techniciens experts',
+                  icon: <Wrench size={24} className="text-[#99cc00]" />
                 },
                 {
                   title: 'SAV PREMIUM',
                   desc: 'Maintenance & Pièces',
-                  icon: <ShieldCheck size={28} className="text-[#99cc00]" />
+                  icon: <ShieldCheck size={24} className="text-[#99cc00]" />
                 }
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className={`flex items-center gap-4 px-2 sm:px-4 lg:px-8 ${idx !== 4 ? 'lg:border-r border-white/5' : ''}`}
+                  className={`flex items-center gap-3 px-1 sm:px-4 lg:px-8 ${idx !== 4 && idx !== 1 ? 'lg:border-r border-white/5' : ''} ${idx === 1 ? 'sm:border-r lg:border-r border-white/5' : ''}`}
                 >
                   <div className="flex-shrink-0">
                     {item.icon}
                   </div>
-                  <div className="space-y-0.5">
-                    <h4 className="text-[12px] sm:text-[13px] font-bold text-white uppercase tracking-tight">{item.title}</h4>
-                    <p className="text-[11px] sm:text-[12px] text-slate-400 font-medium">{item.desc}</p>
+                  <div className="space-y-0.5 min-w-0">
+                    <h4 className="text-[11px] sm:text-[13px] font-bold text-white uppercase tracking-tight truncate">{item.title}</h4>
+                    <p className="text-[10px] sm:text-[12px] text-slate-400 font-medium truncate">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -694,7 +621,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12">
             {/* Header Text */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -707,7 +634,7 @@ export default function HomePage() {
             </motion.div>
 
             {/* Category Tabs */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true }}
@@ -720,7 +647,7 @@ export default function HomePage() {
                   }
                 }
               }}
-              className="flex items-center px-4 gap-3 overflow-x-auto custom-scrollbar pb-12 pt-4 lg:pb-12 w-full lg:w-auto"
+              className="flex items-center px-2 sm:px-4 gap-2 sm:gap-3 overflow-x-auto custom-scrollbar pb-12 pt-4 lg:pb-12 w-full lg:w-auto"
             >
               {(categories.length > 0) ? (
                 categories
@@ -742,15 +669,15 @@ export default function HomePage() {
                           setDirection(newIndex > currentIndex ? 1 : -1);
                           setActiveCategoryId(cat.id);
                         }}
-                        className={`flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg flex flex-col items-center justify-center gap-2 transition-all duration-300 border bg-[#070707] ${isActive
+                        className={`flex-shrink-0 w-[90px] h-[90px] sm:w-[110px] sm:h-[110px] rounded-lg flex flex-col items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 border bg-[#070707] ${isActive
                           ? 'border-[#99cc00] shadow-[0_10px_20px_-5px_rgba(153,204,0,0.1)] scale-105'
                           : 'border-white/10 hover:border-[#99cc00] hover:scale-105 shadow-sm'
                           }`}
                       >
-                        <div className={`p-2 rounded-xl transition-colors ${isActive ? 'bg-[#99cc00]/10 text-[#99cc00]' : 'text-slate-400 bg-[#111]'}`}>
-                          <Icon size={22} strokeWidth={1.5} />
+                        <div className={`p-1.5 sm:p-2 rounded-xl transition-colors ${isActive ? 'bg-[#99cc00]/10 text-[#99cc00]' : 'text-slate-400 bg-[#111]'}`}>
+                          <Icon size={20} strokeWidth={1.5} />
                         </div>
-                        <span className={`text-[9px] font-bold uppercase tracking-tight text-center px-2 line-clamp-2 leading-[1.4] pb-0.5 ${isActive ? 'text-[#99cc00]' : 'text-slate-600'}`}>
+                        <span className={`text-[8px] sm:text-[9px] font-bold uppercase tracking-tight text-center px-1 sm:px-2 line-clamp-2 leading-[1.3] pb-0.5 ${isActive ? 'text-[#99cc00]' : 'text-slate-600'}`}>
                           {cat.name}
                         </span>
                       </motion.button>
@@ -758,7 +685,7 @@ export default function HomePage() {
                   })
               ) : (
                 [1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="flex-shrink-0 w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] rounded-lg bg-white/5 animate-pulse" />
+                  <div key={i} className="flex-shrink-0 w-[90px] h-[90px] sm:w-[110px] sm:h-[110px] rounded-lg bg-white/5 animate-pulse" />
                 ))
               )}
             </motion.div>
@@ -774,7 +701,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, x: direction * 160 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: direction * -160 }}
-                transition={{ 
+                transition={{
                   type: "spring",
                   stiffness: 280,
                   damping: 24
@@ -783,10 +710,10 @@ export default function HomePage() {
                 ref={categoryScrollRef}
               >
                 {categoryProducts.map((product) => (
-                  <ProductCard 
-                    key={product.id} 
-                    product={product} 
-                    className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 snap-start"
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    className="w-[160px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 snap-start"
                   />
                 ))}
 
@@ -798,7 +725,7 @@ export default function HomePage() {
                 )}
               </motion.div>
             </AnimatePresence>
-            
+
             {/* Loading Overlay */}
             {isLoadingProducts && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#070707]/40 backdrop-blur-sm z-10 rounded-2xl">
@@ -841,46 +768,60 @@ export default function HomePage() {
       <section className="py-14 bg-[#070707] pt-[10px]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
           {/* Header & Tabs */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-0 mb-8">
-            <div className="flex items-center gap-10 overflow-x-auto overflow-y-hidden custom-scrollbar py-2">
-              {['Populaires', 'Promotions', 'Nouveautés', 'Derniers Ajouts'].map((tab) => {
-                const isActive = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    className={`relative pb-5 text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${isActive ? 'text-[#99cc00]' : 'text-slate-400 hover:text-slate-800'
+          <div className="flex flex-row items-center justify-between gap-4 border-b border-white/10 pb-0 mb-8">
+            {/* Tabs with scroll + fade hint */}
+            <div className="relative flex-1 min-w-0 overflow-hidden">
+              <div className="flex items-center gap-4 sm:gap-8 overflow-x-auto [&::-webkit-scrollbar]:hidden py-2 pb-5">
+                {['Populaires', 'Promotions', 'Nouveautés', 'Derniers Ajouts'].map((tab) => {
+                  const isActive = activeTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveTab(tab)}
+                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${
+                        isActive ? 'text-[#99cc00]' : 'text-slate-400 hover:text-white'
                       }`}
-                  >
-                    {tab}
-                    {isActive && (
-                      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#99cc00]">
-                        <div className="absolute top-[1px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#99cc00]" />
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
+                    >
+                      {tab}
+                      {isActive && (
+                        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#99cc00]">
+                          <div className="absolute top-[1px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#99cc00]" />
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Fade-right hint */}
+              <div className="absolute top-0 right-0 h-full w-8 bg-gradient-to-l from-[#070707] to-transparent pointer-events-none" />
             </div>
 
             {/* Navigation Controls */}
-            <div className="flex items-center gap-3 shrink-0 pb-5">
-              {featuredPage > 1 && (
-                <button
-                  onClick={() => scrollToPage(featuredScrollRef, featuredPage - 2)}
-                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors"
-                >
-                  Précédent
-                </button>
-              )}
-              {featuredPage < getDotsCount(featuredScrollRef, featuredProducts.length) && (
-                <button
-                  onClick={() => scrollToPage(featuredScrollRef, featuredPage)}
-                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors flex items-center gap-1"
-                >
-                  Suivant <ChevronRight size={14} strokeWidth={3} />
-                </button>
-              )}
+            <div className="flex items-center gap-1.5 shrink-0 pb-4">
+              <button
+                disabled={featuredPage <= 1}
+                onClick={() => scrollToPage(featuredScrollRef, featuredPage - 2)}
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
+                  featuredPage <= 1 
+                    ? 'opacity-20 cursor-not-allowed' 
+                    : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
+                }`}
+                aria-label="Précédent"
+              >
+                <ChevronLeft size={18} strokeWidth={2.5} />
+              </button>
+              <button
+                disabled={featuredPage >= getDotsCount(featuredScrollRef, featuredProducts.length)}
+                onClick={() => scrollToPage(featuredScrollRef, featuredPage)}
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
+                  featuredPage >= getDotsCount(featuredScrollRef, featuredProducts.length)
+                    ? 'opacity-20 cursor-not-allowed'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
+                }`}
+                aria-label="Suivant"
+              >
+                <ChevronRight size={18} strokeWidth={2.5} />
+              </button>
             </div>
           </div>
 
@@ -891,9 +832,9 @@ export default function HomePage() {
             className={`pt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-12 transition-opacity duration-300 ${isLoadingFeatured ? 'opacity-50' : 'opacity-100'}`}
           >
             {featuredProducts.map((product, idx) => (
-              <ProductCard 
-                key={`featured-${product.id}-${idx}`} 
-                product={product} 
+              <ProductCard
+                key={`featured-${product.id}-${idx}`}
+                product={product}
                 className="w-[180px] sm:w-[200px] lg:w-[220px] xl:w-[calc((100%-80px)/6)] shrink-0 snap-start"
               />
             ))}
@@ -939,7 +880,7 @@ export default function HomePage() {
                   {/* First Set */}
                   <div className="flex gap-[6rem] items-center shrink-0">
                     {brands.map(brand => (
-                      <Link 
+                      <Link
                         key={`brand-1-${brand.id}`}
                         href={`/products?brandId=${brand.id}`}
                         className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
@@ -955,7 +896,7 @@ export default function HomePage() {
                   {/* Second Set (Duplicate for seamless loop) */}
                   <div className="flex gap-[6rem] items-center shrink-0">
                     {brands.map(brand => (
-                      <Link 
+                      <Link
                         key={`brand-2-${brand.id}`}
                         href={`/products?brandId=${brand.id}`}
                         className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
@@ -983,30 +924,31 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
             {/* Card 1: Sécurité */}
-            <Link href="/products" className="group relative h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
-              <div className="flex h-full">
-                <div className="w-[65%] h-full relative overflow-hidden">
+            <Link href="/products" className="group relative h-[450px] sm:h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+              <div className="flex flex-col sm:flex-row h-full">
+                <div className="h-[55%] sm:h-full sm:w-[65%] relative overflow-hidden">
                   <img
                     src="/securite card.png"
                     alt="Sécurité"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
-                  <div className="absolute inset-0 shadow-[inset_-100px_0_150px_-50px_rgba(0,0,0,0.9)] z-10" />
+                  <div className="absolute inset-0 shadow-[inset_-100px_0_150px_-50px_rgba(0,0,0,0.9)] z-10 hidden sm:block" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 sm:hidden" />
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#99cc00] to-transparent opacity-60 z-20" />
                 </div>
-                <div className="w-[35%] h-full bg-[#111] flex flex-col items-start justify-center px-8 relative z-20 border-l border-white/5">
-                  <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
-                  <div className="space-y-1 mb-8">
-                    <div className="flex items-center gap-2 mb-2">
-                       <ShieldCheck size={14} className="text-[#99cc00]" />
-                       <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.3em]">Accessoires</span>
+                <div className="h-[45%] sm:h-full sm:w-[35%] bg-[#111] flex flex-col items-start justify-center px-6 sm:px-8 relative z-20 border-t sm:border-t-0 sm:border-l border-white/5">
+                  <div className="hidden sm:block absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
+                  <div className="space-y-1 mb-4 sm:mb-8">
+                    <div className="flex items-center gap-2 mb-1 sm:mb-2">
+                      <ShieldCheck size={14} className="text-[#99cc00]" />
+                      <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.3em]">Accessoires</span>
                     </div>
-                    <h3 className="text-3xl lg:text-4xl font-black text-white leading-[0.85] uppercase italic tracking-tighter">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.85] uppercase italic tracking-tighter">
                       SÉCURITÉ<br />
                       <span className="text-outline text-white/10" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.15)' }}>MAXIMALE</span>
                     </h3>
                   </div>
-                  <p className="text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-8">
+                  <p className="text-[10px] sm:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-4 sm:mb-8">
                     Casques & Cadenas
                   </p>
                   <div className="inline-flex items-center gap-3 text-[10px] font-black text-[#99cc00] uppercase tracking-[0.25em] border-b-2 border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
@@ -1017,34 +959,35 @@ export default function HomePage() {
             </Link>
 
             {/* Card 2: Performance */}
-            <Link href="/products" className="group relative h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
-              <div className="flex h-full">
-                 <div className="w-[50%] h-full bg-[#111] flex flex-col items-start justify-center px-10 relative z-20 border-r border-white/5 text-left">
-                  <div className="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#070707]/20" />
-                  <div className="space-y-1 mb-8">
-                    <div className="flex items-center gap-2 mb-2">
-                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">High Power</span>
-                       <Zap size={14} className="text-slate-400" />
+            <Link href="/products" className="group relative h-[450px] sm:h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+              <div className="flex flex-col-reverse sm:flex-row h-full">
+                <div className="h-[45%] sm:h-full sm:w-[50%] bg-[#111] flex flex-col items-start justify-center px-6 sm:px-10 relative z-20 border-t sm:border-t-0 sm:border-r border-white/5 text-left">
+                  <div className="hidden sm:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#070707]/20" />
+                  <div className="space-y-1 mb-4 sm:mb-8">
+                    <div className="flex items-center gap-2 mb-1 sm:mb-2">
+                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">High Power</span>
+                      <Zap size={14} className="text-slate-400" />
                     </div>
-                    <h3 className="text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
                       PERFORMANCES<br />
                       <span className="text-[#99cc00]">ULTIMES</span>
                     </h3>
                   </div>
-                  <p className="text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-8">
+                  <p className="text-[10px] sm:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-4 sm:mb-8">
                     Modèles 2024
                   </p>
                   <div className="inline-flex items-center gap-3 text-[10px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
                     DÉCOUVRIR <ChevronRight size={14} />
                   </div>
                 </div>
-                <div className="w-[50%] h-full relative overflow-hidden">
+                <div className="h-[55%] sm:h-full sm:w-[50%] relative overflow-hidden">
                   <img
                     src="/performance.png"
                     alt="Performance"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
-                  <div className="absolute inset-0 shadow-[inset_100px_0_180px_-40px_rgba(0,0,0,0.95)] z-10" />
+                  <div className="absolute inset-0 shadow-[inset_100px_0_180px_-40px_rgba(0,0,0,0.95)] z-10 hidden sm:block" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-transparent z-10 sm:hidden" />
                 </div>
               </div>
             </Link>
@@ -1056,51 +999,63 @@ export default function HomePage() {
       {/* ─── INCONTOURNABLES SECTION ─── */}
       <section className="py-16 bg-[#070707] mt-[-20px]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-0 gap-6 mb-4 relative">
-            <h2 className="text-[24px] font-bold text-white pb-3 relative whitespace-nowrap">
-              Incontournables
-              <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#99cc00] z-10" />
-            </h2>
-            <div className="flex items-center justify-end flex-wrap gap-x-8 gap-y-2 pb-0">
-              {['Derniers Produits', 'Vus Récemment', 'En Promo', 'Meilleures Ventes'].map((tab) => {
-                const isActive = activeIncontournableTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveIncontournableTab(tab)}
-                    className={`relative pb-3 text-[14px] whitespace-nowrap transition-colors ${isActive ? 'text-[#99cc00] font-bold' : 'text-slate-400 font-medium hover:text-white'
+
+          {/* Tabs + Navigation arrows */}
+          <div className="flex flex-row items-center justify-between border-b border-white/10 pb-0 gap-3 mb-4">
+            {/* Tabs with scroll + fade hint */}
+            <div className="relative flex-1 min-w-0 overflow-hidden">
+              <div className="flex items-center gap-4 sm:gap-8 overflow-x-auto [&::-webkit-scrollbar]:hidden pb-3">
+                {['Derniers Produits', 'Vus Récemment', 'En Promo', 'Meilleures Ventes'].map((tab) => {
+                  const isActive = activeIncontournableTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveIncontournableTab(tab)}
+                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] whitespace-nowrap transition-colors ${
+                        isActive ? 'text-[#99cc00] font-bold' : 'text-slate-400 font-medium hover:text-white'
                       }`}
-                  >
-                    {tab}
-                    {isActive && (
-                      <>
-                        <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#99cc00] z-10" />
-                        <div className="absolute left-1/2 -translate-x-1/2 bottom-[-4px] w-[8px] h-[4px] bg-[#99cc00] rounded-b-full z-10" />
-                      </>
-                    )}
-                  </button>
-                );
-              })}
+                    >
+                      {tab}
+                      {isActive && (
+                        <>
+                          <div className="absolute left-0 bottom-[-1px] w-full h-[2px] bg-[#99cc00] z-10" />
+                          <div className="absolute left-1/2 -translate-x-1/2 bottom-[-4px] w-[8px] h-[4px] bg-[#99cc00] rounded-b-full z-10" />
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Fade-right hint */}
+              <div className="absolute top-0 right-0 h-full w-8 bg-gradient-to-l from-[#070707] to-transparent pointer-events-none" />
             </div>
 
             {/* Navigation Controls */}
-            <div className="flex items-center gap-3 shrink-0 pb-3">
-              {incontournablePage > 1 && (
-                <button
-                  onClick={() => scrollToPage(incontournableScrollRef, incontournablePage - 2)}
-                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors"
-                >
-                  Précédent
-                </button>
-              )}
-              {incontournablePage < getDotsCount(incontournableScrollRef, incontournableProducts.length) && (
-                <button
-                  onClick={() => scrollToPage(incontournableScrollRef, incontournablePage)}
-                  className="text-[12px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors flex items-center gap-1"
-                >
-                  Suivant <ChevronRight size={14} strokeWidth={3} />
-                </button>
-              )}
+            <div className="flex items-center gap-1.5 shrink-0 pb-3">
+              <button
+                disabled={incontournablePage <= 1}
+                onClick={() => scrollToPage(incontournableScrollRef, incontournablePage - 2)}
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
+                  incontournablePage <= 1 
+                    ? 'opacity-20 cursor-not-allowed' 
+                    : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
+                }`}
+                aria-label="Précédent"
+              >
+                <ChevronLeft size={18} strokeWidth={2.5} />
+              </button>
+              <button
+                disabled={incontournablePage >= getDotsCount(incontournableScrollRef, incontournableProducts.length)}
+                onClick={() => scrollToPage(incontournableScrollRef, incontournablePage)}
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
+                  incontournablePage >= getDotsCount(incontournableScrollRef, incontournableProducts.length)
+                    ? 'opacity-20 cursor-not-allowed'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
+                }`}
+                aria-label="Suivant"
+              >
+                <ChevronRight size={18} strokeWidth={2.5} />
+              </button>
             </div>
           </div>
 
@@ -1127,7 +1082,7 @@ export default function HomePage() {
       </section>
 
       {/* ─── SPECIAL OFFER SECTION ─── */}
-      <motion.section 
+      <motion.section
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -1175,69 +1130,69 @@ export default function HomePage() {
       </motion.section>
 
       {/* ─── TESTIMONIALS SECTION ─── */}
-      <section className="py-20 bg-[#070707] overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <motion.div 
+      <section className="py-14 sm:py-20 bg-[#070707] overflow-hidden">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-12 space-y-4"
+            className="text-center mb-8 sm:mb-12 space-y-3 sm:space-y-4"
           >
-            <div className="flex items-center gap-4 justify-center">
-              <div className="w-10 h-[2px] bg-[#99cc00]" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">TÉMOIGNAGES</span>
-              <div className="w-10 h-[2px] bg-[#99cc00]" />
+            <div className="flex items-center gap-3 sm:gap-4 justify-center">
+              <div className="w-8 sm:w-10 h-[2px] bg-[#99cc00]" />
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">TÉMOIGNAGES</span>
+              <div className="w-8 sm:w-10 h-[2px] bg-[#99cc00]" />
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase whitespace-nowrap">
+            <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-tight">
               ILS NOUS FONT <span className="text-[#99cc00]">CONFIANCE</span>
             </h2>
-            <p className="text-slate-400 text-sm font-medium tracking-wide">
+            <p className="text-slate-400 text-[11px] sm:text-sm font-medium tracking-wide">
               Plus de 5000 clients satisfaits à travers tout le Maroc
             </p>
           </motion.div>
 
           <div className="max-w-4xl mx-auto">
-            <div className="bg-[#111] border border-white/5 rounded-[30px] p-8 md:p-12 shadow-2xl shadow-black/50 relative overflow-hidden group min-h-[380px] flex flex-col justify-center transition-all duration-500">
-              <div className="absolute top-10 right-10 opacity-[0.03] group-hover:scale-110 transition-transform duration-700 pointer-events-none">
-                <Quote size={120} className="text-[#99cc00]" />
+            <div className="bg-[#111] border border-white/5 rounded-[24px] sm:rounded-[30px] p-6 sm:p-12 shadow-2xl shadow-black/50 relative overflow-hidden group min-h-[340px] sm:min-h-[380px] flex flex-col justify-center transition-all duration-500">
+              <div className="absolute top-6 right-6 sm:top-10 sm:right-10 opacity-[0.03] group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+                <Quote size={100} className="text-[#99cc00]" />
               </div>
 
               {testimonials.length > 0 && (
-                <div key={activeTestimonial} className="relative z-10 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#99cc00]/60">
+                <div key={activeTestimonial} className="relative z-10 space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-[#99cc00]/60">
                     {testimonials[activeTestimonial]?.date}
                   </span>
 
-                  <p className="text-[18px] md:text-[22px] font-medium text-slate-300 leading-relaxed italic">
+                  <p className="text-[15px] sm:text-[18px] md:text-[22px] font-medium text-slate-300 leading-relaxed italic">
                     "{testimonials[activeTestimonial]?.content}"
                   </p>
 
-                  <div className="flex items-center justify-between gap-6 flex-wrap pt-6 border-t border-white/5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-full bg-[#99cc00] text-black flex items-center justify-center font-bold text-lg shadow-lg shadow-[#99cc00]/20">
+                  <div className="flex items-center justify-between gap-4 flex-wrap pt-4 sm:pt-6 border-t border-white/5">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="w-10 h-10 sm:w-14 h-14 rounded-full bg-[#99cc00] text-black flex items-center justify-center font-bold text-base sm:text-lg shadow-lg shadow-[#99cc00]/20">
                         {testimonials[activeTestimonial]?.initial}
                       </div>
                       <div>
-                        <h4 className="text-white font-bold text-lg leading-none">{testimonials[activeTestimonial]?.name}</h4>
-                        <p className="text-slate-400 text-xs font-medium mt-1">{testimonials[activeTestimonial]?.role}</p>
+                        <h4 className="text-white font-bold text-[14px] sm:text-lg leading-none">{testimonials[activeTestimonial]?.name}</h4>
+                        <p className="text-slate-400 text-[10px] sm:text-xs font-medium mt-1">{testimonials[activeTestimonial]?.role}</p>
                       </div>
                     </div>
 
-                    <div className="px-4 py-2 bg-[#99cc00]/5 rounded-full border border-[#99cc00]/10">
-                      <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-widest">{testimonials[activeTestimonial]?.tag}</span>
+                    <div className="px-3 py-1 sm:px-4 sm:py-2 bg-[#99cc00]/5 rounded-full border border-[#99cc00]/10">
+                      <span className="text-[8px] sm:text-[10px] font-black text-[#99cc00] uppercase tracking-widest">{testimonials[activeTestimonial]?.tag}</span>
                     </div>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center justify-center gap-4 mt-10">
+            <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
               {testimonials.map((user, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
-                  className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 ${activeTestimonial === i
+                  className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm transition-all duration-300 ${activeTestimonial === i
                     ? 'bg-[#99cc00] text-black scale-110 shadow-xl shadow-[#99cc00]/20 translate-y-[-4px]'
                     : 'bg-[#111] border border-white/10 text-slate-400 hover:border-[#99cc00]/30 hover:text-[#99cc00] hover:translate-y-[-2px]'
                     }`}
@@ -1251,18 +1206,18 @@ export default function HomePage() {
       </section>
 
       {/* ─── WHY CHOOSE US ─── */}
-      <section className="py-24 bg-[#070707]">
+      <section className="py-16 sm:py-24 bg-[#070707]">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center">
-          <div className="space-y-4 mb-14">
+          <div className="space-y-3 sm:space-y-4 mb-10 sm:mb-14">
             <div className="flex items-center gap-4 justify-center">
-              <div className="w-10 h-[2px] bg-[#99cc00]" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">Pourquoi nous choisir</span>
-              <div className="w-10 h-[2px] bg-[#99cc00]" />
+              <div className="w-8 sm:w-10 h-[2px] bg-[#99cc00]" />
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">Pourquoi nous choisir</span>
+              <div className="w-8 sm:w-10 h-[2px] bg-[#99cc00]" />
             </div>
-            <h2 className="text-5xl font-bold text-white leading-tight">Nos Engagements</h2>
+            <h2 className="text-3xl sm:text-5xl font-bold text-white leading-tight">Nos Engagements</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             {[
               { title: 'Livraison Express', desc: '24-48h sur Casablanca, 2-5 jours partout au Maroc.', num: '01' },
               { title: 'Qualité Certifiée', desc: 'Produits testés et garantis aux normes internationales.', num: '02' },
@@ -1271,12 +1226,12 @@ export default function HomePage() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="group bg-[#111] p-8 rounded-3xl border border-white/5 hover:border-[#99cc00]/20 hover:shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-500 text-left relative overflow-hidden"
+                className="group bg-[#111] p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/5 hover:border-[#99cc00]/20 hover:shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-500 text-left relative overflow-hidden"
               >
-                <span className="absolute top-4 right-6 text-6xl font-black text-[#99cc00]/10 transition-colors group-hover:text-[#99cc00]/20">{item.num}</span>
-                <div className="w-12 h-1 bg-[#99cc00]/10 group-hover:w-20 group-hover:bg-[#99cc00] transition-all duration-500 mb-6 rounded-full" />
-                <h3 className="text-white font-bold text-lg mb-3 leading-tight group-hover:text-[#99cc00] transition-colors">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                <span className="absolute top-4 right-6 text-4xl sm:text-6xl font-black text-[#99cc00]/10 transition-colors group-hover:text-[#99cc00]/20">{item.num}</span>
+                <div className="w-10 sm:w-12 h-1 bg-[#99cc00]/10 group-hover:w-20 group-hover:bg-[#99cc00] transition-all duration-500 mb-4 sm:mb-6 rounded-full" />
+                <h3 className="text-white font-bold text-base sm:text-lg mb-2 sm:mb-3 leading-tight group-hover:text-[#99cc00] transition-colors">{item.title}</h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>

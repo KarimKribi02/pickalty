@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { api, Testimonial } from '../../lib/api';
 import { useNotification } from '../../context/NotificationContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AdminTestimonialsPage() {
     const { showToast, showConfirm } = useNotification();
@@ -185,101 +186,126 @@ export default function AdminTestimonialsPage() {
             </div>
 
             {/* Modal */}
-            {isModalOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
-                    <div className="relative bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                        <form onSubmit={handleSave}>
-                            <div className="p-8 pb-0">
-                                <h2 className="text-2xl font-black text-slate-800 mb-6">
-                                    {editingTestimonial?.id ? 'Modifier le témoignage' : 'Nouveau Témoignage'}
-                                </h2>
-                                
-                                <div className="grid grid-cols-2 gap-6">
-                                    <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Nom Complet</label>
-                                        <input
-                                            required
-                                            value={editingTestimonial?.name || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, name: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                            placeholder="Ex: Mohammed Alami"
-                                        />
-                                    </div>
-                                    <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Initiale (2 lettres)</label>
-                                        <input
-                                            required
-                                            maxLength={2}
-                                            value={editingTestimonial?.initial || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, initial: e.target.value.toUpperCase() })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-center"
-                                            placeholder="MA"
-                                        />
-                                    </div>
-                                    <div className="col-span-2">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Rôle / Ville</label>
-                                        <input
-                                            required
-                                            value={editingTestimonial?.role || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, role: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                            placeholder="Ex: Chef de chantier — Casablanca"
-                                        />
-                                    </div>
-                                    <div className="col-span-2">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Contenu du témoignage</label>
-                                        <textarea
-                                            required
-                                            rows={4}
-                                            value={editingTestimonial?.content || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, content: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
-                                            placeholder="Saisissez le texte du témoignage..."
-                                        ></textarea>
-                                    </div>
-                                    <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Tag (Badge)</label>
-                                        <input
-                                            required
-                                            value={editingTestimonial?.tag || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, tag: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                            placeholder="Ex: Qualité Professionnelle"
-                                        />
-                                    </div>
-                                    <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Date (Texte)</label>
-                                        <input
-                                            required
-                                            value={editingTestimonial?.date || ''}
-                                            onChange={e => setEditingTestimonial({ ...editingTestimonial, date: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                            placeholder="Ex: Il y a 2 jours"
-                                        />
+            <AnimatePresence>
+                {isModalOpen && (
+                    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsModalOpen(false)}
+                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="relative bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden z-10"
+                        >
+                            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                                <div>
+                                    <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+                                        {editingTestimonial?.id ? 'Modifier le Témoignage' : 'Nouveau Témoignage'}
+                                    </h3>
+                                    <p className="text-xs text-slate-500 mt-1 font-medium italic">
+                                        Gérez les retours clients affichés sur la boutique.
+                                    </p>
+                                </div>
+                                <button
+                                    onClick={() => setIsModalOpen(false)}
+                                    className="size-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 text-slate-400 hover:text-slate-600 transition-all"
+                                >
+                                    <span className="material-symbols-outlined">close</span>
+                                </button>
+                            </div>
+                            <form onSubmit={handleSave}>
+                                <div className="p-8">
+                                    <div className="grid grid-cols-2 gap-6">
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Nom Complet</label>
+                                            <input
+                                                required
+                                                value={editingTestimonial?.name || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, name: e.target.value })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                                placeholder="Ex: Mohammed Alami"
+                                            />
+                                        </div>
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Initiale (2 lettres)</label>
+                                            <input
+                                                required
+                                                maxLength={2}
+                                                value={editingTestimonial?.initial || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, initial: e.target.value.toUpperCase() })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all text-center"
+                                                placeholder="MA"
+                                            />
+                                        </div>
+                                        <div className="col-span-2">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Rôle / Ville</label>
+                                            <input
+                                                required
+                                                value={editingTestimonial?.role || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, role: e.target.value })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                                placeholder="Ex: Chef de chantier — Casablanca"
+                                            />
+                                        </div>
+                                        <div className="col-span-2">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Contenu du Témoignage</label>
+                                            <textarea
+                                                required
+                                                rows={4}
+                                                value={editingTestimonial?.content || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, content: e.target.value })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none leading-relaxed"
+                                                placeholder="Saisissez le texte du témoignage..."
+                                            ></textarea>
+                                        </div>
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Tag (Badge)</label>
+                                            <input
+                                                required
+                                                value={editingTestimonial?.tag || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, tag: e.target.value })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                                placeholder="Ex: Qualité Professionnelle"
+                                            />
+                                        </div>
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Date (Texte)</label>
+                                            <input
+                                                required
+                                                value={editingTestimonial?.date || ''}
+                                                onChange={e => setEditingTestimonial({ ...editingTestimonial, date: e.target.value })}
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold text-[14px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                                placeholder="Ex: Il y a 2 jours"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="p-8 bg-slate-50 mt-6 flex gap-3 justify-end">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsModalOpen(false)}
-                                    className="px-6 py-2.5 rounded-xl font-bold text-slate-500 hover:bg-slate-200 transition-all"
-                                >
-                                    Annuler
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="px-8 py-2.5 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg"
-                                >
-                                    Enregistrer
-                                </button>
-                            </div>
-                        </form>
+                                <div className="p-8 bg-slate-50 flex gap-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsModalOpen(false)}
+                                        className="flex-1 px-6 py-4 border border-slate-200 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 hover:bg-white transition-all"
+                                    >
+                                        Annuler
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        className="flex-1 px-6 py-4 bg-primary text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 transition-all active:scale-95"
+                                    >
+                                        Enregistrer
+                                    </button>
+                                </div>
+                            </form>
+                        </motion.div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatePresence>
         </div>
     );
 }

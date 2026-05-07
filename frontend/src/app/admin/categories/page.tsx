@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { api, type Category } from '../../lib/api';
 import { useNotification } from '../../context/NotificationContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 function Skeleton({ className }: { className?: string }) {
     return <div className={`animate-pulse bg-slate-200 rounded ${className}`} />;
@@ -324,92 +325,109 @@ export default function AdminCategoriesPage() {
             </div>
 
             {/* Modal */}
-            {isModalOpen && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
-                        <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
-                            <div>
-                                <h3 className="text-xl font-bold text-slate-900">
-                                    {editingCategory ? 'Edit Category' : 'Add New Category'}
-                                </h3>
-                                <p className="text-sm text-slate-500 mt-1 font-medium">Configure your category details and status.</p>
-                            </div>
-                            <button
-                                onClick={() => setIsModalOpen(false)}
-                                className="size-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
-                            >
-                                <span className="material-symbols-outlined text-slate-400">close</span>
-                            </button>
-                        </div>
-                        <form onSubmit={handleSubmit} className="p-8">
-                            <div className="space-y-6 mb-8">
+            <AnimatePresence>
+                {isModalOpen && (
+                    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsModalOpen(false)}
+                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden relative z-10"
+                        >
+                            <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                                 <div>
-                                    <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Category Name</label>
-                                    <input
-                                        required
-                                        value={formData.name}
-                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all font-medium text-[14px]"
-                                        placeholder="e.g. Antibiotics"
-                                    />
+                                    <h3 className="text-xl font-bold text-slate-900">
+                                        {editingCategory ? 'Modifier la Catégorie' : 'Nouvelle Catégorie'}
+                                    </h3>
+                                    <p className="text-xs text-slate-500 mt-1 font-medium italic">Configurez les détails et le statut de votre catégorie.</p>
                                 </div>
-                                <div>
-                                    <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Description</label>
-                                    <textarea
-                                        rows={3}
-                                        value={formData.description}
-                                        onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all resize-none font-medium text-[14px]"
-                                        placeholder="Describe the category..."
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Parent Category (Optional)</label>
-                                    <select
-                                        value={formData.parentId || ''}
-                                        onChange={(e) => setFormData({ ...formData, parentId: e.target.value ? Number(e.target.value) : null })}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all font-medium text-[14px] appearance-none"
-                                    >
-                                        <option value="">No Parent (Top Level)</option>
-                                        {categories
-                                            .filter(c => c.id !== editingCategory?.id) // Prevent self-referencing
-                                            .map(c => (
-                                                <option key={c.id} value={c.id}>{c.name}</option>
-                                            ))}
-                                    </select>
-                                </div>
-                                <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                    <div>
-                                        <p className="text-[14px] font-bold text-slate-900">Active Status</p>
-                                        <p className="text-[12px] text-slate-500">Visible on the storefront if active.</p>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
-                                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${formData.isActive ? 'bg-emerald-600' : 'bg-slate-200'}`}
-                                    >
-                                        <span className={`inline-block size-4 transform rounded-full bg-white transition-transform ${formData.isActive ? 'translate-x-6' : 'translate-x-1'}`} />
-                                    </button>
-                                </div>
-                            </div>
-                            <div className="flex gap-4">
                                 <button
-                                    type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="flex-1 px-6 py-3 border border-slate-200 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all shadow-sm"
-                                >Cancel</button>
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/10 hover:opacity-90 disabled:opacity-50 transition-all active:scale-95"
+                                    className="size-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 text-slate-400 hover:text-slate-600 transition-all"
                                 >
-                                    {isSubmitting ? 'Processing...' : (editingCategory ? 'Update Category' : 'Create Category')}
+                                    <span className="material-symbols-outlined">close</span>
                                 </button>
                             </div>
-                        </form>
+                            <form onSubmit={handleSubmit} className="p-8">
+                                <div className="space-y-6 mb-8">
+                                    <div>
+                                        <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Nom de la Catégorie</label>
+                                        <input
+                                            required
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-bold text-[14px] text-slate-700"
+                                            placeholder="ex: Antibactériens"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Description</label>
+                                        <textarea
+                                            rows={3}
+                                            value={formData.description}
+                                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none font-bold text-[14px] text-slate-700"
+                                            placeholder="Décrivez brièvement cette catégorie..."
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Catégorie Parente (Optionnel)</label>
+                                        <div className="relative">
+                                            <select
+                                                value={formData.parentId || ''}
+                                                onChange={(e) => setFormData({ ...formData, parentId: e.target.value ? Number(e.target.value) : null })}
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-bold text-[14px] appearance-none text-slate-700"
+                                            >
+                                                <option value="">Aucune (Niveau Racine)</option>
+                                                {categories
+                                                    .filter(c => c.id !== editingCategory?.id)
+                                                    .map(c => (
+                                                        <option key={c.id} value={c.id}>{c.name}</option>
+                                                    ))}
+                                            </select>
+                                            <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">unfold_more</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                        <div>
+                                            <p className="text-[14px] font-black text-slate-900">Statut de la Catégorie</p>
+                                            <p className="text-[11px] text-slate-500 font-medium">Visible sur la boutique si active.</p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
+                                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-all focus:outline-none shadow-sm ${formData.isActive ? 'bg-primary' : 'bg-slate-300'}`}
+                                        >
+                                            <span className={`inline-block size-4 transform rounded-full bg-white transition-transform duration-200 ${formData.isActive ? 'translate-x-6' : 'translate-x-1'}`} />
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsModalOpen(false)}
+                                        className="flex-1 px-6 py-3 border border-slate-200 rounded-xl text-xs font-black uppercase tracking-widest text-slate-500 hover:bg-slate-50 transition-all"
+                                    >Annuler</button>
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        className="flex-1 px-6 py-3 bg-primary text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
+                                    >
+                                        {isSubmitting ? 'Traitement...' : (editingCategory ? 'Mettre à jour' : 'Créer la Catégorie')}
+                                    </button>
+                                </div>
+                            </form>
+                        </motion.div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatePresence>
 
             {/* The global NotificationOverlay handles toasts and confirms now */}
         </main>

@@ -3,7 +3,7 @@
     chunks: [
   "static/chunks/[root-of-the-server]__c8ce3baf._.css",
   "static/chunks/src_app_76b259fa._.js",
-  "static/chunks/node_modules_85b1575b._.js"
+  "static/chunks/node_modules_9adbab0c._.js"
 ],
     source: "dynamic"
 });

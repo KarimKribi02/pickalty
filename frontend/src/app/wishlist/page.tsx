@@ -6,7 +6,7 @@ import { api, type Product } from '../lib/api';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { useNotification } from '../context/NotificationContext';
-import { X, Share2, ShoppingCart, Heart, RefreshCw, Star, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Share2, ShoppingCart, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function WishlistPage() {
     const { wishlistIds, removeFromWishlist } = useWishlist();
@@ -15,11 +15,11 @@ export default function WishlistPage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [recentlyViewed, setRecentlyViewed] = useState<Product[]>([]);
-    
+
     const scrollRecentlyViewed = (direction: 'left' | 'right') => {
         const container = document.getElementById('recently-viewed-container');
         if (container) {
-            const scrollAmount = direction === 'left' ? -300 : 300;
+            const scrollAmount = direction === 'left' ? -280 : 280;
             container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
         }
     };
@@ -32,7 +32,6 @@ export default function WishlistPage() {
                 const wishlisted = res.data.filter((p) => wishlistIds.includes(p.id));
                 setProducts(wishlisted);
 
-                // Real Recently Viewed
                 const viewedIds = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
                 const viewedProducts = viewedIds
                     .map((id: number) => res.data.find(p => p.id === id))
@@ -48,12 +47,6 @@ export default function WishlistPage() {
         fetchProducts();
     }, [wishlistIds]);
 
-    const getStockLabel = (product: Product) => {
-        if (product.stock === 0) return { text: 'Rupture de stock', color: 'text-slate-400' };
-        if (product.stock <= 5) return { text: `Plus que ${product.stock} !`, color: 'text-[#E65100]' };
-        return { text: 'En Stock', color: 'text-[#2E7D32]' };
-    };
-    
     const handleShare = async () => {
         try {
             if (navigator.share) {
@@ -85,143 +78,160 @@ export default function WishlistPage() {
     };
 
     return (
-        <div className="flex-1 flex flex-col bg-[#070707]">
-            <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex-1 flex flex-col bg-[#070707] overflow-x-hidden">
+            <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-                {/* ── Header ─────────────────────────────────────────────── */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-10">
-                    <div>
-                        <h1 className="text-[28px] font-black text-white tracking-tight uppercase italic">Ma Liste de Souhaits</h1>
-                        <p className="text-[15px] text-slate-500 mt-1">
-                            Vous avez <span className="font-bold text-[#99cc00]">{wishlistIds.length} articles</span> enregistrés
+                {/* ── Header ──────────────────────────────────────────────── */}
+                <div className="flex flex-col gap-5 mb-8 sm:mb-12 md:flex-row md:items-center md:justify-between">
+
+                    {/* Title block */}
+                    <div className="min-w-0">
+                        <h1 style={{ fontSize: 'clamp(1.25rem, 4vw, 2.25rem)' }}
+                            className="font-black text-white tracking-tight uppercase italic leading-tight break-words">
+                            Ma Liste de Souhaits
+                        </h1>
+                        <p style={{ fontSize: 'clamp(0.75rem, 2vw, 1rem)' }}
+                            className="text-slate-500 mt-1 font-medium flex flex-wrap gap-1 items-center">
+                            Vous avez
+                            <span className="font-black text-[#99cc00] tracking-wider">{wishlistIds.length} articles</span>
+                            précieusement conservés
                         </p>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <button 
+
+                    {/* Action buttons — stack on mobile, row on md+ */}
+                    <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:shrink-0">
+                        <button
                             onClick={handleShare}
-                            className="flex items-center gap-2 px-5 py-2.5 border border-white/10 rounded-lg text-[13px] font-bold text-white bg-white/5 hover:bg-white/10 transition-colors shadow-sm"
+                            className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 border border-white/10 rounded-xl font-black uppercase tracking-widest text-white bg-white/5 hover:bg-white/10 hover:border-[#99cc00]/30 transition-all active:scale-95 w-full sm:w-auto"
+                            style={{ fontSize: 'clamp(0.65rem, 1.5vw, 0.8rem)' }}
                         >
-                            <Share2 size={15} strokeWidth={2.5} />
+                            <Share2 size={16} className="text-[#99cc00] shrink-0" strokeWidth={2.5} />
                             Partager la liste
                         </button>
-                        <button 
+                        <button
                             onClick={handleAddAllToCart}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-[#99cc00] text-black rounded-lg text-[13px] font-bold hover:bg-[#b4f500] transition-colors shadow-sm"
+                            className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#99cc00] text-black rounded-xl font-black uppercase tracking-widest hover:bg-[#b4f500] transition-all active:scale-95 w-full sm:w-auto"
+                            style={{ fontSize: 'clamp(0.65rem, 1.5vw, 0.8rem)' }}
                         >
-                            <ShoppingCart size={15} strokeWidth={2.5} />
+                            <ShoppingCart size={16} className="shrink-0" strokeWidth={2.5} />
                             Tout ajouter au panier
                         </button>
                     </div>
                 </div>
 
-                {/* ── Product Grid ───────────────────────────────────────── */}
+                {/* ── Product Grid ─────────────────────────────────────────── */}
                 {loading ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                        {[...Array(5)].map((_, i) => (
-                            <div key={i} className="bg-[#111] rounded-xl border border-white/5 animate-pulse shadow-sm overflow-hidden">
-                                <div className="aspect-[5/4] w-full bg-white/5" />
-                                <div className="p-3">
-                                    <div className="h-3 w-16 bg-white/5 rounded mb-2" />
-                                    <div className="h-4 w-3/4 bg-white/5 rounded mb-3" />
-                                    <div className="h-4 w-1/3 bg-white/5 rounded mb-3" />
-                                    <div className="h-9 w-full bg-white/5 rounded-lg" />
+                    /* Skeleton */
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                        {[...Array(4)].map((_, i) => (
+                            <div key={i} className="bg-[#111] rounded-2xl border border-white/5 animate-pulse overflow-hidden">
+                                <div className="aspect-square w-full bg-white/5" />
+                                <div className="p-4 space-y-3">
+                                    <div className="h-3 w-16 bg-white/5 rounded" />
+                                    <div className="h-4 w-3/4 bg-white/5 rounded" />
+                                    <div className="h-8 w-full bg-white/5 rounded-lg" />
                                 </div>
                             </div>
                         ))}
                     </div>
+
                 ) : products.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-center bg-[#111] rounded-2xl border border-white/5 shadow-sm">
-                        <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-6">
-                            <ShoppingCart size={36} className="text-white/20" />
+                    /* Empty state */
+                    <div className="flex flex-col items-center justify-center py-16 sm:py-24 px-6 text-center bg-[#111] rounded-2xl border border-white/5 shadow-2xl">
+                        <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white/5 flex items-center justify-center mb-6 relative">
+                            <Heart size={36} className="text-white/10" strokeWidth={1} />
+                            <div className="absolute inset-0 bg-[#99cc00]/5 blur-2xl rounded-full" />
                         </div>
-                        <h3 className="text-xl font-black text-white mb-2 uppercase italic tracking-tight">Votre liste de souhaits est vide</h3>
-                        <p className="text-slate-500 font-medium mb-6 max-w-md">
-                            Explorez nos produits et cliquez sur le cœur pour ajouter des articles à votre liste de souhaits.
+                        <h3 style={{ fontSize: 'clamp(1.125rem, 3vw, 1.75rem)' }}
+                            className="font-black text-white mb-3 uppercase italic tracking-tight">
+                            Votre liste est vide
+                        </h3>
+                        <p className="text-slate-500 font-medium mb-8 max-w-sm leading-relaxed text-sm sm:text-base">
+                            Coup de foudre ? Ajoutez vos produits préférés ici pour les retrouver plus tard.
                         </p>
                         <Link
                             href="/products"
-                            className="px-6 py-2.5 bg-[#99cc00] text-black font-bold rounded-lg shadow-sm hover:bg-[#b4f500] transition-all"
+                            className="w-full sm:w-auto flex items-center justify-center min-h-[44px] px-10 py-3 bg-[#99cc00] text-black font-black uppercase tracking-widest text-sm rounded-xl shadow-lg hover:bg-[#b4f500] transition-all active:scale-95"
                         >
-                            Découvrir nos produits
+                            Découvrir la Boutique
                         </Link>
                     </div>
+
                 ) : (
                     <>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                        {/* Product cards */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
                             {products.map((product) => {
                                 const price = Number(product.price);
                                 const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
                                 const isSale = product.onSale || (oldPrice !== null && oldPrice > price);
 
                                 return (
-                                    <div key={product.id} className="group flex flex-col rounded-[16px] bg-[#111] p-3 border border-white/5 transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:-translate-y-1 relative">
-                                        {/* Remove Button (Top-Right) */}
+                                    <div
+                                        key={product.id}
+                                        className="group relative flex flex-col rounded-2xl bg-[#111] border border-white/5 overflow-hidden transition-all hover:border-[#99cc00]/25 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)] hover:-translate-y-1"
+                                    >
+                                        {/* Remove Button — top-right, always 44×44 touch target */}
                                         <button
                                             onClick={() => removeFromWishlist(product.id)}
-                                            className="absolute top-2 right-2 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-white/5 backdrop-blur-sm text-slate-500 border border-white/10 hover:bg-[#99cc00] hover:text-black hover:border-[#99cc00] transition-all shadow-sm"
-                                            title="Retirer"
+                                            className="absolute top-3 right-3 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white/50 border border-white/10 hover:bg-rose-500 hover:text-white hover:border-rose-500 transition-all"
+                                            title="Retirer de la wishlist"
+                                            aria-label="Retirer de la wishlist"
                                         >
-                                            <X size={14} strokeWidth={2.5} />
+                                            <X size={16} strokeWidth={2.5} />
                                         </button>
 
-                                        {/* Product Image Wrapper */}
-                                        <Link href={`/products/${product.id}`} className="relative aspect-square w-full overflow-hidden rounded-[12px] mb-4 flex items-center justify-center bg-white/5">
+                                        {/* Product Image */}
+                                        <Link
+                                            href={`/products/${product.id}`}
+                                            className="relative w-full aspect-square bg-[#0d0d0d] flex items-center justify-center overflow-hidden"
+                                        >
                                             {product.imageUrl ? (
                                                 <img
-                                                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105 p-4"
                                                     src={product.imageUrl}
                                                     alt={product.name}
+                                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className="flex items-center justify-center h-full text-slate-800">
-                                                    <ShoppingCart size={40} strokeWidth={1.5} className="opacity-10" />
-                                                </div>
+                                                <ShoppingCart size={48} className="text-white/5" strokeWidth={1} />
                                             )}
 
-                                            {/* Action Buttons (Hover) */}
-                                            <div className="absolute bottom-2 right-2 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0 z-10">
-                                                <button className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 backdrop-blur-md text-white shadow-md hover:bg-[#99cc00] hover:text-black transition-colors">
-                                                    <RefreshCw size={16} strokeWidth={2} />
-                                                </button>
-                                            </div>
-
                                             {isSale && (
-                                                <span className="absolute top-3 left-3 rounded-md bg-[#99cc00] px-2 py-1 text-[11px] font-bold text-black shadow-sm">
+                                                <span className="absolute top-3 left-3 rounded-lg bg-[#99cc00] px-2.5 py-1 text-[11px] font-black text-black uppercase tracking-wider shadow-lg">
                                                     -{Math.round(((oldPrice || price * 1.3) - price) / (oldPrice || price * 1.3) * 100)}%
                                                 </span>
                                             )}
                                         </Link>
 
-                                        {/* Product Info */}
-                                        <div className="flex flex-1 flex-col">
+                                        {/* Card body */}
+                                        <div className="flex flex-1 flex-col p-4">
                                             <Link href={`/products/${product.id}`}>
-                                                <h3 className="text-[14px] font-medium text-white leading-tight line-clamp-2 mb-2 group-hover:text-[#99cc00] transition-colors">
+                                                <h3
+                                                    style={{ fontSize: 'clamp(0.8rem, 1.5vw, 0.95rem)' }}
+                                                    className="font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#99cc00] transition-colors"
+                                                >
                                                     {product.name}
                                                 </h3>
                                             </Link>
 
-                                            <div className="flex items-center gap-1 mb-3">
-                                                <div className="flex gap-0.5">
-                                                    {[...Array(5)].map((_, i) => (
-                                                        <Star key={i} size={14} className="fill-white/10 text-white/10" strokeWidth={1} />
-                                                    ))}
-                                                </div>
-                                                <span className="text-[12px] font-medium text-slate-500">0 Avis</span>
-                                            </div>
-
-                                            <div className="mt-auto flex items-center justify-between">
-                                                <div className="flex flex-col">
-                                                    <span className="text-[15px] font-bold text-[#99cc00]">
-                                                        {price.toFixed(2).replace('.', ',')} MAD
+                                            {/* Price row — always at card bottom */}
+                                            <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/5 gap-2">
+                                                <div className="flex flex-col min-w-0">
+                                                    <span
+                                                        style={{ fontSize: 'clamp(0.9rem, 2vw, 1.15rem)' }}
+                                                        className="font-black text-[#99cc00] tracking-tight leading-none"
+                                                    >
+                                                        {price.toLocaleString('fr-MA')}
+                                                        <span className="text-[10px] opacity-60 font-bold ml-1">MAD</span>
                                                     </span>
-                                                    {isSale && (
-                                                        <span className="text-[12px] font-medium text-slate-500 line-through">
-                                                            {(oldPrice || price * 1.3).toFixed(2).replace('.', ',')} MAD
+                                                    {isSale && oldPrice && (
+                                                        <span className="text-[11px] font-medium text-slate-500 line-through mt-0.5">
+                                                            {oldPrice.toLocaleString('fr-MA')}
                                                         </span>
                                                     )}
                                                 </div>
 
-                                                <button 
+                                                <button
                                                     onClick={() => {
                                                         addToCart({
                                                             productId: product.id,
@@ -231,10 +241,11 @@ export default function WishlistPage() {
                                                         });
                                                         showToast('Produit ajouté au panier !', 'success');
                                                     }}
-                                                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#99cc00]/10 text-[#99cc00] transition-all hover:bg-[#99cc00] hover:text-black" 
+                                                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#99cc00]/10 text-[#99cc00] transition-all hover:bg-[#99cc00] hover:text-black active:scale-90"
                                                     title="Ajouter au panier"
+                                                    aria-label="Ajouter au panier"
                                                 >
-                                                    <ShoppingCart size={18} strokeWidth={2} />
+                                                    <ShoppingCart size={18} strokeWidth={2.5} />
                                                 </button>
                                             </div>
                                         </div>
@@ -243,67 +254,92 @@ export default function WishlistPage() {
                             })}
                         </div>
 
-                        {/* View More Items */}
-                        <div className="flex justify-center mt-10">
+                        {/* Bottom CTA */}
+                        <div className="flex justify-center mt-10 sm:mt-16">
                             <Link
                                 href="/products"
-                                className="px-8 py-3 border border-white/10 rounded-lg text-[14px] font-bold text-white bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all shadow-sm"
+                                className="w-full sm:w-auto flex items-center justify-center min-h-[44px] px-10 py-3 border border-white/10 rounded-xl font-black uppercase tracking-widest text-white bg-white/5 hover:bg-white/10 hover:border-[#99cc00]/30 transition-all text-sm text-center"
                             >
-                                Voir plus d&apos;articles
+                                Explorer plus de produits
                             </Link>
                         </div>
                     </>
                 )}
 
-                {/* ── Recently Viewed ────────────────────────────────────── */}
+                {/* ── Recently Viewed ──────────────────────────────────────── */}
                 {recentlyViewed.length > 0 && (
-                    <div className="mt-16">
-                        <div className="border-t border-white/5 pt-10">
-                            <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-[22px] font-black text-white uppercase italic tracking-tight">Consultés Récemment</h2>
+                    <div className="mt-12 sm:mt-20">
+                        <div className="border-t border-white/5 pt-8 sm:pt-12">
+
+                            {/* Section header + arrows (always visible) */}
+                            <div className="flex items-center justify-between mb-5">
+                                <h2
+                                    style={{ fontSize: 'clamp(1rem, 2.5vw, 1.5rem)' }}
+                                    className="font-black text-white uppercase italic tracking-tight"
+                                >
+                                    Consultés Récemment
+                                </h2>
                                 <div className="flex gap-2">
-                                    <button 
+                                    <button
                                         onClick={() => scrollRecentlyViewed('left')}
-                                        className="size-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-[#99cc00] hover:text-black hover:border-[#99cc00] transition-all shadow-sm"
+                                        className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-[#99cc00] hover:text-black hover:border-[#99cc00] transition-all active:scale-90"
+                                        aria-label="Précédent"
                                     >
                                         <ChevronLeft size={20} />
                                     </button>
-                                    <button 
+                                    <button
                                         onClick={() => scrollRecentlyViewed('right')}
-                                        className="size-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-[#99cc00] hover:text-black hover:border-[#99cc00] transition-all shadow-sm"
+                                        className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-[#99cc00] hover:text-black hover:border-[#99cc00] transition-all active:scale-90"
+                                        aria-label="Suivant"
                                     >
                                         <ChevronRight size={20} />
                                     </button>
                                 </div>
                             </div>
-                            <div 
+
+                            {/* Horizontal scroll carousel with snap */}
+                            <div
                                 id="recently-viewed-container"
-                                className="flex gap-5 overflow-x-auto pb-4 -mx-1 px-1 custom-scrollbar scroll-smooth"
+                                className="flex gap-3 sm:gap-4 overflow-x-auto pb-4 scroll-smooth"
+                                style={{
+                                    scrollSnapType: 'x mandatory',
+                                    WebkitOverflowScrolling: 'touch',
+                                    msOverflowStyle: 'none',
+                                    scrollbarWidth: 'none',
+                                }}
                             >
                                 {recentlyViewed.map((product) => (
                                     <Link
                                         key={product.id}
                                         href={`/products/${product.id}`}
-                                        className="shrink-0 w-[180px] group flex flex-col"
+                                        className="shrink-0 group flex flex-col"
+                                        style={{
+                                            scrollSnapAlign: 'start',
+                                            width: 'clamp(140px, 22vw, 200px)',
+                                        }}
                                     >
-                                        <div className="aspect-square w-full rounded-2xl overflow-hidden bg-[#111] border border-white/5 mb-3 shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-all group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.2)] group-hover:-translate-y-1">
+                                        {/* Image */}
+                                        <div className="aspect-square w-full rounded-xl overflow-hidden bg-[#111] border border-white/5 mb-2 transition-all group-hover:border-[#99cc00]/30 group-hover:-translate-y-0.5">
                                             {product.imageUrl ? (
                                                 <img
-                                                    className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-110"
                                                     src={product.imageUrl}
                                                     alt={product.name}
+                                                    className="h-full w-full object-cover p-2 transition-transform duration-500 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className="h-full w-full flex items-center justify-center text-slate-800">
-                                                    <ShoppingCart size={32} strokeWidth={1} className="opacity-20" />
+                                                <div className="h-full w-full flex items-center justify-center text-white/5">
+                                                    <ShoppingCart size={24} strokeWidth={1} />
                                                 </div>
                                             )}
                                         </div>
-                                        <h4 className="text-[13px] font-bold text-white leading-tight line-clamp-2 mb-1 group-hover:text-[#99cc00] transition-colors h-[32px]">
+
+                                        {/* Name — truncate single line */}
+                                        <h4 className="text-[12px] sm:text-[13px] font-bold text-white truncate group-hover:text-[#99cc00] transition-colors px-0.5">
                                             {product.name}
                                         </h4>
-                                        <span className="text-[14px] font-black text-[#99cc00]">
-                                            {Number(product.price).toFixed(2).replace('.', ',')} MAD
+                                        <span className="text-[12px] sm:text-[14px] font-black text-[#99cc00] px-0.5">
+                                            {Number(product.price).toLocaleString('fr-MA')}
+                                            <span className="text-[9px] opacity-60 ml-1">MAD</span>
                                         </span>
                                     </Link>
                                 ))}
@@ -311,9 +347,8 @@ export default function WishlistPage() {
                         </div>
                     </div>
                 )}
+
             </div>
         </div>
     );
 }
-
-

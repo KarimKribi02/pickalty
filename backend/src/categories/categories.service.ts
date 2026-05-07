@@ -1,15 +1,25 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { Category } from './category.entity';
 
 @Injectable()
-export class CategoriesService {
+export class CategoriesService implements OnModuleInit {
     constructor(
         @InjectRepository(Category)
         private readonly categoryRepository: Repository<Category>,
         private readonly dataSource: DataSource,
     ) { }
+
+    async onModuleInit() {
+        // Run initial sync on startup
+        try {
+            await this.syncActiveStatus();
+            console.log('Initial category status sync completed');
+        } catch (error) {
+            console.error('Failed to sync category status on startup:', error);
+        }
+    }
 
     findAll(activeOnly = false): Promise<Category[]> {
         const where = activeOnly ? { isActive: true } : {};
@@ -53,7 +63,9 @@ export class CategoriesService {
 
     async create(data: { name: string; description?: string; isActive?: boolean; parentId?: number }): Promise<Category> {
         const category = this.categoryRepository.create(data);
-        return this.categoryRepository.save(category);
+        const saved = await this.categoryRepository.save(category);
+        await this.syncActiveStatus();
+        return saved;
     }
 
     async update(id: number, data: { name?: string; description?: string; isActive?: boolean; parentId?: number }): Promise<Category> {
@@ -62,13 +74,43 @@ export class CategoriesService {
             throw new NotFoundException(`Category with ID ${id} not found`);
         }
         Object.assign(category, data);
-        return this.categoryRepository.save(category);
+        const saved = await this.categoryRepository.save(category);
+        await this.syncActiveStatus();
+        return saved;
     }
 
     async remove(id: number): Promise<void> {
         const result = await this.categoryRepository.delete(id);
         if (result.affected === 0) {
             throw new NotFoundException(`Category with ID ${id} not found`);
+        }
+        await this.syncActiveStatus();
+    }
+
+    async syncActiveStatus(): Promise<void> {
+        // Fetch all categories with products and children to determine active status
+        const categories = await this.categoryRepository.find({
+            relations: ['products', 'children']
+        });
+
+        const checkHasProducts = (cat: Category): boolean => {
+            // Has direct products
+            if (cat.products && cat.products.length > 0) return true;
+            // Has children that have products (recursive)
+            if (cat.children && cat.children.length > 0) {
+                return cat.children.some(child => {
+                    const fullChild = categories.find(c => c.id === child.id);
+                    return fullChild ? checkHasProducts(fullChild) : false;
+                });
+            }
+            return false;
+        };
+
+        for (const category of categories) {
+            const shouldBeActive = checkHasProducts(category);
+            if (category.isActive !== shouldBeActive) {
+                await this.categoryRepository.update(category.id, { isActive: shouldBeActive });
+            }
         }
     }
 
