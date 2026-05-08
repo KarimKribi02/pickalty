@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { 
@@ -24,6 +24,28 @@ export default function TrackOrderPage() {
     const [order, setOrder] = useState<Order | null>(null);
     const [error, setError] = useState<string | null>(null);
 
+    // Auto-track if ref is provided in URL
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+        const ref = searchParams.get('ref');
+        
+        if (ref) {
+            setReference(ref);
+            const track = async () => {
+                try {
+                    setLoading(true);
+                    const data = await api.trackOrder(ref);
+                    setOrder(data);
+                } catch (err: any) {
+                    setError(err.message || 'Impossible de trouver cette commande.');
+                } finally {
+                    setLoading(false);
+                }
+            };
+            track();
+        }
+    }, []);
+
     const handleTrack = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!reference.trim()) return;
@@ -31,6 +53,10 @@ export default function TrackOrderPage() {
         try {
             setLoading(true);
             setError(null);
+            // Update URL without refreshing to keep it clean
+            const newUrl = `${window.location.pathname}?ref=${reference.trim()}`;
+            window.history.pushState({ path: newUrl }, '', newUrl);
+            
             const data = await api.trackOrder(reference.trim());
             setOrder(data);
         } catch (err: any) {

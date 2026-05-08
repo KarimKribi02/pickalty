@@ -186,16 +186,16 @@ function InvoiceContent() {
 
             <div className="max-w-4xl mx-auto relative z-10 print-container">
                 {/* Floating Action Bar */}
-                <div className="flex flex-col sm:flex-row justify-between items-center bg-[#111] p-4 rounded-2xl shadow-sm border border-white/5 mb-8 gap-4 print:hidden">
+                <div className="flex flex-col sm:flex-row justify-between items-center bg-[#111] p-4 rounded-2xl shadow-sm border border-white/5 mb-8 gap-4 print:hidden mx-2 sm:mx-0">
                     <Link 
                         href={orderId ? "/admin/orders" : "/products"} 
-                        className="flex items-center text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
+                        className="flex items-center text-[11px] sm:text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
                     >
                         <ArrowLeft size={16} className="mr-2" /> {orderId ? "Retour aux commandes" : "Continuer vos achats"}
                     </Link>
                     <button 
                         onClick={generatePDF}
-                        className="flex items-center gap-2 bg-[#99cc00] text-black px-6 py-3 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-md shadow-[#99cc00]/20"
+                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#99cc00] text-black px-6 py-3 rounded-xl font-black uppercase text-[10px] sm:text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-md shadow-[#99cc00]/20"
                     >
                         <Download size={16} />
                         Télécharger en PDF
@@ -203,8 +203,8 @@ function InvoiceContent() {
                 </div>
 
                 {/* Printable Invoice Container */}
-                <div className="bg-[#111] rounded-[24px] shadow-2xl overflow-hidden mb-12 border border-white/5 print:shadow-none print:border-none print:m-0 print:p-0 print:bg-white">
-                    <div ref={invoiceRef} className="p-8 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4">
+                <div className="bg-[#111] rounded-[20px] sm:rounded-[24px] shadow-2xl overflow-hidden mb-12 border border-white/5 print:shadow-none print:border-none print:m-0 print:p-0 print:bg-white mx-1 sm:mx-0">
+                    <div ref={invoiceRef} className="p-4 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4">
                         
                         {/* Header Section */}
                         <div className="flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-white/5 pb-8 mb-8 print:border-slate-100">
@@ -228,11 +228,11 @@ function InvoiceContent() {
                                 </div>
                             </div>
                             
-                            <div className="text-left md:text-right print:text-right">
-                                <h2 className="text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-2">Facture</h2>
-                                <div className="space-y-1">
-                                    <p className="text-sm font-bold text-white print:text-slate-900">N° {order.invoiceNumber}</p>
-                                    <p className="text-sm font-medium text-slate-500">Date : {orderDate}</p>
+                            <div className="w-full md:w-auto text-left md:text-right print:text-right">
+                                <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-1 sm:mb-2">Facture</h2>
+                                <div className="space-y-0.5 sm:space-y-1">
+                                    <p className="text-[11px] sm:text-sm font-bold text-white print:text-slate-900">N° {order.invoiceNumber}</p>
+                                    <p className="text-[10px] sm:text-sm font-medium text-slate-500">Date : {orderDate}</p>
                                 </div>
                             </div>
                         </div>
@@ -264,42 +264,63 @@ function InvoiceContent() {
                             </div>
                         )}
 
-                        {/* Items Table */}
-                        <div className="mb-10 overflow-x-auto">
-                            <table className="w-full text-left border-collapse min-w-[500px]">
-                                <thead>
-                                    <tr className="border-b-2 border-white/5 text-xs font-black uppercase tracking-widest text-[#99cc00] print:border-slate-200">
-                                        <th className="py-4 px-2">Description</th>
-                                        <th className="py-4 px-2 text-center">Qté</th>
-                                        <th className="py-4 px-2 text-right">Prix U.</th>
-                                        <th className="py-4 px-2 text-right">Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="text-sm font-semibold text-slate-300 print:text-slate-700">
-                                    {order.items.map((item, index) => (
-                                        <tr key={index} className="border-b border-white/5 print:border-slate-100">
-                                            <td className="py-4 px-2 text-white print:text-slate-900">{item.name}</td>
-                                            <td className="py-4 px-2 text-center text-slate-500">{item.quantity}</td>
-                                            <td className="py-4 px-2 text-right">{item.price.toFixed(2).replace('.', ',')}</td>
-                                            <td className="py-4 px-2 text-right text-white print:text-slate-900 font-bold">{(item.price * item.quantity).toFixed(2).replace('.', ',')}</td>
+                        {/* Items Section - Table on Desktop, List on Mobile */}
+                        <div className="mb-10">
+                            {/* Desktop Table View */}
+                            <div className="hidden sm:block overflow-x-auto custom-scrollbar">
+                                <table className="w-full text-left border-collapse min-w-[450px]">
+                                    <thead>
+                                        <tr className="border-b-2 border-white/5 text-xs font-black uppercase tracking-widest text-[#99cc00] print:border-slate-200">
+                                            <th className="py-4 px-2">Description</th>
+                                            <th className="py-4 px-2 text-center">Qté</th>
+                                            <th className="py-4 px-2 text-right">Prix U.</th>
+                                            <th className="py-4 px-2 text-right">Total</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody className="text-sm font-semibold text-slate-300 print:text-slate-700">
+                                        {order.items.map((item, index) => (
+                                            <tr key={index} className="border-b border-white/5 print:border-slate-100">
+                                                <td className="py-4 px-2 text-white print:text-slate-900">{item.name}</td>
+                                                <td className="py-4 px-2 text-center text-slate-500">{item.quantity}</td>
+                                                <td className="py-4 px-2 text-right">{item.price.toFixed(2).replace('.', ',')}</td>
+                                                <td className="py-4 px-2 text-right text-white print:text-slate-900 font-bold">{(item.price * item.quantity).toFixed(2).replace('.', ',')}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Mobile List View (< 640px) */}
+                            <div className="sm:hidden space-y-4">
+                                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#99cc00] border-b border-white/10 pb-2 mb-2">Articles commandés</div>
+                                {order.items.map((item, index) => (
+                                    <div key={index} className="bg-white/5 rounded-xl p-4 border border-white/5">
+                                        <div className="font-bold text-white text-sm mb-3">{item.name}</div>
+                                        <div className="flex justify-between items-center text-xs">
+                                            <div className="text-slate-500">
+                                                <span className="font-bold text-[#99cc00]">{item.quantity}</span> x {item.price.toFixed(2).replace('.', ',')} MAD
+                                            </div>
+                                            <div className="font-black text-white">
+                                                {(item.price * item.quantity).toFixed(2).replace('.', ',')} MAD
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Totals Section */}
                         <div className="flex justify-end">
-                            <div className="w-full sm:w-1/2 md:w-1/3 space-y-4 text-sm">
+                            <div className="w-full sm:w-1/2 md:w-1/3 space-y-3 sm:space-y-4 text-xs sm:text-sm">
                                 <div className="flex justify-between font-bold text-slate-500 px-2">
                                     <span>Sous-total HT</span>
                                     <span>{order.totalPrice.toFixed(2).replace('.', ',')} MAD</span>
                                 </div>
-                                <div className="flex justify-between font-bold text-slate-500 px-2 pb-4 border-b border-white/5 print:border-slate-200">
+                                <div className="flex justify-between font-bold text-slate-500 px-2 pb-3 sm:pb-4 border-b border-white/5 print:border-slate-200">
                                     <span>TVA (0%)</span>
                                     <span>0,00 MAD</span>
                                 </div>
-                                <div className="flex justify-between items-center text-xl font-black text-white print:text-slate-900 px-2 pt-2">
+                                <div className="flex justify-between items-center text-lg sm:text-xl font-black text-white print:text-slate-900 px-2 pt-2">
                                     <span className="text-[#99cc00]">Total TTC</span>
                                     <span>{order.totalPrice.toFixed(2).replace('.', ',')} MAD</span>
                                 </div>
