@@ -139,9 +139,10 @@ export class OrdersService {
 
         const savedOrder = await this.orderRepository.save(order);
 
-        // TRIGGER EMAIL: Send invoice when moving to CONFIRMED
-        if (status === OrderStatus.CONFIRMED && oldStatus !== OrderStatus.CONFIRMED) {
-            await this.mailService.sendInvoice(savedOrder);
+        // TRIGGER AUTOMATED EMAIL: Notifies the customer about the status change
+        if (oldStatus !== status) {
+            console.log(`[DEBUG] Changement de statut détecté pour #${savedOrder.id}: ${oldStatus} -> ${status}`);
+            await this.mailService.sendOrderStatusUpdate(savedOrder);
         }
 
         return savedOrder;

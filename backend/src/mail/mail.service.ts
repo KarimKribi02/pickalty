@@ -248,7 +248,7 @@ export class MailService implements OnModuleInit {
             return;
         }
 
-        const adminEmail = this.configService.get<string>('SMTP_ADMIN_EMAIL') || 'admin@drogueriemaroc.com';
+        const adminEmail = this.configService.get<string>('SMTP_ADMIN_EMAIL') || 'simoibaali2004@gmail.com';
         const senderEmail = this.configService.get<string>('SMTP_USER');
 
         const htmlContent = `
@@ -351,6 +351,113 @@ export class MailService implements OnModuleInit {
             this.logger.log(`✅ Welcome email sent to ${email}`);
         } catch (error) {
             this.logger.error(`❌ Failed to send welcome email to ${email}:`, error.message);
+        }
+    }
+
+    /**
+     * Sends an automated update to the client when their order status changes.
+     */
+    async sendOrderStatusUpdate(order: Order) {
+        if (!order.email) {
+            this.logger.warn(`⚠️ Tentative d'envoi d'email sans adresse pour la commande #${order.id}`);
+            return;
+        }
+
+        if (!this.transporter) {
+            this.logger.error(`❌ Système d'email non initialisé (vérifiez SMTP_USER/PASS). Impossible d'envoyer la mise à jour pour #${order.id}`);
+            return;
+        }
+
+        let subject = '';
+        let statusTitle = '';
+        let statusColor = '#BF1737'; // Brand Red
+        let message = '';
+        let emoji = '📦';
+
+        const orderReference = order.invoiceReference || `ORD-${order.id}`;
+
+        // Import OrderStatus if needed, but it's already used in the file
+        // To avoid circular dependency issues or string mismatches, we use literals or cast
+        const status = order.status as string;
+
+        if (status === 'confirmed') {
+            return this.sendInvoice(order);
+        } else if (status === 'processing') {
+            subject = `Commande #${order.id} : Préparation en cours`;
+            statusTitle = 'En cours de préparation';
+            message = 'Bonne nouvelle ! Votre commande est maintenant en cours de préparation par notre équipe. Nous faisons tout notre possible pour vous l\'expédier rapidement.';
+            emoji = '⚡';
+        } else if (status === 'completed') {
+            subject = `Commande #${order.id} : Livrée`;
+            statusTitle = 'Commande Livrée';
+            statusColor = '#10B981'; // Green
+            message = 'Votre commande a été marquée comme livrée. Nous espérons que vos nouveaux articles vous plairont ! Merci de votre confiance.';
+            emoji = '✅';
+        } else if (status === 'cancelled') {
+            subject = `Commande #${order.id} : Annulée`;
+            statusTitle = 'Commande Annulée';
+            statusColor = '#4B5563'; // Gray
+            message = 'Nous vous informons que votre commande a été annulée. Si vous n\'êtes pas à l\'origine de cette demande ou si vous avez des questions, n\'hésitez pas à nous contacter.';
+            emoji = '❌';
+        } else {
+            return;
+        }
+
+        const htmlContent = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <style>
+                    body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; line-height: 1.6; color: #2d3748; margin: 0; padding: 0; background-color: #f7fafc; }
+                    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+                    .header { background: #0D0D0D; padding: 60px 20px; text-align: center; color: #ffffff; }
+                    .status-badge { display: inline-block; padding: 6px 16px; background: ${statusColor}; color: #ffffff; border-radius: 30px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+                    .content { padding: 48px; text-align: center; }
+                    .footer { background: #f7fafc; padding: 32px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #edf2f7; }
+                    h2 { margin: 0; font-size: 32px; font-weight: 900; color: #1a202c; line-height: 1.2; text-transform: uppercase; }
+                    .description { margin: 32px 0; color: #4a5568; font-size: 16px; line-height: 1.8; }
+                    .order-info { margin-top: 40px; padding: 24px; background: #f8fafc; border-radius: 20px; border: 1px solid #e2e8f0; text-align: left; }
+                    .button { display: inline-block; padding: 20px 48px; background: #0D0D0D; color: #ffffff; text-decoration: none; border-radius: 16px; font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <div class="status-badge">${statusTitle}</div>
+                        <h2>${emoji} Mise à jour de votre commande</h2>
+                    </div>
+                    <div class="content">
+                        <p class="description">${message}</p>
+                        
+                        <div class="order-info">
+                            <p style="margin: 0; color: #718096; font-size: 12px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">Référence de commande</p>
+                            <p style="margin: 4px 0 0; color: #1a202c; font-size: 18px; font-weight: 900;">${orderReference}</p>
+                        </div>
+
+                        <div style="margin-top: 48px;">
+                            <a href="${this.configService.get('FRONTEND_URL', 'http://localhost:3000')}/track/${order.invoiceReference || order.id}" class="button">Suivre ma commande</a>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <p>Merci de faire confiance à <strong>Mol Trottinette</strong>.</p>
+                        <p>© ${new Date().getFullYear()} Mol Trottinette - Marrakech</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+        `;
+
+        try {
+            const senderEmail = this.configService.get<string>('SMTP_USER');
+            await this.transporter.sendMail({
+                from: `"Mol Trottinette" <${senderEmail}>`,
+                to: order.email,
+                subject: subject,
+                html: htmlContent,
+            });
+            this.logger.log(`✅ Email de mise à jour (${status}) envoyé à ${order.email}`);
+        } catch (error) {
+            this.logger.error(`❌ Échec de l'envoi de l'email (${status}) pour la commande ${order.id}:`, error.message);
         }
     }
 }

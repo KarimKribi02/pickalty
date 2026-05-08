@@ -30,17 +30,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const pathname = usePathname();
     const { user, logout } = useAuth();
     const { settings } = useSettings();
+    const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
 
     // Initials for the avatar
     const initials = user?.fullName
         ? user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()
         : 'AD';
 
-    // Force light mode on mount/pathname change
+    // Force light mode on main content area, but sidebar will be dark
     useEffect(() => {
         document.documentElement.classList.add('light');
         document.documentElement.classList.remove('dark');
         localStorage.setItem('theme', 'light');
+    }, [pathname]);
+
+    // Close sidebar on navigation
+    useEffect(() => {
+        setIsSidebarOpen(false);
     }, [pathname]);
 
     // Filter nav items based on user role
@@ -50,69 +56,96 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     return (
         <ProtectedRoute allowedRoles={['super_admin', 'admin', 'manager']}>
-            <div className="light bg-[#F8FAFC] text-slate-900 antialiased min-h-screen" style={{ '--primary': '#BF1737' } as React.CSSProperties}>
-                <div className="flex h-screen overflow-hidden">
-                    {/* Fixed Sidebar */}
-                    <aside className="w-64 flex-shrink-0 bg-white border-r border-slate-200 flex flex-col h-full z-30">
-                        <div className="p-6 border-b border-slate-100">
-                            <Link href="/admin" className="flex items-center gap-3 group">
-                                <div className="relative shrink-0" style={{ width: 130, height: 52 }}>
+            <div className="light bg-[#F8FAFC] text-slate-900 antialiased min-h-screen" style={{ '--primary': '#99cc00' } as React.CSSProperties}>
+                {/* Mobile Header with Burger Menu */}
+                <header className="lg:hidden h-16 bg-slate-950 border-b border-white/5 flex items-center justify-between px-4 z-[40] sticky top-0">
+                    <button 
+                        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                        className="w-10 h-10 flex items-center justify-center text-white hover:text-white transition-colors"
+                    >
+                        <span className="material-symbols-outlined text-[28px] text-white font-bold">
+                            {isSidebarOpen ? 'close' : 'menu'}
+                        </span>
+                    </button>
+                    <div className="relative h-8 w-24">
+                        <img
+                            src={settings?.logoUrl || "/mol2.jpeg"}
+                            alt="Logo"
+                            className="w-full h-full object-contain"
+                        />
+                    </div>
+                    <div className="w-10" /> {/* Spacer */}
+                </header>
+
+                <div className="flex h-screen overflow-hidden relative">
+                    {/* Backdrop for mobile */}
+                    {isSidebarOpen && (
+                        <div 
+                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[45] lg:hidden animate-in fade-in duration-300"
+                            onClick={() => setIsSidebarOpen(false)}
+                        />
+                    )}
+
+                    {/* Fixed Sidebar - Now Dark */}
+                    <aside className={`fixed lg:static inset-y-0 left-0 w-72 flex-shrink-0 bg-slate-950 flex flex-col h-full z-[50] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                        <div className="p-8 border-b border-white/5">
+                            <Link href="/" className="flex items-center gap-3 group">
+                                <div className="relative shrink-0 w-32 h-12">
                                     <img
-                                        src={settings?.logoUrl || "/mol.jpeg"}
-                                        alt={settings?.storeName || "MOL Droguerie Admin"}
+                                        src={settings?.logoUrl || "/mol2.jpeg"}
+                                        alt={settings?.storeName || "MOL Admin"}
                                         className="w-full h-full object-contain"
-                                        style={{ mixBlendMode: 'multiply' }}
                                     />
                                 </div>
                             </Link>
-                            <p className="text-slate-500 text-xs font-medium mt-1 pl-1">Management Portal</p>
+                            <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.3em] mt-3 pl-1">Management Portal</p>
                         </div>
 
-                        <nav className="flex-1 px-4 space-y-1 overflow-y-auto no-scrollbar py-2">
+                        <nav className="flex-1 px-4 space-y-1 overflow-y-auto no-scrollbar py-6 custom-scrollbar">
                             {filteredNavItems.map((item) => {
                                 const isActive = pathname === item.href;
                                 return (
                                     <Link
                                         key={item.href}
                                         href={item.href}
-                                        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${isActive
-                                            ? 'bg-primary/10 text-primary'
-                                            : 'text-slate-600 hover:bg-slate-50 hover:text-primary'
+                                        className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group relative ${isActive
+                                            ? 'bg-primary text-black'
+                                            : 'text-white/40 hover:text-white hover:bg-white/5'
                                             }`}
                                     >
                                         <span className={`material-symbols-outlined text-[22px] transition-colors ${isActive ? 'fill-1' : 'group-hover:text-primary'}`}>
                                             {item.icon}
                                         </span>
-                                        <span className={`text-sm ${isActive ? 'font-bold' : 'font-medium'}`}>
+                                        <span className={`text-[13px] uppercase tracking-wider ${isActive ? 'font-black' : 'font-bold'}`}>
                                             {item.label}
                                         </span>
                                         {isActive && (
-                                            <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(191,23,55,0.4)]" />
+                                            <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-black/30" />
                                         )}
                                     </Link>
                                 );
                             })}
                         </nav>
 
-                        <div className="p-4 mt-auto border-t border-slate-100">
-                            <div className="bg-slate-50 rounded-xl p-3 flex items-center gap-3">
-                                <div className="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs uppercase">
+                        <div className="p-6 mt-auto border-t border-white/5 bg-black/20">
+                            <div className="bg-white/5 rounded-2xl p-4 flex items-center gap-4 border border-white/5">
+                                <div className="size-10 rounded-xl bg-primary flex items-center justify-center text-black font-black text-sm uppercase shadow-lg shadow-primary/20">
                                     {initials}
                                 </div>
-                                <div className="flex flex-col overflow-hidden max-w-[100px]">
-                                    <span className="text-xs font-bold text-slate-900 truncate">
+                                <div className="flex flex-col overflow-hidden">
+                                    <span className="text-[13px] font-black text-white truncate uppercase tracking-tight">
                                         {user?.fullName || 'Admin User'}
                                     </span>
-                                    <span className="text-[10px] text-slate-500 truncate lowercase">
+                                    <span className="text-[10px] text-white/30 truncate uppercase tracking-widest font-bold">
                                         {user?.role || 'manager'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={logout}
-                                    className="ml-auto text-slate-400 hover:text-red-500 transition-colors"
+                                    className="ml-auto w-10 h-10 flex items-center justify-center rounded-xl text-white/20 hover:text-red-500 hover:bg-red-500/10 transition-all"
                                     title="Se déconnecter"
                                 >
-                                    <span className="material-symbols-outlined text-[18px]">logout</span>
+                                    <span className="material-symbols-outlined text-[20px]">logout</span>
                                 </button>
                             </div>
                         </div>

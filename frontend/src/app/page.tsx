@@ -1144,7 +1144,7 @@ export default function HomePage() {
               <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-[#99cc00]">TÉMOIGNAGES</span>
               <div className="w-8 sm:w-10 h-[2px] bg-[#99cc00]" />
             </div>
-            <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tight uppercase leading-tight">
               ILS NOUS FONT <span className="text-[#99cc00]">CONFIANCE</span>
             </h2>
             <p className="text-slate-400 text-[11px] sm:text-sm font-medium tracking-wide">
@@ -1179,27 +1179,51 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="px-3 py-1 sm:px-4 sm:py-2 bg-[#99cc00]/5 rounded-full border border-[#99cc00]/10">
-                      <span className="text-[8px] sm:text-[10px] font-black text-[#99cc00] uppercase tracking-widest">{testimonials[activeTestimonial]?.tag}</span>
-                    </div>
+
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
-              {testimonials.map((user, i) => (
+            {/* Carousel Navigation */}
+            <div className="flex flex-col items-center gap-6 mt-12 sm:mt-16">
+              <div className="flex items-center gap-8 sm:gap-12">
                 <button
-                  key={i}
-                  onClick={() => setActiveTestimonial(i)}
-                  className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm transition-all duration-300 ${activeTestimonial === i
-                    ? 'bg-[#99cc00] text-black scale-110 shadow-xl shadow-[#99cc00]/20 translate-y-[-4px]'
-                    : 'bg-[#111] border border-white/10 text-slate-400 hover:border-[#99cc00]/30 hover:text-[#99cc00] hover:translate-y-[-2px]'
-                    }`}
+                  onClick={() => setActiveTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))}
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:border-[#99cc00] hover:text-[#99cc00] hover:bg-[#99cc00]/5 transition-all group active:scale-90"
+                  aria-label="Précédent"
                 >
-                  {user.initial}
+                  <ChevronLeft size={20} className="group-hover:-translate-x-0.5 transition-transform" />
                 </button>
-              ))}
+
+                <div className="relative">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#99cc00] text-black flex items-center justify-center font-black text-xl sm:text-2xl shadow-[0_0_40px_rgba(153,204,0,0.3)] animate-in fade-in zoom-in duration-500">
+                    {testimonials[activeTestimonial]?.initial}
+                  </div>
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 rounded-full bg-[#99cc00] blur-2xl opacity-20 animate-pulse" />
+                </div>
+
+                <button
+                  onClick={() => setActiveTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1))}
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:border-[#99cc00] hover:text-[#99cc00] hover:bg-[#99cc00]/5 transition-all group active:scale-90"
+                  aria-label="Suivant"
+                >
+                  <ChevronRight size={20} className="group-hover:translate-x-0.5 transition-transform" />
+                </button>
+              </div>
+
+              {/* Counter / Dots */}
+              <div className="flex items-center gap-1.5">
+                {testimonials.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-1 rounded-full transition-all duration-500 ${
+                      activeTestimonial === i ? 'w-8 bg-[#99cc00]' : 'w-2 bg-white/10'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

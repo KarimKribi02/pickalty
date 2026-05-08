@@ -44,7 +44,7 @@ export class PdfService {
             .fillColor('#444444')
             .fontSize(10)
             .text('Droguerie Maroc - Casablanca', 50, 75, { align: 'left' })
-            .text('Email: admin@drogueriemaroc.com', 50, 90, { align: 'left' })
+            .text('Email: simoibaali2004@gmail.com', 50, 90, { align: 'left' })
             .moveDown();
             
         // Horizontal Line
