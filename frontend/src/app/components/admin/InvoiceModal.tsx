@@ -75,7 +75,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
         printWindow.document.write(`
             <html>
                 <head>
-                    <title>Facture ${order?.invoiceNumber}</title>
+                    <title>Devis ${order?.invoiceNumber}</title>
                     <script src="https://cdn.tailwindcss.com"></script>
                     <style>
                         @media print {
@@ -108,7 +108,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                     <div className="flex items-center gap-2">
                         <FileText className="text-primary" size={20} />
                         <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight">
-                            Aperçu de la Facture
+                            Aperçu du Devis
                         </h3>
                     </div>
                     <div className="flex items-center gap-3">
@@ -129,11 +129,11 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                     {loading ? (
                         <div className="flex flex-col items-center justify-center h-64">
                             <Loader2 size={40} className="text-primary animate-spin mb-4" />
-                            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Chargement de la facture...</p>
+                            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Chargement du devis...</p>
                         </div>
                     ) : !order ? (
                         <div className="text-center py-12">
-                            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs text-red-500">Erreur: Facture introuvable</p>
+                            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs text-red-500">Erreur: Devis introuvable</p>
                         </div>
                     ) : (
                         <div ref={invoiceRef} className="bg-white rounded-[24px] shadow-sm border border-slate-100 p-8 sm:p-12 mx-auto max-w-[800px]">
@@ -143,7 +143,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                     <div className="mb-4">
                                         <div className="relative w-40 h-16 mb-2">
                                             <img
-                                                src={settings?.logoUrl || "/mol.jpeg"}
+                                                src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"}
                                                 alt={settings?.storeName || "MOL Trottinette"}
                                                 className="w-full h-full object-contain object-left"
                                             />
@@ -157,7 +157,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                 </div>
                                 
                                 <div className="text-left md:text-right">
-                                    <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-100 mb-2">Facture</h2>
+                                    <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-100 mb-2">Devis</h2>
                                     <div className="space-y-1">
                                         <p className="text-sm font-bold text-slate-900">N° {order.invoiceNumber}</p>
                                         <p className="text-sm font-medium text-slate-500">Date : {new Date(order.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
@@ -231,7 +231,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
 
                             <div className="mt-16 pt-8 border-t border-slate-100 text-center text-xs font-medium text-slate-400">
                                 <p className="mb-1 font-black text-primary uppercase tracking-widest">Merci pour votre confiance</p>
-                                <p>Cette facture certifie la bonne réception de votre commande.</p>
+                                <p>Ce devis certifie la bonne réception de votre commande.</p>
                                 <p className="mt-2 text-[10px] text-slate-300 italic">Généré via MolTrottinette Management</p>
                             </div>
                         </div>

@@ -156,6 +156,6 @@ export class OrdersService {
         }
 
         await this.mailService.sendInvoice(order);
-        return { success: true, message: 'Facture renvoyée avec succès.' };
+        return { success: true, message: 'Devis renvoyé avec succès.' };
     }
 }

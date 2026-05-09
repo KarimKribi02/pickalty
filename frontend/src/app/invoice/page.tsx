@@ -93,7 +93,7 @@ function InvoiceContent() {
                 <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6">
                     <FileText size={40} className="text-white/20" />
                 </div>
-                <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter text-center">Aucune facture trouvée</h1>
+                <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter text-center">Aucun devis trouvé</h1>
                 <p className="text-slate-500 mb-8 max-w-md text-center font-medium">
                     Nous n'avons trouvé aucune trace de cette commande.
                 </p>
@@ -212,7 +212,7 @@ function InvoiceContent() {
                                 <div className="mb-4">
                                     <div className="relative w-40 h-16 sm:w-48 sm:h-20 mb-2">
                                         <Image
-                                            src={settings?.logoUrl || "/mol.png"}
+                                            src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"}
                                             alt={settings?.storeName || "MOL Trottinette"}
                                             fill
                                             style={{ objectFit: 'contain', objectPosition: 'left' }}
@@ -229,7 +229,7 @@ function InvoiceContent() {
                             </div>
                             
                             <div className="w-full md:w-auto text-left md:text-right print:text-right">
-                                <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-1 sm:mb-2">Facture</h2>
+                                <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-1 sm:mb-2">Devis</h2>
                                 <div className="space-y-0.5 sm:space-y-1">
                                     <p className="text-[11px] sm:text-sm font-bold text-white print:text-slate-900">N° {order.invoiceNumber}</p>
                                     <p className="text-[10px] sm:text-sm font-medium text-slate-500">Date : {orderDate}</p>
@@ -330,7 +330,7 @@ function InvoiceContent() {
                         {/* Footer Notes */}
                         <div className="mt-16 pt-8 border-t border-white/5 print:border-slate-100 text-center text-xs font-medium text-slate-500">
                             <p className="mb-1 font-bold text-[#99cc00] uppercase tracking-widest">Merci pour votre confiance</p>
-                            <p>Cette facture certifie la bonne réception de votre commande.</p>
+                            <p>Ce devis certifie la bonne réception de votre commande.</p>
                             <p className="mt-2 text-[10px] text-slate-600">Généré le {new Date().toLocaleString('fr-FR')}</p>
                         </div>
                     </div>

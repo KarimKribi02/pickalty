@@ -97,7 +97,7 @@ export default function TrackOrderPage() {
                         Suivi de <span className="text-[#99cc00]">Commande</span>
                     </h1>
                     <p className="text-slate-400 max-w-xl mx-auto font-medium italic">
-                        Entrez votre référence de facture pour connaître l'état d'avancement de votre livraison en temps réel.
+                        Entrez votre référence de devis pour connaître l'état d'avancement de votre livraison en temps réel.
                     </p>
                 </div>
 

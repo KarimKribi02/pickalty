@@ -20,6 +20,9 @@ export class Setting {
   @Column({ nullable: true })
   logoUrl: string;
 
+  @Column({ nullable: true })
+  logoDarkUrl: string;
+
   @Column({ type: 'text', nullable: true })
   workingHours: string;
 

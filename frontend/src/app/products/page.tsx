@@ -83,6 +83,8 @@ function ProductListingContent() {
   const initialSearch = searchParams.get('search') || '';
   const initialCategoryId = searchParams.get('categoryId') ? Number(searchParams.get('categoryId')) : null;
   const initialBrandId = searchParams.get('brandId') ? Number(searchParams.get('brandId')) : null;
+  const initialOnSale = searchParams.get('onSale') === 'true';
+  const initialSort = searchParams.get('sort') || 'newest';
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { toggleCompare, isInCompare } = useCompare();
   const { addToCart } = useCart();
@@ -104,13 +106,13 @@ function ProductListingContent() {
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   const [categoryId, setCategoryId] = useState<number | null>(initialCategoryId);
   const [brandId, setBrandId] = useState<number | null>(initialBrandId);
-  const [sort, setSort] = useState('newest');
+  const [sort, setSort] = useState(initialSort);
 
   // Advanced Filters
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [inStock, setInStock] = useState(false);
-  const [onSale, setOnSale] = useState(false);
+  const [onSale, setOnSale] = useState(initialOnSale);
   const [ecoFriendly, setEcoFriendly] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -128,10 +130,14 @@ function ProductListingContent() {
     const urlSearch = searchParams.get('search') || '';
     const urlCategory = searchParams.get('categoryId') ? Number(searchParams.get('categoryId')) : null;
     const urlBrand = searchParams.get('brandId') ? Number(searchParams.get('brandId')) : null;
+    const urlOnSale = searchParams.get('onSale') === 'true';
+    const urlSort = searchParams.get('sort') || 'newest';
 
     if (urlSearch !== search) setSearch(urlSearch);
     if (urlCategory !== categoryId) setCategoryId(urlCategory);
     if (urlBrand !== brandId) setBrandId(urlBrand);
+    if (urlOnSale !== onSale) setOnSale(urlOnSale);
+    if (urlSort !== sort) setSort(urlSort);
   }, [searchParams]);
 
   // Reset page when filters change
@@ -322,9 +328,9 @@ function ProductListingContent() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className={`
-            fixed inset-0 z-[150] bg-[#070707] transition-transform duration-300 xl:relative xl:z-0 xl:translate-x-0 xl:w-[260px] xl:shrink-0 xl:block xl:sticky xl:top-[120px] xl:h-fit
+            fixed inset-0 z-[150] bg-[#070707] transition-transform duration-300 xl:relative xl:z-0 xl:translate-x-0 xl:w-[280px] xl:shrink-0 xl:block xl:sticky xl:top-[120px] xl:h-[calc(100vh-140px)]
             ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'}
-            overflow-y-auto xl:overflow-visible custom-scrollbar
+            overflow-y-auto custom-scrollbar xl:pr-4
           `}>
             {/* Mobile Sidebar Header */}
             <div className="xl:hidden flex items-center justify-between p-5 border-b border-white/5 bg-[#99cc00] text-black">
@@ -346,22 +352,34 @@ function ProductListingContent() {
                     <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
-                <div className="max-h-[400px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setCategoryId(null)}
-                      className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${categoryId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
-                    >
-                      <span className={`material-symbols-outlined text-[18px] ${categoryId === null ? 'text-[#99cc00]' : 'text-white/20'}`}>grid_view</span> Tous les produits
-                    </button>
-                    {categoryTree.map(cat => (
-                      <CategoryTreeItem
-                        key={cat.id}
-                        category={cat}
-                        selectedId={categoryId}
-                        onSelect={setCategoryId}
-                      />
-                    ))}
+                <div className="relative group/scroll">
+                  {/* Top Arrow Indicator */}
+                  <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
+                  </div>
+                  
+                  <div className="max-h-[400px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
+                    <div className="space-y-1">
+                      <button
+                        onClick={() => setCategoryId(null)}
+                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${categoryId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
+                      >
+                        <span className={`material-symbols-outlined text-[18px] ${categoryId === null ? 'text-[#99cc00]' : 'text-white/20'}`}>grid_view</span> Tous les produits
+                      </button>
+                      {categoryTree.map(cat => (
+                        <CategoryTreeItem
+                          key={cat.id}
+                          category={cat}
+                          selectedId={categoryId}
+                          onSelect={setCategoryId}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bottom Arrow Indicator */}
+                  <div className="absolute -bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="text-[#99cc00]" />
                   </div>
                 </div>
               </div>
@@ -374,23 +392,35 @@ function ProductListingContent() {
                     <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
                   </div>
                 </div>
-                <div className="h-[200px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setBrandId(null)}
-                      className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
-                    >
-                      Toutes les marques
-                    </button>
-                    {brands.map(brand => (
+                <div className="relative group/scroll">
+                  {/* Top Arrow Indicator */}
+                  <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
+                  </div>
+
+                  <div className="h-[200px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
+                    <div className="space-y-1">
                       <button
-                        key={brand.id}
-                        onClick={() => setBrandId(brand.id)}
-                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === brand.id ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
+                        onClick={() => setBrandId(null)}
+                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
                       >
-                        {brand.name}
+                        Toutes les marques
                       </button>
-                    ))}
+                      {brands.map(brand => (
+                        <button
+                          key={brand.id}
+                          onClick={() => setBrandId(brand.id)}
+                          className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === brand.id ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
+                        >
+                          {brand.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bottom Arrow Indicator */}
+                  <div className="absolute -bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="text-[#99cc00]" />
                   </div>
                 </div>
               </div>
@@ -404,67 +434,81 @@ function ProductListingContent() {
                   </div>
                 </div>
 
-                <div className="px-1">
-                  <h4 className="text-[17px] font-bold text-white mb-5 font-display">Prix</h4>
+                <div className="relative group/scroll">
+                  {/* Top Arrow Indicator */}
+                  <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
+                  </div>
 
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="relative flex-1">
-                      <input
-                        type="text"
-                        value={minPrice?.toLocaleString() || '0'}
-                        onChange={(e) => setMinPrice(Number(e.target.value.replace(/\D/g, '')))}
-                        className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
-                      />
-                    </div>
-                    <span className="text-white/20 font-black">—</span>
-                    <div className="relative flex-1">
-                      <input
-                        type="text"
-                        value={maxPrice?.toLocaleString() || '1000'}
-                        onChange={(e) => setMaxPrice(Number(e.target.value.replace(/\D/g, '')))}
-                        className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
-                      />
+                  <div className="max-h-[300px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar py-2">
+                    <div className="px-1">
+                      <h4 className="text-[17px] font-bold text-white mb-5 font-display">Prix</h4>
+
+                      <div className="flex items-center gap-3 mb-8">
+                        <div className="relative flex-1">
+                          <input
+                            type="text"
+                            value={minPrice?.toLocaleString() || '0'}
+                            onChange={(e) => setMinPrice(Number(e.target.value.replace(/\D/g, '')))}
+                            className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
+                          />
+                        </div>
+                        <span className="text-white/20 font-black">—</span>
+                        <div className="relative flex-1">
+                          <input
+                            type="text"
+                            value={maxPrice?.toLocaleString() || '1000'}
+                            onChange={(e) => setMaxPrice(Number(e.target.value.replace(/\D/g, '')))}
+                            className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="relative h-1 w-full bg-white/5 rounded-full mb-4">
+                        <div
+                          className="absolute h-full bg-[#99cc00] rounded-full"
+                          style={{
+                            left: `${((minPrice || 0) / 1000) * 100}%`,
+                            right: `${100 - (((maxPrice || 1000) / 1000) * 100)}%`
+                          }}
+                        ></div>
+
+                        {/* Min Slider */}
+                        <input
+                          type="range"
+                          min="0"
+                          max="1000"
+                          value={minPrice || 0}
+                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), (maxPrice || 1000)))}
+                          className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
+                        />
+
+                        {/* Max Slider */}
+                        <input
+                          type="range"
+                          min="0"
+                          max="1000"
+                          value={maxPrice || 1000}
+                          onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), (minPrice || 0)))}
+                          className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
+                        />
+
+                        {/* Visual Thumbs */}
+                        <div
+                          className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
+                          style={{ left: `${((minPrice || 0) / 1000) * 100}%` }}
+                        ></div>
+                        <div
+                          className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
+                          style={{ left: `${((maxPrice || 1000) / 1000) * 100}%` }}
+                        ></div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="relative h-1 w-full bg-white/5 rounded-full">
-                    <div
-                      className="absolute h-full bg-[#99cc00] rounded-full"
-                      style={{
-                        left: `${((minPrice || 0) / 1000) * 100}%`,
-                        right: `${100 - (((maxPrice || 1000) / 1000) * 100)}%`
-                      }}
-                    ></div>
-
-                    {/* Min Slider */}
-                    <input
-                      type="range"
-                      min="0"
-                      max="1000"
-                      value={minPrice || 0}
-                      onChange={(e) => setMinPrice(Math.min(Number(e.target.value), (maxPrice || 1000)))}
-                      className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
-                    />
-
-                    {/* Max Slider */}
-                    <input
-                      type="range"
-                      min="0"
-                      max="1000"
-                      value={maxPrice || 1000}
-                      onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), (minPrice || 0)))}
-                      className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
-                    />
-
-                    {/* Visual Thumbs */}
-                    <div
-                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
-                      style={{ left: `${((minPrice || 0) / 1000) * 100}%` }}
-                    ></div>
-                    <div
-                      className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
-                      style={{ left: `${((maxPrice || 1000) / 1000) * 100}%` }}
-                    ></div>
+                  {/* Bottom Arrow Indicator */}
+                  <div className="absolute -bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="text-[#99cc00]" />
                   </div>
                 </div>
               </div>
@@ -472,30 +516,44 @@ function ProductListingContent() {
               {/* Availability */}
               <div>
                 <h3 className="text-[12px] font-black uppercase tracking-widest text-white/40 mb-5">Disponibilité</h3>
-                <div className="space-y-4">
-                  <label className="flex items-center gap-3 cursor-pointer group">
-                    <input type="checkbox" className="hidden" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${inStock ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
-                      {inStock && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
-                    </div>
-                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${inStock ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Stock</span>
-                  </label>
+                <div className="relative group/scroll">
+                  {/* Top Arrow Indicator */}
+                  <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
+                  </div>
 
-                  <label className="flex items-center gap-3 cursor-pointer group">
-                    <input type="checkbox" className="hidden" checked={onSale} onChange={(e) => setOnSale(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${onSale ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
-                      {onSale && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
-                    </div>
-                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Promotion</span>
-                  </label>
+                  <div className="max-h-[150px] overflow-y-auto pr-2 custom-scrollbar py-1">
+                    <div className="space-y-4">
+                      <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" className="hidden" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
+                        <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${inStock ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                          {inStock && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
+                        </div>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${inStock ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Stock</span>
+                      </label>
 
-                  <label className="flex items-center gap-3 cursor-pointer group">
-                    <input type="checkbox" className="hidden" checked={ecoFriendly} onChange={(e) => setEcoFriendly(e.target.checked)} />
-                    <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
-                      {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
+                      <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" className="hidden" checked={onSale} onChange={(e) => setOnSale(e.target.checked)} />
+                        <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${onSale ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                          {onSale && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
+                        </div>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Promotion</span>
+                      </label>
+
+                      <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" className="hidden" checked={ecoFriendly} onChange={(e) => setEcoFriendly(e.target.checked)} />
+                        <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
+                          {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
+                        </div>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>MOL Exclusive</span>
+                      </label>
                     </div>
-                    <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>MOL Exclusive</span>
-                  </label>
+                  </div>
+
+                  {/* Bottom Arrow Indicator */}
+                  <div className="absolute -bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="text-[#99cc00]" />
+                  </div>
                 </div>
               </div>
 
@@ -508,34 +566,48 @@ function ProductListingContent() {
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  {latestProducts.map(product => {
-                    const price = Number(product.price);
-                    const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
-                    return (
-                      <a key={product.id} href={`/products/${product.id}`} className="flex gap-4 group">
-                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#111] p-1 transition-all group-hover:border-[#99cc00]/20 group-hover:shadow-md">
-                          {product.imageUrl ? (
-                            <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center text-slate-300">
-                              <span className="material-symbols-outlined text-[32px]">image</span>
+                <div className="relative group/scroll">
+                  {/* Top Arrow Indicator */}
+                  <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
+                  </div>
+
+                  <div className="max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div className="space-y-6">
+                      {latestProducts.map(product => {
+                        const price = Number(product.price);
+                        const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
+                        return (
+                          <a key={product.id} href={`/products/${product.id}`} className="flex gap-4 group">
+                            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#111] p-1 transition-all group-hover:border-[#99cc00]/20 group-hover:shadow-md">
+                              {product.imageUrl ? (
+                                <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
+                              ) : (
+                                <div className="flex h-full w-full items-center justify-center text-slate-300">
+                                  <span className="material-symbols-outlined text-[32px]">image</span>
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                        <div className="flex flex-col justify-center min-w-0">
-                          <h4 className="text-[14px] font-bold text-white leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-[#99cc00]">{product.name}</h4>
-                          <ProductRating productId={product.id} className="mb-1" starSize={14} textSize="text-[11px]" />
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[14px] font-black text-[#99cc00]">{price.toFixed(2).replace('.', ',')} MAD</span>
-                            {oldPrice && oldPrice > price && (
-                              <span className="text-[12px] font-medium text-slate-500 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
-                            )}
-                          </div>
-                        </div>
-                      </a>
-                    );
-                  })}
+                            <div className="flex flex-col justify-center min-w-0">
+                              <h4 className="text-[14px] font-bold text-white leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-[#99cc00]">{product.name}</h4>
+                              <ProductRating productId={product.id} className="mb-1" starSize={14} textSize="text-[11px]" />
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[14px] font-black text-[#99cc00]">{price.toFixed(2).replace('.', ',')} MAD</span>
+                                {oldPrice && oldPrice > price && (
+                                  <span className="text-[12px] font-medium text-slate-500 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
+                                )}
+                              </div>
+                            </div>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Bottom Arrow Indicator */}
+                  <div className="absolute -bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
+                    <ChevronDown size={14} className="text-[#99cc00]" />
+                  </div>
                 </div>
               </div>
 

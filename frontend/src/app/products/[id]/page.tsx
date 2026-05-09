@@ -142,32 +142,34 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
 
                 {/* ═══════ BREADCRUMB ═══════ */}
-                <nav className="flex items-center gap-1.5 text-[13px] text-slate-400 py-4 border-b border-white/5 mb-8 flex-wrap">
-                    <Link href="/" className="hover:text-[#99cc00] transition-colors">Accueil</Link>
+                <nav className="flex items-center gap-1.5 text-[12px] sm:text-[13px] text-slate-400 py-4 border-b border-white/5 mb-6 sm:mb-8 flex-wrap">
+                    <Link href="/" className="hover:text-[#99cc00] transition-colors shrink-0">Accueil</Link>
                     {product.category && (
                         <>
-                            <ChevronRight className="w-3.5 h-3.5 text-white/20" />
+                            <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/20 shrink-0" />
                             <Link
                                 href={`/products?categoryId=${product.categoryId}`}
-                                className="hover:text-[#99cc00] transition-colors"
+                                className="hover:text-[#99cc00] transition-colors truncate max-w-[120px] sm:max-w-none"
                             >
                                 {product.category.name}
                             </Link>
                         </>
                     )}
-                    <ChevronRight className="w-3.5 h-3.5 text-white/20" />
-                    <span className="text-white font-medium">{product.name}</span>
+                    <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/20 shrink-0" />
+                    <span className="text-white font-medium truncate max-w-[150px] sm:max-w-none">{product.name}</span>
                 </nav>
 
                 {/* ═══════ PRODUCT MAIN SECTION ═══════ */}
-                <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 mb-12">
+                <div className="flex flex-col md:flex-row gap-8 md:gap-10 lg:gap-12 mb-12">
 
                     {/* ── LEFT: Product Image & Gallery ── */}
-                    <div className="w-full lg:w-[450px] flex-shrink-0 z-20">
-                        <div className="border border-white/5 rounded-2xl relative bg-[#111] shadow-sm hover:shadow-md transition-shadow">
-                            <div className="aspect-square flex items-center justify-center p-6 relative">
+                    <div className="w-full md:w-[380px] lg:w-[450px] flex-shrink-0 z-20">
+                        <div className="border border-white/5 rounded-2xl relative bg-[#111] shadow-sm hover:shadow-md transition-shadow overflow-visible">
+                            <div className="aspect-square flex items-center justify-center p-4 sm:p-6 relative">
                                 {activeImage ? (
-                                    <ProductImageZoom src={activeImage} alt={product.name} />
+                                    <div className="w-full h-full flex items-center justify-center">
+                                        <ProductImageZoom src={activeImage} alt={product.name} />
+                                    </div>
                                 ) : (
                                     <div className="text-white/20 flex flex-col items-center gap-4">
                                         <MessageCircleWarning size={64} strokeWidth={1} />
@@ -379,9 +381,9 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 className="w-full h-[54px] bg-white/5 border border-white/10 text-white rounded-[20px] hover:bg-white/10 transition-all flex items-center justify-center relative overflow-hidden group shadow-xl"
                             >
                                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                                <div className="flex items-center gap-3 z-10 px-4">
+                                <div className="flex items-center justify-center gap-3 z-10 w-full px-4">
                                     <MessageCircle size={22} className="text-[#25D366] group-hover:scale-110 transition-transform shrink-0" />
-                                    <span className="text-[clamp(10px,3.2vw,13px)] font-black uppercase tracking-wider truncate">
+                                    <span className="text-[clamp(11px,3.2vw,13px)] font-black uppercase tracking-wider truncate">
                                         Commander via WhatsApp
                                     </span>
                                 </div>
@@ -453,8 +455,8 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                     </div>
 
                     {/* ── RIGHT: Trust Badges Sidebar ── */}
-                    <div className="w-full lg:w-[240px] flex-shrink-0 lg:sticky lg:top-24 self-start">
-                        <div className="grid grid-cols-2 lg:grid-cols-1 gap-px bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+                    <div className="w-full md:w-[200px] lg:w-[240px] flex-shrink-0 md:sticky md:top-24 self-start">
+                        <div className="grid grid-cols-2 md:grid-cols-1 gap-px bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
                             {[
                                 { icon: <ShieldCheck className="w-5 h-5" />, title: 'QUALITÉ GARANTIE',        desc: 'Qualité professionnelle' },
                                 { icon: <Truck className="w-5 h-5" />,        title: 'LIVRAISON SOIGNÉE',        desc: 'Partout au Maroc' },
@@ -465,7 +467,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                 <div
                                     key={i}
                                     className={`flex items-start gap-3 p-3 sm:p-4 bg-[#0d0d0d] ${
-                                        i === 4 ? 'col-span-2 lg:col-span-1' : ''
+                                        i === 4 ? 'col-span-2 md:col-span-1' : ''
                                     }`}
                                 >
                                     <div className="text-[#99cc00] flex-shrink-0 mt-0.5">{badge.icon}</div>

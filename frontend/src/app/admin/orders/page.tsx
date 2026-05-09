@@ -134,7 +134,7 @@ export default function AdminOrdersPage() {
       await api.updateOrderStatus(orderId, newStatus, email);
 
       if (newStatus === 'confirmed') {
-        showToast('Commande confirmée ! La facture a été envoyée par email au client.', 'success');
+        showToast('Commande confirmée ! Le devis a été envoyé par email au client.', 'success');
       }
       loadData();
     } catch (err: any) {
@@ -148,7 +148,7 @@ export default function AdminOrdersPage() {
     try {
       setActionLoading(orderId);
       await api.resendInvoice(orderId);
-      showToast('Facture renvoyée avec succès !', 'success');
+      showToast('Devis renvoyé avec succès !', 'success');
     } catch (err: any) {
       showToast(`Erreur: ${err.message}`, 'error');
     } finally {
@@ -350,7 +350,7 @@ export default function AdminOrdersPage() {
                                     <FileText size={18} />
                                   </div>
                                   <div>
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Référence Facture</p>
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Référence Devis</p>
                                     <p className="text-xs font-bold text-slate-900">{order.invoiceReference || 'N/A'}</p>
                                   </div>
                                 </div>
@@ -362,7 +362,7 @@ export default function AdminOrdersPage() {
                                       setIsInvoiceModalOpen(true);
                                     }}
                                     className="p-2 text-slate-400 hover:text-primary transition-all flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest border border-slate-100 rounded-lg"
-                                    title="Ouvrir la facture"
+                                    title="Ouvrir le devis"
                                   >
                                     <Eye size={16} /> Aperçu
                                   </button>
@@ -371,7 +371,7 @@ export default function AdminOrdersPage() {
                                       onClick={() => handleResendInvoice(order.id)}
                                       disabled={actionLoading === order.id}
                                       className="p-2 text-slate-400 hover:text-blue-600 transition-all flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest border border-slate-100 rounded-lg"
-                                      title="Renvoyer la facture par email"
+                                      title="Renvoyer le devis par email"
                                     >
                                       <RefreshCw size={16} className={actionLoading === order.id ? 'animate-spin' : ''} /> Renvoyer
                                     </button>
@@ -386,7 +386,7 @@ export default function AdminOrdersPage() {
                                     onClick={() => handleUpdateStatus(order.id, 'confirmed')}
                                     className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-blue-100 flex flex-col items-center leading-tight"
                                   >
-                                    <span>Confirmer & Envoyer Facture</span>
+                                    <span>Confirmer & Envoyer Devis</span>
                                   </button>
                                 )}
                                 {order.status === 'confirmed' && (

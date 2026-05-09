@@ -91,12 +91,12 @@ export default function AdminMessagesPage() {
     return (
         <div className="flex-1 flex flex-col h-full bg-slate-50 overflow-hidden">
             <header className="flex-shrink-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-20">
-                <div>
-                    <h1 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                        <span className="material-symbols-outlined text-primary text-[28px]">mail</span>
+                <div className="flex-1">
+                    <h1 className="text-xl md:text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
+                        <span className="material-symbols-outlined text-primary text-[24px] md:text-[28px]">mail</span>
                         Messages Clients
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1 font-medium">
+                    <p className="text-[11px] md:text-sm text-slate-500 mt-1 font-medium">
                         Consultez et répondez aux messages du formulaire de contact.
                     </p>
                 </div>
@@ -122,9 +122,9 @@ export default function AdminMessagesPage() {
                 </div>
             </header>
 
-            <div className="flex-1 flex overflow-hidden">
+            <div className="flex-1 flex overflow-hidden relative">
                 {/* List View */}
-                <div className="w-1/3 border-r border-slate-200 bg-white overflow-y-auto no-scrollbar">
+                <div className={`w-full md:w-1/3 border-r border-slate-200 bg-white overflow-y-auto no-scrollbar transition-all duration-300 ${selectedMessage ? 'hidden md:block' : 'block'}`}>
                     {filteredMessages.length > 0 ? (
                         <div className="divide-y divide-slate-100">
                             {filteredMessages.map((msg) => (
@@ -168,40 +168,49 @@ export default function AdminMessagesPage() {
                 </div>
 
                 {/* Detail View */}
-                <div className="flex-1 bg-slate-50 overflow-y-auto no-scrollbar p-8">
+                <div className={`flex-1 bg-slate-50 overflow-y-auto no-scrollbar p-4 md:p-8 transition-all duration-300 ${selectedMessage ? 'block' : 'hidden md:block'}`}>
                     {selectedMessage ? (
                         <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200">
-                                <div className="flex justify-between items-start mb-8 pb-6 border-b border-slate-100">
-                                    <div>
-                                        <h2 className="text-xl font-black text-slate-800 uppercase tracking-tight mb-1">{selectedMessage.subject}</h2>
+                            {/* Back Button for mobile */}
+                            <button 
+                                onClick={() => setSelectedMessage(null)}
+                                className="md:hidden flex items-center gap-2 text-slate-500 font-bold text-sm mb-4"
+                            >
+                                <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+                                Retour à la liste
+                            </button>
+
+                            <div className="bg-white rounded-2xl md:rounded-[2rem] p-5 md:p-8 shadow-sm border border-slate-200">
+                                <div className="flex flex-col md:flex-row justify-between items-start mb-6 md:mb-8 pb-6 border-b border-slate-100 gap-4">
+                                    <div className="w-full md:w-auto">
+                                        <h2 className="text-lg md:text-xl font-black text-slate-800 uppercase tracking-tight mb-2 md:mb-1">{selectedMessage.subject}</h2>
                                         <div className="flex items-center gap-3">
                                             <span className="text-sm font-bold text-primary">{selectedMessage.name}</span>
-                                            <span className="text-slate-300">•</span>
-                                            <a href={`mailto:${selectedMessage.email}`} className="text-sm font-medium text-slate-500 hover:text-primary underline">
+                                            <span className="hidden md:inline text-slate-300">•</span>
+                                            <a href={`mailto:${selectedMessage.email}`} className="text-xs md:text-sm font-medium text-slate-500 hover:text-primary underline break-all">
                                                 {selectedMessage.email}
                                             </a>
                                         </div>
                                     </div>
-                                    <div className="text-right">
-                                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Reçu le</p>
-                                        <p className="text-sm font-black text-slate-700">
+                                    <div className="text-left md:text-right w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-slate-50">
+                                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Reçu le</p>
+                                        <p className="text-xs md:text-sm font-black text-slate-700">
                                             {formatDate(selectedMessage.createdAt, { day: '2-digit', month: 'long', year: 'numeric' })}
                                         </p>
-                                        <p className="text-xs text-slate-400 font-medium mt-0.5">
+                                        <p className="text-[11px] text-slate-400 font-medium mt-0.5">
                                             à {formatDate(selectedMessage.createdAt, { hour: '2-digit', minute: '2-digit' })}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div className="bg-slate-50 rounded-2xl p-6 mb-8">
-                                    <p className="text-slate-700 leading-relaxed whitespace-pre-wrap italic">
+                                <div className="bg-slate-50 rounded-xl md:rounded-2xl p-4 md:p-6 mb-8">
+                                    <p className="text-sm md:text-base text-slate-700 leading-relaxed whitespace-pre-wrap italic">
                                         "{selectedMessage.message}"
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400">Notes Internes / Actions</label>
+                                    <label className="block text-[10px] md:text-[11px] font-black uppercase tracking-widest text-slate-400">Notes Internes / Actions</label>
                                     <textarea 
                                         value={adminNote}
                                         onChange={(e) => setAdminNote(e.target.value)}
@@ -210,24 +219,24 @@ export default function AdminMessagesPage() {
                                         className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
                                     ></textarea>
                                     
-                                    <div className="flex flex-wrap gap-3">
+                                    <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                                         <button 
                                             onClick={() => handleUpdateStatus(selectedMessage.id, 'replied')}
-                                            className="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-primary/20"
+                                            className="bg-primary hover:bg-primary/90 text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20 w-full sm:w-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">reply</span>
                                             Marquer comme Répondu
                                         </button>
                                         <button 
                                             onClick={() => handleUpdateStatus(selectedMessage.id, 'archived')}
-                                            className="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all"
+                                            className="bg-slate-800 hover:bg-slate-900 text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">archive</span>
                                             Archiver
                                         </button>
                                         <button 
                                             onClick={() => handleDelete(selectedMessage.id)}
-                                            className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all ml-auto"
+                                            className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:ml-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">delete</span>
                                             Supprimer
@@ -237,11 +246,11 @@ export default function AdminMessagesPage() {
                             </div>
 
                             {/* Help box */}
-                            <div className="bg-primary/5 border border-primary/10 rounded-2xl p-6 flex gap-4 items-start">
+                            <div className="bg-primary/5 border border-primary/10 rounded-2xl p-5 md:p-6 flex gap-4 items-start">
                                 <span className="material-symbols-outlined text-primary">info</span>
                                 <div>
                                     <h4 className="font-bold text-slate-800 text-sm mb-1">Conseil de réponse</h4>
-                                    <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                                    <p className="text-[11px] md:text-xs text-slate-500 leading-relaxed font-medium">
                                         Vous pouvez cliquer sur l'email du client pour ouvrir votre logiciel de messagerie par défaut. N'oubliez pas de marquer le message comme "Répondu" une fois votre mail envoyé.
                                     </p>
                                 </div>

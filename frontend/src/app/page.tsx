@@ -133,42 +133,58 @@ export default function HomePage() {
     return Math.ceil(scrollWidth / clientWidth);
   };
 
-  // Initial Fetch: Categories and first set of products
-  useEffect(() => {
-    api.getCategories(true).then(res => {
-      const active = res.filter(c => c.isActive);
-      setCategories(active);
+    // Initial Fetch: Categories and first set of products
+    useEffect(() => {
+        api.getCategories(true).then(res => {
+            const active = res.filter(c => c.isActive);
+            setCategories(active);
 
-      if (active.length > 0) {
-        // Prioritize starting with one of the 6 main categories
-        const prioritized = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux de Construction'];
-        // Explicitly look for 'Peinture' first to ensure it's the default
-        const peinture = active.find(c => c.name === 'Peinture');
-        const firstWithProducts = peinture || active.find(c => prioritized.includes(c.name)) || active[0];
-        setActiveCategoryId(firstWithProducts.id);
-      }
-    }).catch(console.error);
+            if (active.length > 0) {
+                const prioritized = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux de Construction'];
+                const peinture = active.find(c => c.name === 'Peinture');
+                const firstWithProducts = peinture || active.find(c => prioritized.includes(c.name)) || active[0];
+                setActiveCategoryId(firstWithProducts.id);
+            }
+        }).catch(console.error);
 
-    api.getProducts({ limit: 18, active: true }).then(res => setFeaturedProducts(res.data)).catch(console.error);
+        api.getProducts({ limit: 18, active: true }).then(res => setFeaturedProducts(res.data)).catch(console.error);
 
-    api.getBrands().then(res => setBrands(res.filter(b => b.isActive))).catch(console.error);
+        api.getBrands().then(res => setBrands(res.filter(b => b.isActive))).catch(console.error);
 
-    // Fetch products for hero (e.g., top rated or on sale)
-    api.getProducts({ isFeatured: true, active: true }).then(res => {
-      const slides = res.data.map((p) => ({
-        id: p.id,
-        image: p.imageUrl || '/placeholder-product.png',
-        name: p.name,
-        price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
-        badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE'
-      }));
-      setHeroSlides(slides);
-      setIsLoadingHero(false);
-    }).catch(err => {
-      console.error(err);
-      setIsLoadingHero(false);
-    });
-  }, []);
+        // Fetch products for hero (e.g., top rated or on sale)
+        api.getProducts({ isFeatured: true, active: true }).then(res => {
+            const slides = res.data.map((p) => {
+                const findTagValue = (prefix: string) => {
+                    const tag = p.tags?.find(t => t.toLowerCase().startsWith(prefix.toLowerCase()));
+                    return tag ? tag.split(':')[1]?.trim() : null;
+                };
+
+                return {
+                    id: p.id,
+                    image: p.imageUrl || '/placeholder-product.png',
+                    name: p.name,
+                    price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
+                    brandName: p.brand?.name || 'MOL',
+                    categoryName: p.category?.name || 'Trottinette',
+                    sku: p.sku || 'N/A',
+                    badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE',
+                    stats: {
+                        performance: findTagValue('Performance') || 'PREMIUM',
+                        vitesse: findTagValue('Vitesse') || '80 KM/H',
+                        garantie: findTagValue('Garantie') || '2 ANS',
+                        service: findTagValue('Service') || 'SAV 24/7',
+                        autonomie: findTagValue('Autonomie') || '60 KM',
+                        puissance: findTagValue('Puissance') || '1000W'
+                    }
+                };
+            });
+            setHeroSlides(slides);
+            setIsLoadingHero(false);
+        }).catch(err => {
+            console.error(err);
+            setIsLoadingHero(false);
+        });
+    }, []);
 
   // Fetch featured products based on tab and page
   useEffect(() => {
@@ -341,22 +357,16 @@ export default function HomePage() {
       <section className="relative min-h-[85vh] lg:min-h-[95vh] flex items-center pt-12 lg:pt-20 overflow-hidden">
         {/* Background Image Layer */}
         <div className="absolute inset-0 z-0">
-          {/* Desktop Background */}
+          {/* Main Background - Optimized for all screens */}
           <img
-            src="/hero-trottinette-v2.png"
-            alt="MOL Trottinette Showroom Desktop"
-            className="hidden lg:block w-full h-full object-cover animate-[slow-zoom_20s_infinite_alternate]"
-          />
-          {/* Mobile Futuristic Background */}
-          <img
-            src="/hero mobile.png"
-            alt="MOL Trottinette Spotlight Mobile"
-            className="block lg:hidden w-full h-full object-cover"
+            src="/hero-bg.png"
+            alt="MOL Trottinette Hero Background"
+            className="w-full h-full object-cover animate-[slow-zoom_20s_infinite_alternate] object-center md:object-[center_35%] lg:object-center"
           />
 
-          {/* Desktop-only Overlays */}
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/60 via-[#070707]/20 to-transparent z-[2]" />
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-60 z-[2]" />
+          {/* Responsive Overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/70 lg:via-[#070707]/60 lg:via-[#070707]/20 to-transparent z-[2] hidden lg:block" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-80 lg:opacity-60 z-[2]" />
         </div>
 
         {/* Technical Lined Grid Overlay - Desktop only to keep mobile clean */}
@@ -442,7 +452,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex-1 relative group w-full">
-              <div className="relative z-10 w-full max-w-[380px] aspect-square mx-auto floating">
+              <div className="relative z-10 w-full max-w-[480px] lg:max-w-[550px] aspect-square mx-auto floating">
                 <div className="absolute top-1/2 left-1/2 w-[140%] aspect-square rounded-full border-2 border-[#99cc00]/[0.08] pulse-scale" />
                 <div className="absolute top-1/2 left-1/2 w-[120%] aspect-square rounded-full border-2 border-[#99cc00]/[0.12] pulse-scale-reverse" />
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] aspect-square rounded-full bg-[#99cc00]/[0.06] blur-[80px]" />
@@ -483,20 +493,93 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ─── MOBILE CONTENT LAYOUT (FUTURISTIC SPOTLIGHT) ─── */}
-        <div className="lg:hidden w-full h-full relative z-10 flex flex-col justify-between items-center px-6 pt-16 pb-12">
-          {/* Top Tagline - Floating in the upper area */}
+        {/* ─── MOBILE & TABLET CONTENT LAYOUT (FUTURISTIC SPOTLIGHT) ─── */}
+        <div className="lg:hidden w-full h-full relative z-10 flex flex-col justify-start items-center px-6 pt-12 md:pt-16 pb-12">
+          
+          {/* MOBILE & TABLET: Side Visual Elements (Hidden on small mobile) */}
+          <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden">
+            {/* Left Side: Neon Line & Stats */}
+            <div className="absolute left-6 md:left-10 top-1/3 bottom-1/4 w-[1px] bg-gradient-to-b from-transparent via-[#99cc00]/50 to-transparent">
+              <div className="absolute top-1/2 -translate-y-1/2 left-4 space-y-10">
+                {/* Marque Block */}
+                <div className="relative group">
+                  <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-[#99cc00] scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] mb-1">Marque</p>
+                  <p className="text-white font-black text-lg md:text-xl uppercase tracking-tight leading-none group-hover:text-[#99cc00] transition-colors">
+                    {heroSlides[currentSlide]?.brandName}
+                  </p>
+                </div>
+                
+                {/* Catégorie Block */}
+                <div className="relative group">
+                  <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-[#99cc00] scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] mb-1">Catégorie</p>
+                  <p className="text-white/80 font-bold text-sm md:text-base uppercase leading-tight max-w-[140px] group-hover:text-white transition-colors">
+                    {heroSlides[currentSlide]?.categoryName}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: Neon Line & Badges */}
+            <div className="absolute right-6 md:right-10 top-1/3 bottom-1/4 w-[1px] bg-gradient-to-b from-transparent via-[#99cc00]/50 to-transparent">
+              <div className="absolute top-1/2 -translate-y-1/2 right-4 text-right space-y-10">
+                {/* Prix Block */}
+                <div className="relative group">
+                  <div className="absolute -right-4 top-0 bottom-0 w-[2px] bg-[#99cc00] scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] mb-1">Prix</p>
+                  <div className="flex flex-col items-end leading-none">
+                    <span className="text-white font-black text-2xl md:text-3xl tracking-tighter group-hover:text-[#99cc00] transition-colors">
+                      {heroSlides[currentSlide]?.price.split(' ')[0]}
+                    </span>
+                    <span className="text-[#99cc00] font-black text-[10px] tracking-[0.2em] mt-1">MAD</span>
+                  </div>
+                </div>
+
+                {/* Référence Block */}
+                <div className="relative group">
+                  <div className="absolute -right-4 top-0 bottom-0 w-[2px] bg-[#99cc00] scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] mb-1">Référence</p>
+                  <p className="text-white/60 font-mono text-[10px] md:text-xs uppercase tracking-widest group-hover:text-white transition-colors">
+                    {heroSlides[currentSlide]?.sku}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Subtle Glow & Smoke effects */}
+            <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-48 md:w-64 h-48 md:h-64 bg-[#99cc00]/5 blur-[80px] md:blur-[100px] rounded-full" />
+            <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-48 md:w-64 h-48 md:h-64 bg-[#99cc00]/5 blur-[80px] md:blur-[100px] rounded-full" />
+          </div>
+
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center space-y-1"
+            className="text-center space-y-4 md:space-y-6 relative z-20 mb-12 md:mb-0 md:-translate-y-12"
           >
-            <h2 className="text-[#99cc00] font-black text-[10px] uppercase tracking-[0.4em]">Future Mobility</h2>
-            <h1 className="text-white font-black text-3xl uppercase tracking-tighter">Premium Choice</h1>
+            <div className="inline-flex items-center gap-2 px-3 py-1 border border-[#99cc00]/30 rounded-full bg-[#99cc00]/5">
+              <span className="flex h-1.5 w-1.5 rounded-full bg-[#99cc00] animate-pulse" />
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#99cc00]">N°1 AU MAROC</span>
+            </div>
+            
+            <div className="space-y-1">
+              <h2 className="text-[#99cc00] font-black text-[10px] md:text-[12px] uppercase tracking-[0.4em]">Future Mobility</h2>
+              <h1 className="text-white font-black text-4xl md:text-6xl uppercase tracking-tighter leading-none">Premium Choice</h1>
+            </div>
+
+            <p className="max-w-[280px] md:max-w-[400px] mx-auto text-[12px] md:text-[14px] text-white/50 font-medium leading-relaxed">
+              La meilleure sélection de trottinettes électriques haut de gamme au Maroc. Performance et SAV garanti.
+            </p>
+
+            <div className="pt-2 hidden">
+              <Link href="/products" className="inline-block px-8 py-3 bg-[#99cc00] text-black rounded-xl font-black text-[12px] uppercase tracking-[0.15em] shadow-lg shadow-[#99cc00]/20">
+                VOIR LA BOUTIQUE
+              </Link>
+            </div>
           </motion.div>
 
           {/* Center-Bottom Stack: Product Spotlight & Info */}
-          <div className="w-full flex flex-col items-center mt-auto">
+          <div className="w-full flex flex-col items-center mt-6 md:mt-auto">
             {/* Spotlight Carousel */}
             <div className="relative w-full flex flex-col items-center justify-center">
               {/* Subtle Glow behind product wheels */}
@@ -512,18 +595,25 @@ export default function HomePage() {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="relative z-10 w-full flex flex-col items-center"
                   >
-                    {/* Grounded Product Image - Pushed down significantly to sit on the platform */}
-                    <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="block w-full translate-y-[100px] z-10">
+                    {/* Grounded Product Image - Scaled up for better presence */}
+                    <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="block w-full translate-y-[60px] z-10 scale-125 sm:scale-110">
                       <img
                         src={heroSlides[currentSlide]?.image}
                         alt={heroSlides[currentSlide]?.name}
-                        className="w-full max-w-[340px] h-auto object-contain mx-auto drop-shadow-[0_10px_40px_rgba(153,204,0,0.3)]"
+                        className="w-full max-w-[420px] sm:max-w-[500px] h-auto object-contain mx-auto drop-shadow-[0_20px_60px_rgba(153,204,0,0.4)]"
                       />
                     </Link>
 
-                    {/* Product Name - Floating lower near platform area */}
-                    <div className="relative z-20 text-center translate-y-[110px] mb-24">
-                      <p className="text-white font-black text-[11px] uppercase tracking-[0.2em] drop-shadow-lg">{heroSlides[currentSlide]?.name}</p>
+                    {/* Product Name - Floating near platform area */}
+                    <div className="relative z-20 text-center translate-y-[80px] mb-8 md:mb-12">
+                      <p className="text-[#99cc00] font-black text-[10px] md:text-[12px] uppercase tracking-[0.3em] bg-black/40 backdrop-blur-md px-4 py-1.5 md:px-6 md:py-2 rounded-full border border-white/5 inline-block">{heroSlides[currentSlide]?.name}</p>
+                    </div>
+
+                    {/* CTA Button under image (Mobile & Tablet) */}
+                    <div className="relative z-30 translate-y-[80px] md:translate-y-[90px] mb-12 md:mb-20 scale-90 md:scale-100">
+                      <Link href="/products" className="inline-block px-10 md:px-12 py-3.5 md:py-4 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-xl md:rounded-2xl font-black text-[12px] md:text-sm uppercase tracking-[0.15em] md:tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
+                        VOIR LA BOUTIQUE
+                      </Link>
                     </div>
                   </motion.div>
                 )}
@@ -921,73 +1011,87 @@ export default function HomePage() {
       {/* ─── DUAL PROMO BANNERS ─── */}
       <section className="pb-24 bg-[#070707]">
         <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
 
             {/* Card 1: Sécurité */}
-            <Link href="/products" className="group relative h-[450px] sm:h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+            <Link href="/products" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
               <div className="flex flex-col sm:flex-row h-full">
-                <div className="h-[55%] sm:h-full sm:w-[65%] relative overflow-hidden">
+                <div className="w-full sm:w-[50%] md:w-[60%] h-[220px] sm:h-full relative overflow-hidden">
                   <img
                     src="/securite card.png"
                     alt="Sécurité"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
+                  {/* Overlays */}
                   <div className="absolute inset-0 shadow-[inset_-100px_0_150px_-50px_rgba(0,0,0,0.9)] z-10 hidden sm:block" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 sm:hidden" />
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#99cc00] to-transparent opacity-60 z-20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-10 sm:hidden" />
+                  <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#99cc00] to-transparent opacity-60 z-20" />
                 </div>
-                <div className="h-[45%] sm:h-full sm:w-[35%] bg-[#111] flex flex-col items-start justify-center px-6 sm:px-8 relative z-20 border-t sm:border-t-0 sm:border-l border-white/5">
-                  <div className="hidden sm:block absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
-                  <div className="space-y-1 mb-4 sm:mb-8">
-                    <div className="flex items-center gap-2 mb-1 sm:mb-2">
-                      <ShieldCheck size={14} className="text-[#99cc00]" />
-                      <span className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.3em]">Accessoires</span>
+                <div className="flex-1 bg-[#0a0a0a] flex flex-col justify-center p-6 sm:p-8 lg:p-10 relative z-20 border-t sm:border-t-0 sm:border-l border-white/5">
+                  <div className="hidden lg:block absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
+                  
+                  {/* Title Section */}
+                  <div className="mb-6 sm:mb-8">
+                    <div className="flex items-center gap-2 mb-2">
+                      <ShieldCheck size={16} className="text-[#99cc00]" />
+                      <span className="text-[10px] min-[450px]:text-[11px] font-black text-[#99cc00] uppercase tracking-[0.3em]">Accessoires</span>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.85] uppercase italic tracking-tighter">
+                    <h3 className="text-2xl min-[450px]:text-3xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
                       SÉCURITÉ<br />
-                      <span className="text-outline text-white/10" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.15)' }}>MAXIMALE</span>
+                      <span className="text-transparent" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.2)' }}>MAXIMALE</span>
                     </h3>
                   </div>
-                  <p className="text-[10px] sm:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-4 sm:mb-8">
-                    Casques & Cadenas
-                  </p>
-                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-[#99cc00] uppercase tracking-[0.25em] border-b-2 border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
-                    VOIR LA SÉLECTION <ChevronRight size={14} />
+
+                  {/* Info + Button Line */}
+                  <div className="flex flex-col min-[450px]:flex-row min-[450px]:items-center justify-between w-full gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-8">
+                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em]">
+                      Casques & Cadenas
+                    </p>
+                    <div className="inline-flex items-center gap-3 text-[10px] min-[450px]:text-[11px] font-black text-[#99cc00] uppercase tracking-[0.25em] border-b-2 border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500 whitespace-nowrap">
+                      VOIR LA SÉLECTION <ChevronRight size={14} />
+                    </div>
                   </div>
                 </div>
               </div>
             </Link>
 
             {/* Card 2: Performance */}
-            <Link href="/products" className="group relative h-[450px] sm:h-[300px] rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-700 bg-black">
+            <Link href="/products" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
               <div className="flex flex-col-reverse sm:flex-row h-full">
-                <div className="h-[45%] sm:h-full sm:w-[50%] bg-[#111] flex flex-col items-start justify-center px-6 sm:px-10 relative z-20 border-t sm:border-t-0 sm:border-r border-white/5 text-left">
-                  <div className="hidden sm:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#070707]/20" />
-                  <div className="space-y-1 mb-4 sm:mb-8">
-                    <div className="flex items-center gap-2 mb-1 sm:mb-2">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">High Power</span>
-                      <Zap size={14} className="text-slate-400" />
+                <div className="flex-1 bg-[#0a0a0a] flex flex-col justify-center p-6 sm:p-8 lg:p-12 relative z-20 border-t sm:border-t-0 sm:border-r border-white/5 text-left">
+                  <div className="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-white/10" />
+                  
+                  {/* Title Section */}
+                  <div className="mb-6 sm:mb-8">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-[10px] min-[450px]:text-[11px] font-black text-slate-400 uppercase tracking-[0.3em]">High Power</span>
+                      <Zap size={16} className="text-slate-400" />
                     </div>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
+                    <h3 className="text-2xl min-[450px]:text-3xl sm:text-3xl lg:text-4xl font-black text-white leading-[0.9] uppercase italic tracking-tighter">
                       PERFORMANCES<br />
                       <span className="text-[#99cc00]">ULTIMES</span>
                     </h3>
                   </div>
-                  <p className="text-[10px] sm:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em] mb-4 sm:mb-8">
-                    Modèles 2024
-                  </p>
-                  <div className="inline-flex items-center gap-3 text-[10px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500">
-                    DÉCOUVRIR <ChevronRight size={14} />
+
+                  {/* Info + Button Line */}
+                  <div className="flex flex-col min-[450px]:flex-row min-[450px]:items-center justify-between w-full gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-8">
+                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em]">
+                      Modèles 2024
+                    </p>
+                    <div className="inline-flex items-center gap-3 text-[10px] min-[450px]:text-[11px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500 whitespace-nowrap">
+                      DÉCOUVRIR <ChevronRight size={14} />
+                    </div>
                   </div>
                 </div>
-                <div className="h-[55%] sm:h-full sm:w-[50%] relative overflow-hidden">
+                <div className="w-full sm:w-[50%] h-[220px] sm:h-full relative overflow-hidden">
                   <img
                     src="/performance.png"
                     alt="Performance"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[4s] ease-out"
                   />
+                  {/* Overlays */}
                   <div className="absolute inset-0 shadow-[inset_100px_0_180px_-40px_rgba(0,0,0,0.95)] z-10 hidden sm:block" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-transparent z-10 sm:hidden" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-transparent z-10 sm:hidden" />
                 </div>
               </div>
             </Link>
@@ -1108,10 +1212,18 @@ export default function HomePage() {
             <p className="text-white/60 text-xs md:text-sm max-w-md leading-relaxed font-medium">
               Profitez de la livraison offerte sur toutes vos commandes de trottinettes électriques.
             </p>
-            <button className="px-8 py-4 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-[#99cc00]/20 transition-all flex items-center gap-3 group mx-auto lg:mx-0">
-              COMMANDER MAINTENANT
-              <div className="w-2 h-2 rounded-full bg-black opacity-40 group-hover:scale-150 transition-all" />
-            </button>
+            <Link 
+              href="/products" 
+              className="group relative px-8 py-4 bg-[#99cc00] rounded-full overflow-hidden flex items-center gap-4 transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_20px_40px_-15px_rgba(153,204,0,0.4)] w-fit mx-auto lg:mx-0"
+            >
+              <span className="relative z-10 text-[11px] font-black text-black uppercase tracking-[0.2em]">
+                COMMANDER MAINTENANT
+              </span>
+              <div className="relative z-10 w-2 h-2 rounded-full bg-black animate-pulse" />
+              
+              {/* Hover Background */}
+              <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+            </Link>
           </div>
 
           <div className="flex-1 space-y-3 w-full max-w-sm">

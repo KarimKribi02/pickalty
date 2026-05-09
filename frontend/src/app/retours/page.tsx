@@ -51,7 +51,7 @@ export default function RetoursPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
                             { icon: <MessageCircle size={24} />, title: 'Contactez-nous', desc: 'Envoyez-nous un message sur WhatsApp ou contactez notre SAV par téléphone.' },
-                            { icon: <FileText size={24} />, title: 'Preuve d\'achat', desc: 'Préparez votre numéro de commande ou votre facture reçue lors de la livraison.' },
+                            { icon: <FileText size={24} />, title: 'Preuve d\'achat', desc: 'Préparez votre numéro de commande ou votre devis reçu lors de la livraison.' },
                             { icon: <CheckCircle2 size={24} />, title: 'Vérification', desc: 'Une fois le produit récupéré et vérifié par nos experts, nous procédons à l\'échange ou au remboursement.' },
                         ].map((step, i) => (
                             <div key={i} className="bg-[#111] p-8 rounded-[32px] border border-white/5 transition-all hover:-translate-y-1 hover:shadow-2xl hover:border-white/10">

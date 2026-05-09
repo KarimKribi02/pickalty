@@ -159,6 +159,7 @@ export interface StoreSettings {
     phoneNumber: string;
     address: string;
     logoUrl: string | null;
+    logoDarkUrl: string | null;
     workingHours: string | null;
     description: string | null;
     updatedAt: string;
@@ -252,7 +253,7 @@ function fixImageUrls<T>(data: T): T {
         const obj = data as Record<string, any>;
         const result: Record<string, any> = {};
         for (const key of Object.keys(obj)) {
-            if ((key === 'imageUrl' || key === 'logoUrl') && typeof obj[key] === 'string') {
+            if ((key === 'imageUrl' || key === 'logoUrl' || key === 'logoDarkUrl') && typeof obj[key] === 'string') {
                 result[key] = normalizeImageUrl(obj[key]);
             } else if (typeof obj[key] === 'object') {
                 result[key] = fixImageUrls(obj[key]);

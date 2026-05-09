@@ -435,6 +435,23 @@ export default function Navbar() {
                                         </div>
                                     );
                                 })}
+
+                                <div className="border-t border-white/5 my-4 mx-4"></div>
+
+                                <Link
+                                    href="/products?sort=newest"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block px-4 py-3 text-[14px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
+                                >
+                                    Nouveautés
+                                </Link>
+                                <Link
+                                    href="/products?onSale=true"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block px-4 py-3 text-[14px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
+                                >
+                                    Promotions
+                                </Link>
                             </div>
                         </div>
 

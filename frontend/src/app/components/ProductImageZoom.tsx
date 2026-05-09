@@ -80,7 +80,7 @@ export default function ProductImageZoom({ src, alt }: ProductImageZoomProps) {
                 {/* Lens Overlay */}
                 {showZoom && !isMobile && (
                     <div 
-                        className="absolute bg-[#BF1737]/10 border border-[#BF1737]/30 pointer-events-none z-10"
+                        className="absolute bg-[#99cc00]/10 border border-[#99cc00]/30 pointer-events-none z-10"
                         style={{
                             width: lensPos.width,
                             height: lensPos.height,
@@ -91,10 +91,10 @@ export default function ProductImageZoom({ src, alt }: ProductImageZoomProps) {
                 )}
             </div>
 
-            {/* Side Zoom Result Panel - Made smaller and slightly repositioned */}
+            {/* Side Zoom Result Panel - Made dark and premium */}
             {showZoom && !isMobile && (
                 <div 
-                    className="absolute left-[calc(100%+20px)] top-0 md:w-[400px] lg:w-[480px] md:h-[400px] lg:h-[480px] bg-white border border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.15)] z-[100] overflow-hidden pointer-events-none rounded-xl animate-in fade-in zoom-in-95 duration-200"
+                    className="absolute left-[calc(100%+30px)] top-0 md:w-[450px] lg:w-[500px] md:h-[450px] lg:h-[500px] bg-[#111] border border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.8)] z-[200] overflow-hidden pointer-events-none rounded-2xl animate-in fade-in zoom-in-95 duration-200"
                     style={{
                         backgroundImage: `url(${src})`,
                         backgroundPosition: `${mousePos.x}% ${mousePos.y}%`,
@@ -102,8 +102,8 @@ export default function ProductImageZoom({ src, alt }: ProductImageZoomProps) {
                         backgroundRepeat: 'no-repeat'
                     }}
                 >
-                    {/* High-fidelity mask for premium feel */}
-                    <div className="absolute inset-0 border-[12px] border-white/50 pointer-events-none" />
+                    {/* Glass effect mask */}
+                    <div className="absolute inset-0 border-[15px] border-black/20 pointer-events-none" />
                 </div>
             )}
         </div>

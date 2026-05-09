@@ -20,6 +20,7 @@ export default function AdminSettingsPage() {
         phoneNumber: '',
         address: '',
         logoUrl: null,
+        logoDarkUrl: null,
         workingHours: '',
         description: '',
         updatedAt: ''
@@ -35,6 +36,11 @@ export default function AdminSettingsPage() {
             if (data.logoUrl && data.logoUrl.startsWith('/')) {
                 const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
                 data.logoUrl = `${apiBase}${data.logoUrl}`;
+            }
+            
+            if (data.logoDarkUrl && data.logoDarkUrl.startsWith('/')) {
+                const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
+                data.logoDarkUrl = `${apiBase}${data.logoDarkUrl}`;
             }
             
             setSettings(data);
@@ -103,6 +109,30 @@ export default function AdminSettingsPage() {
     const handleRemoveLogo = () => {
         setSettings(prev => ({ ...prev, logoUrl: null }));
         showToast('Logo retiré. Cliquez sur Enregistrer pour confirmer.', 'info');
+    };
+
+    const handleLogoDarkChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        try {
+            setIsUploading(true);
+            const result = await api.uploadImage(file);
+            const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
+            const absoluteLogoUrl = result.url.startsWith('/') ? `${apiBase}${result.url}` : result.url;
+
+            setSettings(prev => ({ ...prev, logoDarkUrl: absoluteLogoUrl }));
+            showToast('Logo sombre téléchargé. Cliquez sur Enregistrer.', 'info');
+        } catch (err) {
+            showToast('Échec du téléchargement du logo sombre', 'error');
+        } finally {
+            setIsUploading(false);
+        }
+    };
+
+    const handleRemoveLogoDark = () => {
+        setSettings(prev => ({ ...prev, logoDarkUrl: null }));
+        showToast('Logo sombre retiré.', 'info');
     };
 
     const isDirty = initialSettings && JSON.stringify(settings) !== JSON.stringify(initialSettings);
@@ -200,9 +230,8 @@ export default function AdminSettingsPage() {
                             </div>
 
                             <div className="pt-8 mb-4 border-t border-slate-100">
-                                <h4 className="text-[13px] font-bold text-slate-600 mb-4">Store Logo</h4>
+                                <h4 className="text-[13px] font-bold text-slate-600 mb-4">Logo Principal (Site Web)</h4>
                                 <div className="flex items-start gap-4">
-                                    {/* Logo Preview */}
                                     <div className="size-[88px] rounded-xl bg-[#2a303c] flex items-center justify-center border border-slate-800 overflow-hidden shrink-0 mt-1 relative group">
                                         {settings.logoUrl ? (
                                             <img src={settings.logoUrl} alt="Store Logo" className="w-full h-full object-cover" />
@@ -227,7 +256,7 @@ export default function AdminSettingsPage() {
                                                     disabled={isUploading}
                                                     className="h-9 px-6 rounded-lg bg-primary hover:opacity-90 text-white text-[13px] font-bold transition-opacity disabled:opacity-50"
                                                 >
-                                                    {isUploading ? 'Uploading...' : 'Change Logo'}
+                                                    {isUploading ? 'Uploading...' : 'Changer Logo'}
                                                 </button>
                                                 <input 
                                                     ref={fileInputRef}
@@ -243,11 +272,63 @@ export default function AdminSettingsPage() {
                                                     disabled={isUploading}
                                                     className="h-9 px-6 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[13px] font-bold transition-colors disabled:opacity-50"
                                                 >
-                                                    Remove
+                                                    Retirer
                                                 </button>
                                             )}
                                         </div>
-                                        <p className="text-[12px] font-medium text-slate-400">JPG, PNG or SVG. Max size 2MB. Recommended: 512×512px</p>
+                                        <p className="text-[12px] font-medium text-slate-400">Pour le thème sombre du site.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="pt-8 mb-4 border-t border-slate-100">
+                                <h4 className="text-[13px] font-bold text-slate-600 mb-4">Logo pour Documents (Version Sombre)</h4>
+                                <div className="flex items-start gap-4">
+                                    <div className="size-[88px] rounded-xl bg-white flex items-center justify-center border border-slate-200 overflow-hidden shrink-0 mt-1 relative group">
+                                        {settings.logoDarkUrl ? (
+                                            <img src={settings.logoDarkUrl} alt="Store Logo Dark" className="w-full h-full object-cover" />
+                                        ) : (
+                                            <div className="flex flex-col items-center opacity-20">
+                                                <span className="material-symbols-outlined text-black text-2xl mb-1">spa</span>
+                                                <span className="text-[6px] font-bold text-black tracking-wider uppercase">Droguerie</span>
+                                            </div>
+                                        )}
+                                        {isUploading && (
+                                            <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
+                                                <div className="size-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="space-y-4 pt-4">
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            <div className="relative">
+                                                <input 
+                                                    id="dark-logo-input"
+                                                    type="file" 
+                                                    accept="image/*" 
+                                                    className="hidden" 
+                                                    onChange={handleLogoDarkChange}
+                                                />
+                                                <button 
+                                                    onClick={() => document.getElementById('dark-logo-input')?.click()}
+                                                    disabled={isUploading}
+                                                    className="h-9 px-6 rounded-lg bg-slate-900 hover:bg-black text-white text-[13px] font-bold transition-opacity disabled:opacity-50"
+                                                >
+                                                    {isUploading ? 'Uploading...' : 'Changer Logo Sombre'}
+                                                </button>
+                                            </div>
+                                            {settings.logoDarkUrl && (
+                                                <button 
+                                                    onClick={handleRemoveLogoDark}
+                                                    disabled={isUploading}
+                                                    className="h-9 px-6 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[13px] font-bold transition-colors disabled:opacity-50"
+                                                >
+                                                    Retirer
+                                                </button>
+                                            )}
+                                        </div>
+                                        <p className="text-[12px] font-medium text-slate-400">À utiliser pour les devis et documents PDF (fond blanc).</p>
                                     </div>
                                 </div>
                             </div>

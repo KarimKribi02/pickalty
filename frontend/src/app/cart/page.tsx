@@ -36,7 +36,7 @@ export default function ShoppingCartPage() {
             const now = new Date();
             const datePart = now.toISOString().slice(0, 10).replace(/-/g, '');
             const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const invoiceNumber = `FAC-${datePart}-${randomPart}`;
+            const invoiceNumber = `DEV-${datePart}-${randomPart}`;
 
             // Build full order payload for invoice (local)
             const orderPayload = {
@@ -124,7 +124,7 @@ export default function ShoppingCartPage() {
                     Votre commande a été envoyée sur WhatsApp. Nous vous contacterons très prochainement.
                 </p>
                 <p className="text-[#99cc00] font-bold text-sm mb-8 text-center">
-                    Votre facture a été générée automatiquement.
+                    Votre devis a été généré automatiquement.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 w-full max-w-sm">
                     <Link
@@ -132,7 +132,7 @@ export default function ShoppingCartPage() {
                         className="flex items-center justify-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-lg shadow-[#99cc00]/20 flex-1"
                     >
                         <FileText size={16} />
-                        Voir ma Facture
+                        Voir mon Devis
                     </Link>
                     <button
                         onClick={() => { setIsConfirmed(false); clearCart(); }}
@@ -334,7 +334,7 @@ export default function ShoppingCartPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Email (Obligatoire pour la facture)</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 block px-1">Email (Obligatoire pour le devis)</label>
                                     <div className="relative">
                                         <FileText className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                                         <input

@@ -322,9 +322,9 @@ export default function AdminBlogPage() {
         <main className="flex-1 p-8 overflow-y-auto no-scrollbar bg-white">
             <div className="max-w-7xl mx-auto">
                 <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
-                    <div>
-                        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Blog Management</h2>
-                        <p className="text-slate-500 mt-1 font-medium">Create and manage your articles, news, and updates.</p>
+                    <div className="text-center md:text-left">
+                        <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">Blog Management</h2>
+                        <p className="text-[13px] md:text-sm text-slate-500 mt-1 font-medium">Create and manage your articles, news, and updates.</p>
                     </div>
                     {activeTab === 'articles' && (
                         <button
@@ -347,10 +347,10 @@ export default function AdminBlogPage() {
                                 });
                                 setIsModalOpen(true);
                             }}
-                            className="bg-primary hover:opacity-90 text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-xl shadow-primary/10 transition-all active:scale-95"
+                            className="w-full md:w-auto bg-primary hover:opacity-90 text-white px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-primary/20 transition-all active:scale-95 uppercase tracking-wider"
                         >
-                            <Plus size={18} />
-                            Write New Post
+                            <Plus size={20} />
+                            Écrire un article
                         </button>
                     )}
                     {activeTab === 'tips' && (
@@ -360,34 +360,36 @@ export default function AdminBlogPage() {
                                 setTipForm({ content: '', authorName: '', authorRole: 'Expert Outillage', isActive: true });
                                 setIsTipModalOpen(true);
                             }}
-                            className="bg-[#14532D] hover:bg-[#166534] text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-xl shadow-green-900/10 transition-all active:scale-95"
+                            className="w-full md:w-auto bg-[#14532D] hover:bg-[#166534] text-white px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-green-900/10 transition-all active:scale-95 uppercase tracking-wider"
                         >
-                            <Plus size={18} />
-                            New Expert Tip
+                            <Plus size={20} />
+                            Nouvelle Astuce
                         </button>
                     )}
                 </header>
 
-                {/* Tabs */}
-                <div className="flex items-center gap-1 mb-8 p-1.5 bg-slate-100 w-fit rounded-2xl border border-slate-200">
-                    {[
-                        { id: 'articles', label: 'Articles', icon: <FileText size={18} /> },
-                        { id: 'tips', label: 'Astuces Pro', icon: <Quote size={18} /> },
-                        { id: 'newsletter', label: 'Newsletter', icon: <Mail size={18} /> },
-                        { id: 'tags', label: 'Tags Stats', icon: <Tag size={18} /> },
-                    ].map((tab) => (
-                        <button
-                            key={tab.id}
-                            onClick={() => setActiveTab(tab.id as any)}
-                            className={`flex items-center gap-2.5 px-6 py-3 rounded-xl text-[13px] font-black uppercase tracking-wider transition-all ${activeTab === tab.id
-                                    ? 'bg-white text-primary shadow-sm'
-                                    : 'text-slate-500 hover:text-slate-900'
-                                }`}
-                        >
-                            {tab.icon}
-                            {tab.label}
-                        </button>
-                    ))}
+                {/* Tabs - Grid on mobile, row on desktop */}
+                <div className="mb-8">
+                    <div className="grid grid-cols-2 md:flex md:items-center gap-2 p-2 bg-slate-100 w-full md:w-fit rounded-2xl md:rounded-3xl border border-slate-200">
+                        {[
+                            { id: 'articles', label: 'Articles', icon: <FileText size={18} /> },
+                            { id: 'tips', label: 'Astuces Pro', icon: <Quote size={18} /> },
+                            { id: 'newsletter', label: 'Newsletter', icon: <Mail size={18} /> },
+                            { id: 'tags', label: 'Tags Stats', icon: <Tag size={18} /> },
+                        ].map((tab) => (
+                            <button
+                                key={tab.id}
+                                onClick={() => setActiveTab(tab.id as any)}
+                                className={`flex items-center justify-center md:justify-start gap-2.5 px-4 md:px-6 py-3.5 md:py-3 rounded-xl md:rounded-2xl text-[11px] md:text-[13px] font-black uppercase tracking-wider transition-all ${activeTab === tab.id
+                                        ? 'bg-white text-primary shadow-sm'
+                                        : 'text-slate-500 hover:text-slate-900'
+                                    }`}
+                            >
+                                {tab.icon}
+                                <span className="truncate">{tab.label}</span>
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 {activeTab === 'articles' && (
@@ -405,9 +407,10 @@ export default function AdminBlogPage() {
                             </div>
                         </div>
 
-                        {/* Table */}
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-h-[400px]">
-                            <div className="overflow-x-auto">
+                        {/* Table / Cards Container */}
+                        <div className="bg-white md:rounded-2xl md:border md:border-slate-200 md:shadow-sm overflow-hidden min-h-[400px]">
+                            {/* Desktop Table */}
+                            <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full text-left">
                                     <thead>
                                         <tr className="bg-slate-50/50 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-widest">
@@ -489,6 +492,76 @@ export default function AdminBlogPage() {
                                         )}
                                     </tbody>
                                 </table>
+                            </div>
+
+                            {/* Mobile Cards View */}
+                            <div className="md:hidden space-y-4 px-1">
+                                {loading && posts.length === 0 ? (
+                                    [...Array(3)].map((_, i) => (
+                                        <div key={i} className="bg-white rounded-2xl border border-slate-200 p-4 animate-pulse space-y-3">
+                                            <div className="flex gap-4">
+                                                <Skeleton className="size-16 rounded-xl" />
+                                                <div className="flex-1 space-y-2">
+                                                    <Skeleton className="h-4 w-3/4" />
+                                                    <Skeleton className="h-3 w-1/2" />
+                                                </div>
+                                            </div>
+                                            <div className="flex justify-between">
+                                                <Skeleton className="h-6 w-20 rounded-full" />
+                                                <Skeleton className="h-6 w-24 rounded-full" />
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : posts.length === 0 ? (
+                                    <div className="py-20 text-center text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                                        <p>Aucun article trouvé.</p>
+                                    </div>
+                                ) : (
+                                    posts.map((post) => (
+                                        <div key={post.id} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm active:scale-[0.98] transition-all">
+                                            <div className="flex gap-4 mb-4">
+                                                <div className="size-16 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 border border-slate-100">
+                                                    {post.imageUrl ? <img src={post.imageUrl} className="size-full object-cover" /> : <div className="size-full flex items-center justify-center text-slate-300"><FileText size={20} /></div>}
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-2 mb-1">
+                                                        <span className="px-2 py-0.5 bg-primary/5 text-primary rounded-md text-[10px] font-black uppercase tracking-tight">
+                                                            {post.category || 'General'}
+                                                        </span>
+                                                        <span className={`px-2 py-0.5 ${post.status === 'Published' ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'} rounded-full text-[9px] font-bold uppercase`}>
+                                                            {post.status}
+                                                        </span>
+                                                    </div>
+                                                    <h3 className="text-sm font-black text-slate-900 line-clamp-2 leading-snug">{post.title}</h3>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-center justify-between pt-4 border-t border-slate-50">
+                                                <span className="text-[11px] font-bold text-slate-400">{new Date(post.createdAt).toLocaleDateString()}</span>
+                                                <div className="flex items-center gap-2">
+                                                    <button 
+                                                        onClick={() => handleEdit(post)}
+                                                        className="px-4 py-2 bg-slate-100 hover:bg-primary/10 text-slate-600 hover:text-primary rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2"
+                                                    >
+                                                        <Edit size={14} /> Modifier
+                                                    </button>
+                                                    <button 
+                                                        onClick={() => showConfirm({
+                                                            title: 'Supprimer',
+                                                            message: 'Supprimer cet article ?',
+                                                            confirmText: 'Supprimer',
+                                                            variant: 'danger',
+                                                            onConfirm: () => handleDelete(post.id)
+                                                        })}
+                                                        className="p-2 bg-rose-50 text-rose-500 rounded-xl transition-all"
+                                                    >
+                                                        <Trash2 size={16} />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
                             </div>
 
                             {/* Pagination */}

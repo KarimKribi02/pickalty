@@ -46,7 +46,7 @@ export class MailService implements OnModuleInit {
 
         try {
             await this.transporter.verify();
-            this.logger.log('✅ Connection SMTP vérifiée avec succès ! Prêt à envoyer des factures.');
+            this.logger.log('✅ Connection SMTP vérifiée avec succès ! Prêt à envoyer des devis.');
         } catch (error) {
             this.logger.error('❌ Échec de la connexion SMTP. Vérifiez votre App Password ou port Gmail.', error.message);
         }
@@ -56,8 +56,8 @@ export class MailService implements OnModuleInit {
         if (!order.email || !this.transporter) return;
 
         const htmlContent = this.getEmailTemplate(order, {
-            title: 'Facture de Commande',
-            subtitle: order.invoiceReference || 'FAC-' + order.id,
+            title: 'Devis de Commande',
+            subtitle: order.invoiceReference || 'DEV-' + order.id,
             description: `Bonjour <strong>${order.customerName}</strong>,<br><br>Nous avons le plaisir de vous confirmer la réception et la validation de votre commande chez <strong>Mol Trottinette</strong>.`,
             showInvoiceButton: true
         });
@@ -67,10 +67,10 @@ export class MailService implements OnModuleInit {
             await this.transporter.sendMail({
                 from: `"Mol Trottinette" <${senderEmail}>`,
                 to: order.email,
-                subject: `Facture de votre commande #${order.id}`,
+                subject: `Devis de votre commande #${order.id}`,
                 html: htmlContent,
             });
-            this.logger.log(`✅ Email de facture envoyé avec succès à ${order.email}`);
+            this.logger.log(`✅ Email de devis envoyé avec succès à ${order.email}`);
         } catch (error) {
             this.logger.error(`❌ Erreur lors de l'envoi de l'email pour la commande ${order.id}:`, error.message);
         }
