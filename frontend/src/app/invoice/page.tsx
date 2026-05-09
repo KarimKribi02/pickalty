@@ -29,7 +29,7 @@ interface OrderPayload {
 function InvoiceContent() {
     const searchParams = useSearchParams();
     const orderId = searchParams.get('orderId');
-    
+
     const [order, setOrder] = useState<OrderPayload | null>(null);
     const [settings, setSettings] = useState<any>(null);
     const [isClient, setIsClient] = useState(false);
@@ -39,7 +39,7 @@ function InvoiceContent() {
     useEffect(() => {
         setIsClient(true);
         api.getSettings().then(setSettings).catch(console.error);
-        
+
         async function fetchOrder() {
             setLoading(true);
             if (orderId) {
@@ -97,8 +97,8 @@ function InvoiceContent() {
                 <p className="text-slate-500 mb-8 max-w-md text-center font-medium">
                     Nous n'avons trouvé aucune trace de cette commande.
                 </p>
-                <Link 
-                    href="/products" 
+                <Link
+                    href="/products"
                     className="flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-lg shadow-[#99cc00]/20"
                 >
                     <ArrowLeft size={16} /> Retour à la boutique
@@ -115,10 +115,6 @@ function InvoiceContent() {
 
     return (
         <div className="flex-1 flex flex-col bg-[#070707] py-12 px-4 sm:px-6 print:bg-white print:py-0 print:px-0 relative overflow-hidden">
-            {/* Print Only Watermark */}
-            <div className="hidden print:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] z-0 pointer-events-none w-[80%] rotate-[-35deg]">
-                <img src="/mol.png" alt="Watermark" className="w-full" />
-            </div>
 
             <style jsx global>{`
                 @media print {
@@ -173,11 +169,6 @@ function InvoiceContent() {
                         border-color: #f1f5f9 !important;
                     }
 
-                    .bg-white\/5 {
-                        background-color: #f8fafc !important;
-                        border-color: #f1f5f9 !important;
-                    }
-
                     .print-text-black {
                         color: black !important;
                     }
@@ -187,13 +178,13 @@ function InvoiceContent() {
             <div className="max-w-4xl mx-auto relative z-10 print-container">
                 {/* Floating Action Bar */}
                 <div className="flex flex-col sm:flex-row justify-between items-center bg-[#111] p-4 rounded-2xl shadow-sm border border-white/5 mb-8 gap-4 print:hidden mx-2 sm:mx-0">
-                    <Link 
-                        href={orderId ? "/admin/orders" : "/products"} 
+                    <Link
+                        href={orderId ? "/admin/orders" : "/products"}
                         className="flex items-center text-[11px] sm:text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
                     >
                         <ArrowLeft size={16} className="mr-2" /> {orderId ? "Retour aux commandes" : "Continuer vos achats"}
                     </Link>
-                    <button 
+                    <button
                         onClick={generatePDF}
                         className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#99cc00] text-black px-6 py-3 rounded-xl font-black uppercase text-[10px] sm:text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-md shadow-[#99cc00]/20"
                     >
@@ -204,10 +195,19 @@ function InvoiceContent() {
 
                 {/* Printable Invoice Container */}
                 <div className="bg-[#111] rounded-[20px] sm:rounded-[24px] shadow-2xl overflow-hidden mb-12 border border-white/5 print:shadow-none print:border-none print:m-0 print:p-0 print:bg-white mx-1 sm:mx-0">
-                    <div ref={invoiceRef} className="p-4 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4">
+                    <div ref={invoiceRef} className="relative p-4 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4 overflow-hidden">
                         
+                        {/* Big Central Watermark Logo (Background) */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.1] print:opacity-[0.12] pointer-events-none z-0 w-[70%] rotate-[-35deg] flex items-center justify-center">
+                            <img 
+                                src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"} 
+                                alt="Watermark" 
+                                className="w-full h-auto max-h-[600px] object-contain" 
+                            />
+                        </div>
+
                         {/* Header Section */}
-                        <div className="flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-white/5 pb-8 mb-8 print:border-slate-100">
+                        <div className="relative z-10 flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-white/5 pb-8 mb-8 print:border-slate-100">
                             <div className="mb-6 md:mb-0 print:mb-0">
                                 <div className="mb-4">
                                     <div className="relative w-40 h-16 sm:w-48 sm:h-20 mb-2">
@@ -227,7 +227,7 @@ function InvoiceContent() {
                                     <p>{settings?.supportEmail ? `Email: ${settings.supportEmail}` : 'Email: contact@moltrottinette.ma'}</p>
                                 </div>
                             </div>
-                            
+
                             <div className="w-full md:w-auto text-left md:text-right print:text-right">
                                 <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-white/10 print:text-slate-200 mb-1 sm:mb-2">Devis</h2>
                                 <div className="space-y-0.5 sm:space-y-1">
@@ -239,14 +239,14 @@ function InvoiceContent() {
 
                         {/* Customer Info Section */}
                         {(order.customerInfo.name || order.customerInfo.phone || order.customerInfo.address) && (
-                            <div className="mb-10 p-6 bg-white/5 rounded-2xl border border-white/5 print:bg-slate-50 print:border-slate-100">
+                            <div className="relative z-10 mb-10 p-6 bg-white/5 rounded-2xl border border-white/5 print:bg-transparent print:border-none">
                                 <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-500 mb-4 flex items-center gap-2">
                                     <User size={14} /> Facturé à
                                 </h3>
                                 <div className="grid sm:grid-cols-2 gap-4 text-sm font-medium text-slate-300 print:text-slate-700">
                                     {order.customerInfo.name && (
                                         <div className="flex gap-2 items-center">
-                                             <span className="font-bold text-white print:text-slate-900">Client :</span> {order.customerInfo.name}
+                                            <span className="font-bold text-white print:text-slate-900">Client :</span> {order.customerInfo.name}
                                         </div>
                                     )}
                                     {order.customerInfo.phone && (
@@ -256,7 +256,7 @@ function InvoiceContent() {
                                     )}
                                     {order.customerInfo.address && (
                                         <div className="flex gap-2 items-start sm:col-span-2">
-                                            <MapPin size={14} className="text-slate-500 mt-1 flex-shrink-0" /> 
+                                            <MapPin size={14} className="text-slate-500 mt-1 flex-shrink-0" />
                                             <span className="leading-relaxed">{order.customerInfo.address}</span>
                                         </div>
                                     )}
@@ -265,7 +265,7 @@ function InvoiceContent() {
                         )}
 
                         {/* Items Section - Table on Desktop, List on Mobile */}
-                        <div className="mb-10">
+                        <div className="relative z-10 mb-10">
                             {/* Desktop Table View */}
                             <div className="hidden sm:block overflow-x-auto custom-scrollbar">
                                 <table className="w-full text-left border-collapse min-w-[450px]">
@@ -310,7 +310,7 @@ function InvoiceContent() {
                         </div>
 
                         {/* Totals Section */}
-                        <div className="flex justify-end">
+                        <div className="relative z-10 flex justify-end">
                             <div className="w-full sm:w-1/2 md:w-1/3 space-y-3 sm:space-y-4 text-xs sm:text-sm">
                                 <div className="flex justify-between font-bold text-slate-500 px-2">
                                     <span>Sous-total HT</span>

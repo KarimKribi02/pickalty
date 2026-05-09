@@ -29,15 +29,15 @@ export default function RelatedProducts({ categoryId, currentProductId }: { cate
   if (!products || products.length === 0) return null;
 
   return (
-    <div className="mt-16 mb-20 max-w-[1200px] mx-auto">
-      <div className="mb-8">
-        <h3 className="text-[20px] font-bold text-white mb-3 font-display">Produits connexes</h3>
+    <div className="mt-8 mb-10 sm:mt-16 sm:mb-20 max-w-[1200px] mx-auto">
+      <div className="mb-4 sm:mb-8">
+        <h3 className="text-[clamp(15px,4.5vw,20px)] font-bold text-white mb-3 font-display">Produits connexes</h3>
         <div className="h-[1px] w-full bg-white/5 relative">
           <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

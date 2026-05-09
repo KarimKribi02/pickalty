@@ -133,58 +133,58 @@ export default function HomePage() {
     return Math.ceil(scrollWidth / clientWidth);
   };
 
-    // Initial Fetch: Categories and first set of products
-    useEffect(() => {
-        api.getCategories(true).then(res => {
-            const active = res.filter(c => c.isActive);
-            setCategories(active);
+  // Initial Fetch: Categories and first set of products
+  useEffect(() => {
+    api.getCategories(true).then(res => {
+      const active = res.filter(c => c.isActive);
+      setCategories(active);
 
-            if (active.length > 0) {
-                const prioritized = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux de Construction'];
-                const peinture = active.find(c => c.name === 'Peinture');
-                const firstWithProducts = peinture || active.find(c => prioritized.includes(c.name)) || active[0];
-                setActiveCategoryId(firstWithProducts.id);
-            }
-        }).catch(console.error);
+      if (active.length > 0) {
+        const prioritized = ['Peinture', 'Outillage', 'Plomberie', 'Quincaillerie', 'Électricité', 'Matériaux de Construction'];
+        const peinture = active.find(c => c.name === 'Peinture');
+        const firstWithProducts = peinture || active.find(c => prioritized.includes(c.name)) || active[0];
+        setActiveCategoryId(firstWithProducts.id);
+      }
+    }).catch(console.error);
 
-        api.getProducts({ limit: 18, active: true }).then(res => setFeaturedProducts(res.data)).catch(console.error);
+    api.getProducts({ limit: 18, active: true }).then(res => setFeaturedProducts(res.data)).catch(console.error);
 
-        api.getBrands().then(res => setBrands(res.filter(b => b.isActive))).catch(console.error);
+    api.getBrands().then(res => setBrands(res.filter(b => b.isActive))).catch(console.error);
 
-        // Fetch products for hero (e.g., top rated or on sale)
-        api.getProducts({ isFeatured: true, active: true }).then(res => {
-            const slides = res.data.map((p) => {
-                const findTagValue = (prefix: string) => {
-                    const tag = p.tags?.find(t => t.toLowerCase().startsWith(prefix.toLowerCase()));
-                    return tag ? tag.split(':')[1]?.trim() : null;
-                };
+    // Fetch products for hero (e.g., top rated or on sale)
+    api.getProducts({ isFeatured: true, active: true }).then(res => {
+      const slides = res.data.map((p) => {
+        const findTagValue = (prefix: string) => {
+          const tag = p.tags?.find(t => t.toLowerCase().startsWith(prefix.toLowerCase()));
+          return tag ? tag.split(':')[1]?.trim() : null;
+        };
 
-                return {
-                    id: p.id,
-                    image: p.imageUrl || '/placeholder-product.png',
-                    name: p.name,
-                    price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
-                    brandName: p.brand?.name || 'MOL',
-                    categoryName: p.category?.name || 'Trottinette',
-                    sku: p.sku || 'N/A',
-                    badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE',
-                    stats: {
-                        performance: findTagValue('Performance') || 'PREMIUM',
-                        vitesse: findTagValue('Vitesse') || '80 KM/H',
-                        garantie: findTagValue('Garantie') || '2 ANS',
-                        service: findTagValue('Service') || 'SAV 24/7',
-                        autonomie: findTagValue('Autonomie') || '60 KM',
-                        puissance: findTagValue('Puissance') || '1000W'
-                    }
-                };
-            });
-            setHeroSlides(slides);
-            setIsLoadingHero(false);
-        }).catch(err => {
-            console.error(err);
-            setIsLoadingHero(false);
-        });
-    }, []);
+        return {
+          id: p.id,
+          image: p.imageUrl || '/placeholder-product.png',
+          name: p.name,
+          price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
+          brandName: p.brand?.name || 'MOL',
+          categoryName: p.category?.name || 'Trottinette',
+          sku: p.sku || 'N/A',
+          badge: p.onSale ? 'PROMOTION' : 'DISPONIBLE',
+          stats: {
+            performance: findTagValue('Performance') || 'PREMIUM',
+            vitesse: findTagValue('Vitesse') || '80 KM/H',
+            garantie: findTagValue('Garantie') || '2 ANS',
+            service: findTagValue('Service') || 'SAV 24/7',
+            autonomie: findTagValue('Autonomie') || '60 KM',
+            puissance: findTagValue('Puissance') || '1000W'
+          }
+        };
+      });
+      setHeroSlides(slides);
+      setIsLoadingHero(false);
+    }).catch(err => {
+      console.error(err);
+      setIsLoadingHero(false);
+    });
+  }, []);
 
   // Fetch featured products based on tab and page
   useEffect(() => {
@@ -495,7 +495,7 @@ export default function HomePage() {
 
         {/* ─── MOBILE & TABLET CONTENT LAYOUT (FUTURISTIC SPOTLIGHT) ─── */}
         <div className="lg:hidden w-full h-full relative z-10 flex flex-col justify-start items-center px-6 pt-12 md:pt-16 pb-12">
-          
+
           {/* MOBILE & TABLET: Side Visual Elements (Hidden on small mobile) */}
           <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden">
             {/* Left Side: Neon Line & Stats */}
@@ -509,7 +509,7 @@ export default function HomePage() {
                     {heroSlides[currentSlide]?.brandName}
                   </p>
                 </div>
-                
+
                 {/* Catégorie Block */}
                 <div className="relative group">
                   <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-[#99cc00] scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
@@ -561,7 +561,7 @@ export default function HomePage() {
               <span className="flex h-1.5 w-1.5 rounded-full bg-[#99cc00] animate-pulse" />
               <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#99cc00]">N°1 AU MAROC</span>
             </div>
-            
+
             <div className="space-y-1">
               <h2 className="text-[#99cc00] font-black text-[10px] md:text-[12px] uppercase tracking-[0.4em]">Future Mobility</h2>
               <h1 className="text-white font-black text-4xl md:text-6xl uppercase tracking-tighter leading-none">Premium Choice</h1>
@@ -783,7 +783,7 @@ export default function HomePage() {
 
           {/* Product Carousel - Swipable with fingers */}
           {/* Product Carousel - Animated category switch */}
-          <div className="mt-6 pt-8 relative min-h-[480px]">
+          <div className="mt-6 pt-4 relative">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={activeCategoryId}
@@ -796,7 +796,7 @@ export default function HomePage() {
                   stiffness: 280,
                   damping: 24
                 }}
-                className="flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-12"
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-4"
                 ref={categoryScrollRef}
               >
                 {categoryProducts.map((product) => (
@@ -826,7 +826,7 @@ export default function HomePage() {
 
           {/* Category Navigation Dots */}
           {categories.filter(c => c.parentId === null).length > 1 && (
-            <div className="flex justify-center items-center gap-3 mt-12">
+            <div className="flex justify-center items-center gap-3 mt-2">
               {categories
                 .filter(c => c.parentId === null)
                 .map((cat) => {
@@ -868,9 +868,8 @@ export default function HomePage() {
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${
-                        isActive ? 'text-[#99cc00]' : 'text-slate-400 hover:text-white'
-                      }`}
+                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] font-bold uppercase tracking-tight transition-colors whitespace-nowrap ${isActive ? 'text-[#99cc00]' : 'text-slate-400 hover:text-white'
+                        }`}
                     >
                       {tab}
                       {isActive && (
@@ -891,11 +890,10 @@ export default function HomePage() {
               <button
                 disabled={featuredPage <= 1}
                 onClick={() => scrollToPage(featuredScrollRef, featuredPage - 2)}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
-                  featuredPage <= 1 
-                    ? 'opacity-20 cursor-not-allowed' 
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${featuredPage <= 1
+                    ? 'opacity-20 cursor-not-allowed'
                     : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
-                }`}
+                  }`}
                 aria-label="Précédent"
               >
                 <ChevronLeft size={18} strokeWidth={2.5} />
@@ -903,11 +901,10 @@ export default function HomePage() {
               <button
                 disabled={featuredPage >= getDotsCount(featuredScrollRef, featuredProducts.length)}
                 onClick={() => scrollToPage(featuredScrollRef, featuredPage)}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
-                  featuredPage >= getDotsCount(featuredScrollRef, featuredProducts.length)
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${featuredPage >= getDotsCount(featuredScrollRef, featuredProducts.length)
                     ? 'opacity-20 cursor-not-allowed'
                     : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
-                }`}
+                  }`}
                 aria-label="Suivant"
               >
                 <ChevronRight size={18} strokeWidth={2.5} />
@@ -919,7 +916,7 @@ export default function HomePage() {
           <div
             ref={featuredScrollRef}
             onScroll={handleFeaturedScroll}
-            className={`pt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-12 transition-opacity duration-300 ${isLoadingFeatured ? 'opacity-50' : 'opacity-100'}`}
+            className={`pt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pb-4 transition-opacity duration-300 ${isLoadingFeatured ? 'opacity-50' : 'opacity-100'}`}
           >
             {featuredProducts.map((product, idx) => (
               <ProductCard
@@ -1029,7 +1026,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex-1 bg-[#0a0a0a] flex flex-col justify-center p-6 sm:p-8 lg:p-10 relative z-20 border-t sm:border-t-0 sm:border-l border-white/5">
                   <div className="hidden lg:block absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-px bg-[#99cc00]/30" />
-                  
+
                   {/* Title Section */}
                   <div className="mb-6 sm:mb-8">
                     <div className="flex items-center gap-2 mb-2">
@@ -1060,7 +1057,7 @@ export default function HomePage() {
               <div className="flex flex-col-reverse sm:flex-row h-full">
                 <div className="flex-1 bg-[#0a0a0a] flex flex-col justify-center p-6 sm:p-8 lg:p-12 relative z-20 border-t sm:border-t-0 sm:border-r border-white/5 text-left">
                   <div className="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-white/10" />
-                  
+
                   {/* Title Section */}
                   <div className="mb-6 sm:mb-8">
                     <div className="flex items-center gap-2 mb-2">
@@ -1115,9 +1112,8 @@ export default function HomePage() {
                     <button
                       key={tab}
                       onClick={() => setActiveIncontournableTab(tab)}
-                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] whitespace-nowrap transition-colors ${
-                        isActive ? 'text-[#99cc00] font-bold' : 'text-slate-400 font-medium hover:text-white'
-                      }`}
+                      className={`relative shrink-0 pb-3 text-[13px] sm:text-[14px] whitespace-nowrap transition-colors ${isActive ? 'text-[#99cc00] font-bold' : 'text-slate-400 font-medium hover:text-white'
+                        }`}
                     >
                       {tab}
                       {isActive && (
@@ -1139,11 +1135,10 @@ export default function HomePage() {
               <button
                 disabled={incontournablePage <= 1}
                 onClick={() => scrollToPage(incontournableScrollRef, incontournablePage - 2)}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
-                  incontournablePage <= 1 
-                    ? 'opacity-20 cursor-not-allowed' 
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${incontournablePage <= 1
+                    ? 'opacity-20 cursor-not-allowed'
                     : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
-                }`}
+                  }`}
                 aria-label="Précédent"
               >
                 <ChevronLeft size={18} strokeWidth={2.5} />
@@ -1151,11 +1146,10 @@ export default function HomePage() {
               <button
                 disabled={incontournablePage >= getDotsCount(incontournableScrollRef, incontournableProducts.length)}
                 onClick={() => scrollToPage(incontournableScrollRef, incontournablePage)}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${
-                  incontournablePage >= getDotsCount(incontournableScrollRef, incontournableProducts.length)
+                className={`w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 transition-all ${incontournablePage >= getDotsCount(incontournableScrollRef, incontournableProducts.length)
                     ? 'opacity-20 cursor-not-allowed'
                     : 'text-slate-400 hover:text-white hover:bg-white/5 hover:border-white/20'
-                }`}
+                  }`}
                 aria-label="Suivant"
               >
                 <ChevronRight size={18} strokeWidth={2.5} />
@@ -1167,7 +1161,7 @@ export default function HomePage() {
             <div
               ref={incontournableScrollRef}
               onScroll={handleIncontournableScroll}
-              className={`flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pt-8 pb-12 transition-opacity duration-300 ${isLoadingIncontournable ? 'opacity-50' : 'opacity-100'}`}
+              className={`flex gap-4 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden scroll-smooth pt-8 pb-4 transition-opacity duration-300 ${isLoadingIncontournable ? 'opacity-50' : 'opacity-100'}`}
             >
               {incontournableProducts.length > 0 ? incontournableProducts.map((product, idx) => (
                 <ProductCard
@@ -1212,15 +1206,15 @@ export default function HomePage() {
             <p className="text-white/60 text-xs md:text-sm max-w-md leading-relaxed font-medium">
               Profitez de la livraison offerte sur toutes vos commandes de trottinettes électriques.
             </p>
-            <Link 
-              href="/products" 
+            <Link
+              href="/products"
               className="group relative px-8 py-4 bg-[#99cc00] rounded-full overflow-hidden flex items-center gap-4 transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_20px_40px_-15px_rgba(153,204,0,0.4)] w-fit mx-auto lg:mx-0"
             >
               <span className="relative z-10 text-[11px] font-black text-black uppercase tracking-[0.2em]">
                 COMMANDER MAINTENANT
               </span>
               <div className="relative z-10 w-2 h-2 rounded-full bg-black animate-pulse" />
-              
+
               {/* Hover Background */}
               <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
@@ -1330,9 +1324,8 @@ export default function HomePage() {
                 {testimonials.map((_, i) => (
                   <div
                     key={i}
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      activeTestimonial === i ? 'w-8 bg-[#99cc00]' : 'w-2 bg-white/10'
-                    }`}
+                    className={`h-1 rounded-full transition-all duration-500 ${activeTestimonial === i ? 'w-8 bg-[#99cc00]' : 'w-2 bg-white/10'
+                      }`}
                   />
                 ))}
               </div>

@@ -115,26 +115,26 @@ export default function Header() {
     return (
         <header className="w-full bg-[#070707]/95 backdrop-blur-md sticky top-0 lg:relative z-[100] lg:z-auto lg:shadow-none border-b border-white/5">
             {/* Top Bar - Visible on mobile/tablet */}
-            <div className="border-b border-white/5 py-2.5">
-                <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
-                    <div className="text-[13px] sm:text-[14px] font-medium text-slate-400 truncate">
+            <div className="border-b border-white/5 py-1.5">
+                <div className="mx-auto flex max-w-[1400px] items-center justify-between px-2 sm:px-6 lg:px-8">
+                    <div className="text-[12px] sm:text-[14px] font-medium text-slate-400 truncate max-w-[40%]">
                         {(!mounted || settingsLoading) ? (
-                            <div className="w-32 h-4 bg-slate-100 animate-pulse rounded" />
+                            <div className="w-24 h-4 bg-slate-100 animate-pulse rounded" />
                         ) : (
                             settings?.storeName || 'MOL Trottinette'
                         )}
                     </div>
-                    <div className="flex items-center gap-4 sm:gap-6">
-                        <Link href="/contact" className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors">
-                            <Mail size={16} className="text-[#99cc00]" /> <span className="hidden sm:inline">Contact</span>
+                    <div className="flex items-center gap-3 sm:gap-6">
+                        <Link href="/contact" className="flex items-center gap-1 text-[11px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors">
+                            <Mail size={15} className="text-[#99cc00]" /> <span className="hidden sm:inline">Contact</span>
                         </Link>
                         <a
                             href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || settings?.phoneNumber || '').replace(/\D/g, '')}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors"
+                            className="flex items-center gap-1 text-[11px] sm:text-[13px] font-bold text-slate-300 hover:text-[#99cc00] transition-colors"
                         >
-                            <MessageCircle size={16} className="text-[#99cc00]" /> <span className="hidden sm:inline">Besoin d&apos;aide ?</span>
+                            <MessageCircle size={15} className="text-[#99cc00]" /> <span className="hidden sm:inline">Besoin d&apos;aide ?</span>
                         </a>
                     </div>
                 </div>
@@ -143,18 +143,18 @@ export default function Header() {
             {/* Main Header */}
             <div className="h-[48px] flex items-center relative">
                     {/* Mobile Header Layout (< 1024px) */}
-                    <div className="lg:hidden flex w-full items-center justify-between px-5 sm:px-10 h-[48px]">
+                    <div className="lg:hidden flex w-full items-center justify-between px-2 sm:px-10 h-[44px] xs:h-[48px]">
                         {/* Left: Burger Menu */}
                         <div className="flex-1 flex justify-start">
                             <button
-                                className="p-2.5 -ml-2 text-white hover:text-[#99cc00] transition-all active:scale-95 focus:outline-none"
+                                className="p-2 -ml-2 text-white hover:text-[#99cc00] transition-all active:scale-95 focus:outline-none"
                                 onClick={() => {
                                     document.dispatchEvent(new CustomEvent('open-mobile-menu'));
                                 }}
                                 aria-label="Menu"
                             >
                                 <div className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                                    <Menu size={24} strokeWidth={2.5} />
+                                    <Menu size={20} strokeWidth={2.5} />
                                 </div>
                             </button>
                         </div>
@@ -162,7 +162,7 @@ export default function Header() {
                         {/* Center: Logo */}
                         <div className="flex-none flex justify-center">
                             <Link href="/" className="shrink-0">
-                                <div className="relative w-[110px] h-[48px]">
+                                <div className="relative w-[70px] xs:w-[100px] h-[36px] xs:h-[44px]">
                                     {(!mounted || settingsLoading) ? (
                                         <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
                                     ) : (
@@ -173,7 +173,7 @@ export default function Header() {
                                             style={{ objectFit: 'contain' }}
                                             priority
                                             unoptimized={true}
-                                            sizes="110px"
+                                            sizes="100px"
                                         />
                                     )}
                                 </div>
@@ -182,28 +182,28 @@ export default function Header() {
 
                         {/* Right: Action Icons */}
                         <div className="flex-1 flex justify-end">
-                            <div className="flex items-center gap-2 sm:gap-4">
+                            <div className="flex items-center gap-1 sm:gap-4">
                                 <button
                                     className="hidden min-[800px]:flex p-1.5 text-white hover:text-[#99cc00] transition-colors border border-white/40 rounded-lg"
                                     onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
                                 >
-                                    <Search size={20} />
+                                    <Search size={18} />
                                 </button>
                                 <Link href="/compare" className="hidden min-[800px]:flex relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
-                                    <GitCompare size={22} />
-                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                    <GitCompare size={20} />
+                                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#99cc00] text-[7px] font-black text-black ring-2 ring-[#070707]">
                                         {mounted ? compareCount : 0}
                                     </span>
                                 </Link>
                                 <Link href="/wishlist" className="hidden min-[800px]:flex relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
-                                    <Heart size={22} />
-                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                    <Heart size={20} />
+                                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#99cc00] text-[7px] font-black text-black ring-2 ring-[#070707]">
                                         {mounted ? wishlistCount : 0}
                                     </span>
                                 </Link>
                                 <Link href="/cart" className="relative p-1.5 text-white hover:text-[#99cc00] transition-colors">
-                                    <ShoppingBag size={22} />
-                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#99cc00] text-[8px] font-black text-black ring-2 ring-[#070707]">
+                                    <ShoppingBag size={20} />
+                                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#99cc00] text-[7px] font-black text-black ring-2 ring-[#070707]">
                                         {mounted ? totalItems : 0}
                                     </span>
                                 </Link>

@@ -20,13 +20,25 @@
   --radius-full: 9999px;
 
   @keyframes slow-zoom {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.1);
+    }
   }
 
   @keyframes grid-glow {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.5; }
+
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+
+    50% {
+      opacity: 0.5;
+    }
   }
 
   /* Custom Animations */
@@ -251,11 +263,13 @@
     @apply text-xl font-black text-slate-900 uppercase tracking-wide mt-16 mb-8;
   }
 
-  .blog-content b, .blog-content strong {
+  .blog-content b,
+  .blog-content strong {
     @apply font-black text-slate-900;
   }
 
-  .blog-content i, .blog-content em {
+  .blog-content i,
+  .blog-content em {
     @apply italic text-slate-700;
   }
 
@@ -263,7 +277,8 @@
     @apply rounded-[32px] shadow-2xl border border-slate-100 my-16 w-full max-w-none hover:scale-[1.01] transition-transform duration-700;
   }
 
-  .blog-content ul, .blog-content ol {
+  .blog-content ul,
+  .blog-content ol {
     @apply my-10 space-y-4 pl-6;
   }
 
@@ -286,8 +301,26 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Hide scrollbar utility — used on thumbnail strips / horizontal carousels */
+  .custom-scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .custom-scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ─── Mobile overflow guard ─────────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    overflow-x: hidden;
   }
 }
