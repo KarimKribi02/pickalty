@@ -40,7 +40,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
         if (!isOpen || !orderId) return;
 
         api.getSettings().then(setSettings).catch(console.error);
-        
+
         async function fetchOrder() {
             setLoading(true);
             try {
@@ -68,7 +68,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
     const handlePrint = () => {
         const printContent = invoiceRef.current;
         if (!printContent) return;
-        
+
         const printWindow = window.open('', '_blank');
         if (!printWindow) return;
 
@@ -79,12 +79,27 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                     <script src="https://cdn.tailwindcss.com"></script>
                     <style>
                         @media print {
-                            @page { margin: 0; }
-                            body { margin: 1cm; }
+                            @page { 
+                                margin: 0; 
+                                size: auto;
+                            }
+                            body { 
+                                margin: 0; 
+                                -webkit-print-color-adjust: exact;
+                            }
+                            .print-container {
+                                zoom: 0.9; /* Shrink to fit more content on one page */
+                                padding: 1.5cm !important;
+                            }
+                            /* Reduce spacing for print */
+                            .mb-10, .mb-8 { margin-bottom: 0.75rem !important; }
+                            .p-8, .p-12 { padding: 1rem !important; }
+                            .mt-16 { margin-top: 1rem !important; }
+                            table tr td, table tr th { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
                         }
                     </style>
                 </head>
-                <body>
+                <body class="print-container">
                     ${printContent.innerHTML}
                     <script>
                         setTimeout(() => {
@@ -112,7 +127,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                         </h3>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button 
+                        <button
                             onClick={handlePrint}
                             className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                         >
@@ -143,7 +158,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                     <div className="mb-4">
                                         <div className="relative w-40 h-16 mb-2">
                                             <img
-                                                src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"}
+                                                src={settings?.logoDarkUrl || settings?.logoUrl || "/icon.png"}
                                                 alt={settings?.storeName || "MOL Trottinette"}
                                                 className="w-full h-full object-contain object-left"
                                             />
@@ -155,7 +170,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                         <p>{settings?.supportEmail ? `Email: ${settings.supportEmail}` : 'Email: contact@moltrottinette.ma'}</p>
                                     </div>
                                 </div>
-                                
+
                                 <div className="text-left md:text-right">
                                     <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-100 mb-2">Devis</h2>
                                     <div className="space-y-1">
@@ -172,7 +187,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                 <div className="grid sm:grid-cols-2 gap-4 text-sm font-medium text-slate-700">
                                     {order.customerInfo.name && (
                                         <div className="flex gap-2 items-center">
-                                             <span className="font-bold text-slate-900">Client :</span> {order.customerInfo.name}
+                                            <span className="font-bold text-slate-900">Client :</span> {order.customerInfo.name}
                                         </div>
                                     )}
                                     {order.customerInfo.phone && (
@@ -182,7 +197,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                     )}
                                     {order.customerInfo.address && (
                                         <div className="flex gap-2 items-start sm:col-span-2">
-                                            <MapPin size={14} className="text-slate-400 mt-1 flex-shrink-0" /> 
+                                            <MapPin size={14} className="text-slate-400 mt-1 flex-shrink-0" />
                                             <span className="leading-relaxed">{order.customerInfo.address}</span>
                                         </div>
                                     )}

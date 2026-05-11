@@ -67,7 +67,7 @@ const MobileBottomNav = () => {
     }
 
     return (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#070707]/80 backdrop-blur-xl border-t border-white/5 pb-safe">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#070707]/80 backdrop-blur-xl border-t border-white/5 pb-safe print:hidden print-hidden">
             <div className="flex items-center justify-around h-16 px-2">
                 {navItems.map((item, index) => {
                     const Icon = item.icon;

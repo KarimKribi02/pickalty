@@ -353,7 +353,7 @@ export default function Navbar() {
                                         <div className="w-full h-full bg-white/5 animate-pulse rounded-lg" />
                                     ) : (
                                         <Image
-                                            src={settings?.logoUrl || "/mol2.jpeg"}
+                                            src={settings?.logoUrl || "/icon.png"}
                                             alt={settings?.storeName || "MOL Trottinette"}
                                             fill
                                             style={{ objectFit: 'contain' }}

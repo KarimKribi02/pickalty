@@ -134,18 +134,22 @@ function InvoiceContent() {
                         color: black !important;
                         margin: 0 !important;
                         padding: 0 !important;
+                        height: auto !important;
+                        -webkit-print-color-adjust: exact;
                     }
 
                     /* Remove browser-added header/footer (date, title, URL) */
                     @page {
                         margin: 0;
+                        size: auto;
                     }
                     
                     .print-container {
                         margin: 0 !important;
-                        padding: 0.5cm 1.5cm 2cm 1.5cm !important;
+                        padding: 1.5cm !important;
                         width: 100% !important;
                         max-width: none !important;
+                        zoom: 0.95; /* Slightly shrink to help fit on one page */
                     }
 
                     .bg-\[\#111\] {
@@ -161,12 +165,28 @@ function InvoiceContent() {
                         color: #475569 !important;
                     }
 
-                    .text-white\/10 {
-                        color: #f1f5f9 !important;
+                    /* Compact spacing for print */
+                    .mb-10, .mb-12, .mb-8 {
+                        margin-bottom: 1rem !important;
+                    }
+                    .py-12 {
+                        padding-top: 0 !important;
+                        padding-bottom: 0 !important;
+                    }
+                    .p-14 {
+                        padding: 1rem !important;
+                    }
+                    .mt-16 {
+                        margin-top: 1.5rem !important;
                     }
 
                     .border-white\/5 {
-                        border-color: #f1f5f9 !important;
+                        border-color: #e2e8f0 !important;
+                    }
+
+                    table tr td {
+                        padding-top: 0.5rem !important;
+                        padding-bottom: 0.5rem !important;
                     }
 
                     .print-text-black {
@@ -196,13 +216,13 @@ function InvoiceContent() {
                 {/* Printable Invoice Container */}
                 <div className="bg-[#111] rounded-[20px] sm:rounded-[24px] shadow-2xl overflow-hidden mb-12 border border-white/5 print:shadow-none print:border-none print:m-0 print:p-0 print:bg-white mx-1 sm:mx-0">
                     <div ref={invoiceRef} className="relative p-4 sm:p-14 bg-[#111] print:bg-white print:p-0 print:pt-4 overflow-hidden">
-                        
+
                         {/* Big Central Watermark Logo (Background) */}
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.1] print:opacity-[0.12] pointer-events-none z-0 w-[70%] rotate-[-35deg] flex items-center justify-center">
-                            <img 
-                                src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"} 
-                                alt="Watermark" 
-                                className="w-full h-auto max-h-[600px] object-contain" 
+                            <img
+                                src={settings?.logoDarkUrl || settings?.logoUrl || "/mol.png"}
+                                alt="Watermark"
+                                className="w-full h-auto max-h-[600px] object-contain"
                             />
                         </div>
 

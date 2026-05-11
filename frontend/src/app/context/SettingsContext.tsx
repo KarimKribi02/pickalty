@@ -21,6 +21,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       const data = await api.getSettings();
       
       // Process logoUrl to ensure it's absolute if relative
+      if (data.logoUrl === '/mol2.jpeg') {
+        data.logoUrl = null;
+      }
+
       if (data.logoUrl && data.logoUrl.startsWith('/')) {
         const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
         data.logoUrl = `${apiBase}${data.logoUrl}`;

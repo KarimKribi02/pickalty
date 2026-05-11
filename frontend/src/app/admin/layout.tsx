@@ -69,7 +69,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     </button>
                     <div className="relative h-8 w-24">
                         <img
-                            src={settings?.logoUrl || "/mol2.jpeg"}
+                            src={settings?.logoUrl || "/icon.png"}
                             alt="Logo"
                             className="w-full h-full object-contain"
                         />
@@ -92,7 +92,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             <Link href="/" className="flex items-center gap-3 group">
                                 <div className="relative shrink-0 w-32 h-12">
                                     <img
-                                        src={settings?.logoUrl || "/mol2.jpeg"}
+                                        src={settings?.logoUrl || "/icon.png"}
                                         alt={settings?.storeName || "MOL Admin"}
                                         className="w-full h-full object-contain"
                                     />
