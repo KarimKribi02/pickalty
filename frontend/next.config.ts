@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
         pathname: '/uploads/**',
       },
       {
+        // LAN IP — allows image loading when accessed from phones / other browsers on the network
+        protocol: 'http',
+        hostname: '192.168.100.61',
+        port: '3002',
+        pathname: '/uploads/**',
+      },
+      {
         protocol: 'https',
         hostname: 'images.unsplash.com',
         pathname: '/**',

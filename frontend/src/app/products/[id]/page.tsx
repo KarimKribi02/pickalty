@@ -13,9 +13,20 @@ import {
     Facebook, Linkedin, MessageCircleWarning, Copy as CopyIcon,
     GitCompare, MessageCircle
 } from 'lucide-react';
+import RelatedProducts from '../../components/RelatedProducts';
 import { useNotification } from '../../context/NotificationContext';
 import ProductImageZoom from '../../components/ProductImageZoom';
-import RelatedProducts from '../../components/RelatedProducts';
+
+const cleanText = (html: string) => {
+    return html
+        .replace(/<[^>]*>?/gm, '')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .trim();
+};
 
 export default function ProductDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
@@ -142,21 +153,21 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
             <div className="max-w-[1200px] mx-auto px-3 sm:px-6">
 
                 {/* ═══════ BREADCRUMB ═══════ */}
-                <nav className="flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-[13px] text-slate-400 py-2 sm:py-4 border-b border-white/5 mb-4 sm:mb-8 flex-wrap">
+                <nav className="flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-[13px] text-slate-400 py-2 sm:py-4 border-b border-white/5 mb-4 sm:mb-8 flex-wrap min-w-0">
                     <Link href="/" className="hover:text-[#99cc00] transition-colors shrink-0">Accueil</Link>
                     {product.category && (
                         <>
                             <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/20 shrink-0" />
                             <Link
                                 href={`/products?categoryId=${product.categoryId}`}
-                                className="hover:text-[#99cc00] transition-colors truncate max-w-[80px] xs:max-w-[120px] sm:max-w-none"
+                                className="hover:text-[#99cc00] transition-colors truncate max-w-[80px] xs:max-w-[120px] sm:max-w-none shrink-0"
                             >
                                 {product.category.name}
                             </Link>
                         </>
                     )}
                     <ChevronRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-white/20 shrink-0" />
-                    <span className="text-white font-medium truncate max-w-[90px] sm:max-w-none">{product.name}</span>
+                    <span className="text-white font-medium truncate max-w-[100px] xs:max-w-[150px] sm:max-w-none">{product.name}</span>
                 </nav>
 
                 {/* ═══════ PRODUCT MAIN SECTION ═══════ */}
@@ -277,10 +288,23 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                             {/* Short Description */}
                             {product.description ? (
-                                <div
-                                    className="text-[13px] sm:text-[14px] text-slate-400 leading-relaxed mb-2 sm:mb-4 line-clamp-3 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-white [&_h1]:mb-1 [&_p]:mb-1"
-                                    dangerouslySetInnerHTML={{ __html: product.description }}
-                                />
+                                <div className="mb-2 sm:mb-4">
+                                    <p className="text-[13px] sm:text-[14px] text-slate-400 leading-relaxed line-clamp-3 break-words">
+                                        {cleanText(product.description).slice(0, 180)}
+                                        {cleanText(product.description).length > 180 ? '...' : ''}
+                                    </p>
+                                    {cleanText(product.description).length > 100 && (
+                                        <button
+                                            onClick={() => {
+                                                setActiveTab('description');
+                                                document.getElementById('product-tabs')?.scrollIntoView({ behavior: 'smooth' });
+                                            }}
+                                            className="text-[12px] text-[#99cc00] font-bold mt-1.5 hover:underline flex items-center gap-1"
+                                        >
+                                            En savoir plus <ChevronRight size={14} />
+                                        </button>
+                                    )}
+                                </div>
                             ) : (
                                 <p className="text-[13px] sm:text-[14px] text-slate-400 leading-relaxed mb-2 sm:mb-4">
                                     {product.name}. Livraison Maroc.
@@ -483,9 +507,9 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                 </div>
 
                 {/* ═══════ TABS SECTION ═══════ */}
-                <div className="mb-8 sm:mb-16">
+                <div id="product-tabs" className="mb-8 sm:mb-16 scroll-mt-20 w-full overflow-hidden">
                     {/* Tab Headers */}
-                    <div className="flex justify-start sm:justify-center border-b border-white/5 overflow-x-auto overflow-y-hidden custom-scrollbar-hide">
+                    <div className="flex justify-start sm:justify-center border-b border-white/5 overflow-x-auto overflow-y-hidden custom-scrollbar-hide px-3">
                         {[
                             { key: 'description' as const, label: 'Description' },
                             { key: 'specification' as const, label: 'Spécification' },
@@ -512,12 +536,18 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                         {/* Description Tab */}
                         {activeTab === 'description' && (
-                            <div className="max-w-3xl mx-auto">
+                            <div className="max-w-3xl mx-auto w-full px-4 overflow-hidden">
                                 {product.description ? (
                                     <div
-                                        className="text-[13px] sm:text-[15px] text-slate-400 leading-relaxed max-w-none 
+                                        className="text-[13px] sm:text-[15px] text-slate-400 leading-relaxed w-full break-words overflow-x-auto custom-scrollbar
                                         [&_h1]:text-xl [&_h1]:sm:text-2xl [&_h1]:font-black [&_h1]:text-white [&_h1]:mb-3 [&_h1]:sm:mb-4 
-                                        [&_p]:mb-3 [&_p]:sm:mb-4 [&_h1]:mt-6 [&_h1]:sm:mt-8 [&_h1:first-child]:mt-0"
+                                        [&_h2]:text-lg [&_h2]:sm:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mb-2 [&_h2]:mt-6
+                                        [&_p]:mb-3 [&_p]:sm:mb-4 [&_h1]:mt-6 [&_h1]:sm:mt-8 [&_h1:first-child]:mt-0
+                                        [&_table]:w-full [&_table]:min-w-full [&_table]:block [&_table]:overflow-x-auto [&_table]:mb-6 [&_table]:border-collapse [&_table]:border [&_table]:border-white/10
+                                        [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_th]:p-2 [&_th]:border [&_th]:border-white/10 [&_th]:bg-white/5
+                                        [&_ul]:list-disc [&_ul]:ml-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:ml-5 [&_ol]:mb-4
+                                        [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-4 [&_img]:block
+                                        [&_iframe]:max-w-full [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:rounded-xl [&_iframe]:my-4"
                                         dangerouslySetInnerHTML={{ __html: product.description }}
                                     />
                                 ) : (
@@ -530,9 +560,10 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
                         {/* Specification Tab */}
                         {activeTab === 'specification' && (
-                            <div className="max-w-3xl mx-auto overflow-x-auto">
-                                <table className="w-full text-[12px] sm:text-[14px]">
+                            <div className="max-w-3xl mx-auto w-full px-4 overflow-x-auto custom-scrollbar">
+                                <table className="w-full text-[12px] sm:text-[14px] min-w-full">
                                     <tbody className="divide-y divide-white/5">
+                                        {/* Row items mapping */}
                                         {[
                                             { label: 'Référence (SKU)', value: product.sku || 'N/A' },
                                             { label: 'Catégorie', value: product.category?.name || 'N/A' },
@@ -543,8 +574,8 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                             { label: 'Éco-responsable', value: product.ecoFriendly ? 'Oui' : 'Non' },
                                         ].map((row, i) => (
                                             <tr key={i}>
-                                                <td className="py-2 sm:py-3 pr-4 sm:pr-8 text-slate-500 font-medium w-[130px] sm:w-[200px]">{row.label}</td>
-                                                <td className="py-2 sm:py-3 text-slate-300 font-medium">{row.value}</td>
+                                                <td className="py-2 sm:py-3 pr-4 text-slate-500 font-medium w-[100px] xs:w-[130px] sm:w-[200px] align-top">{row.label}</td>
+                                                <td className="py-2 sm:py-3 text-slate-300 font-medium break-words">{row.value}</td>
                                             </tr>
                                         ))}
                                     </tbody>

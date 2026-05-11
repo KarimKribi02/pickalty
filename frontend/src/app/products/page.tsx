@@ -186,6 +186,13 @@ function ProductListingContent() {
 
   useEffect(() => { loadData(); }, [loadData]);
 
+  // Listen for external filter trigger (from MobileBottomNav)
+  useEffect(() => {
+    const handleOpenFilter = () => setIsSidebarOpen(true);
+    window.addEventListener('open-filter', handleOpenFilter);
+    return () => window.removeEventListener('open-filter', handleOpenFilter);
+  }, []);
+
   // Load Latest Products (Sidebar)
   useEffect(() => {
     api.getProducts({ sort: 'newest', limit: 4 })

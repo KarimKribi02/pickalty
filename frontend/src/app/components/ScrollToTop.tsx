@@ -49,7 +49,7 @@ export default function ScrollToTop() {
     return (
         <button
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[100] group outline-none transition-all duration-300 transform hover:scale-110 active:scale-95"
+            className="fixed bottom-20 right-6 lg:bottom-10 lg:right-10 z-[100] group outline-none transition-all duration-300 transform hover:scale-110 active:scale-95"
             aria-label="Scroll to top"
         >
             <div className="relative flex items-center justify-center w-14 h-14 bg-[#111] border border-white/10 rounded-full shadow-2xl hover:shadow-[#99cc00]/10 transition-all backdrop-blur-xl">

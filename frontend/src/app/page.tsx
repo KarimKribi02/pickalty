@@ -364,6 +364,11 @@ export default function HomePage() {
             className="w-full h-full object-cover animate-[slow-zoom_20s_infinite_alternate] object-center md:object-[center_35%] lg:object-center"
           />
 
+          {/* Dynamic Green Smoke Layers */}
+          <div className="absolute top-0 -right-20 w-[600px] h-[600px] bg-[#99cc00]/10 blur-[120px] rounded-full animate-smoke pointer-events-none z-[1]" />
+          <div className="absolute bottom-0 -right-40 w-[800px] h-[800px] bg-[#99cc00]/15 blur-[150px] rounded-full animate-smoke-slow pointer-events-none z-[1]" />
+          <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-[#b4f500]/10 blur-[100px] rounded-full animate-drift pointer-events-none z-[1]" />
+
           {/* Responsive Overlays */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/70 lg:via-[#070707]/60 lg:via-[#070707]/20 to-transparent z-[2] hidden lg:block" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent opacity-80 lg:opacity-60 z-[2]" />
@@ -471,8 +476,8 @@ export default function HomePage() {
                       pointerEvents: currentSlide === index ? 'auto' : 'none',
                     }}
                   >
-                    <Link href={`/products/${slide.id}`} className="relative w-[85%] aspect-[4/5] bg-[#151515] rounded-[2rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] cursor-pointer group/card">
-                      <img src={slide.image} alt={slide.name} className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
+                    <Link href={`/products/${slide.id}`} className="relative w-full h-full flex items-center justify-center cursor-pointer group/card">
+                      <img src={slide.image} alt={slide.name} className="w-full h-full object-contain transition-transform duration-700 group-hover/card:scale-110 drop-shadow-[0_30px_80px_rgba(0,0,0,0.8)]" />
                     </Link>
                   </div>
                 ))}

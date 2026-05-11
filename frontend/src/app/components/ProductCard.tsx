@@ -77,13 +77,13 @@ export default function ProductCard({ product, className = '', imageClassName = 
         opacity: { duration: 0.4 }
       }}
       whileHover={{ y: -5, scale: 1.01 }}
-      className={`h-full ${className}`}
+      className={`h-full min-w-0 ${className}`}
     >
       <Link
         href={`/products/${product.id}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className={`group/card flex transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] relative h-full bg-[#111] border border-white/5 rounded-[8px] p-3 sm:p-4 ${isList
+        className={`group/card flex transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] relative h-full bg-[#111] border border-white/5 rounded-[8px] p-3 sm:p-4 min-w-0 ${isList
           ? 'flex-row w-full gap-4 sm:gap-6 items-start'
           : 'flex-col w-full'
           }`}
@@ -170,7 +170,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
 
         {/* Info Container */}
         <div className={`flex flex-col flex-1 min-w-0 ${isList ? 'h-full pt-0.5 sm:pt-1' : 'h-full pt-1.5'}`}>
-          <h3 className={`font-medium text-white line-clamp-2 sm:line-clamp-2 leading-[1.4] transition-colors group-hover/card:text-[#99cc00] mb-1 sm:mb-2 pb-0.5 ${isList ? 'text-[14px] sm:text-[17px]' : 'text-[12px] sm:text-[15px] min-h-[34px] sm:min-h-[46px]'}`}>
+          <h3 className={`font-medium text-white line-clamp-2 sm:line-clamp-2 leading-[1.4] transition-colors group-hover/card:text-[#99cc00] mb-1 sm:mb-2 pb-0.5 break-words ${isList ? 'text-[14px] sm:text-[17px]' : 'text-[12px] sm:text-[15px] min-h-[34px] sm:min-h-[46px]'}`}>
             {product.name}
           </h3>
 

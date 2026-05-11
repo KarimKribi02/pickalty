@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import Header from './Header';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import MobileBottomNav from './MobileBottomNav';
 
 export default function PublicShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -23,7 +24,7 @@ export default function PublicShell({ children }: { children: React.ReactNode })
                     <Navbar />
                 </Suspense>
             )}
-            <main className="flex-grow">
+            <main className="flex-grow pb-16 lg:pb-0">
                 {children}
             </main>
             {!shouldHideShell && (
@@ -31,6 +32,7 @@ export default function PublicShell({ children }: { children: React.ReactNode })
                     <Footer />
                 </Suspense>
             )}
+            {!shouldHideShell && <MobileBottomNav />}
         </div>
     );
 }
