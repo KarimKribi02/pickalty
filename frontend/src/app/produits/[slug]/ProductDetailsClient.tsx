@@ -50,7 +50,30 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
         async function loadData() {
             try {
                 setLoading(true);
-                const data = await api.getProductBySlug(slug);
+                let currentSlug = slug;
+                let data: Product | null = null;
+
+                try {
+                    data = await api.getProductBySlug(currentSlug);
+                } catch (err) {
+                    // If slug fetch fails and slug is numeric, it might be an ID
+                    if (/^\d+$/.test(currentSlug)) {
+                        try {
+                            const productById = await api.getProductById(currentSlug);
+                            if (productById && productById.slug) {
+                                // Found by ID, redirect to slug URL
+                                window.location.href = `/produits/${productById.slug}`;
+                                return;
+                            }
+                            data = productById;
+                        } catch (idErr) {
+                            throw err; // Throw original slug error if ID fetch also fails
+                        }
+                    } else {
+                        throw err;
+                    }
+                }
+
                 setProduct(data);
 
                 if (data) {
