@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Youtube } from 'lucide-react';
 import { api, Category, BlogPost } from '../lib/api';
 import { useSettings } from '../context/SettingsContext';
 
@@ -59,14 +59,19 @@ export default function Footer() {
                             )}
                         </div>
                         <div className="flex items-center gap-3">
-                            <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
-                                <Facebook size={16} className="sm:!w-[18px] sm:!h-[18px]" />
-                            </a>
-                            <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
+                            <a 
+                                href="https://www.instagram.com/mol.trottinette?igsh=eXR4aWludHNnYzZ2" 
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all"
+                            >
                                 <Instagram size={16} className="sm:!w-[18px] sm:!h-[18px]" />
                             </a>
-                            <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all">
-                                <Twitter size={16} className="sm:!w-[18px] sm:!h-[18px]" />
+                            <a 
+                                href="#" 
+                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all"
+                            >
+                                <Youtube size={16} className="sm:!w-[18px] sm:!h-[18px]" />
                             </a>
                         </div>
                     </div>

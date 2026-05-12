@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShoppingCart, Heart, RefreshCw } from 'lucide-react';
 import ProductRating from './ProductRating';
 import { useCart } from '../context/CartContext';
@@ -94,9 +95,9 @@ export default function ProductCard({ product, className = '', imageClassName = 
           {/* Image Container */}
           {/* Image / Media Container - FORCED ANCHOR */}
           <div
-            className={`relative transition-all duration-500 overflow-hidden bg-transparent rounded-[8px] shrink-0 grid ${isList
-              ? 'w-[100px] h-[100px] sm:w-[140px] sm:h-[140px]'
-              : 'aspect-[4/3] sm:aspect-square w-full'
+            className={`relative transition-all duration-500 overflow-hidden bg-transparent rounded-[8px] shrink-0 grid aspect-square ${isList
+              ? 'w-[100px] sm:w-[140px]'
+              : 'w-full'
               } ${imageClassName}`}
             style={{ position: 'relative', transform: 'translateZ(0)' }}
           >
@@ -114,21 +115,25 @@ export default function ProductCard({ product, className = '', imageClassName = 
             >
               {allImages.length > 0 ? (
                 allImages.map((url, idx) => (
-                  <div key={idx} className="flex-shrink-0 w-full h-full flex items-center justify-center p-0 transition-all duration-300 overflow-hidden">
-                    <img
+                  <div key={idx} className="relative flex-shrink-0 w-full h-full transition-all duration-300 overflow-hidden">
+                    <Image
                       src={getImageUrl(url)}
                       alt={`${product.name} - image ${idx + 1}`}
-                      className="w-full h-full object-contain transition-transform duration-500 lg:group-hover/card:scale-110"
+                      fill
+                      sizes="(max-width: 639px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-contain p-3 transition-transform duration-500 lg:group-hover/card:scale-110"
                       style={{ willChange: 'transform' }}
                     />
                   </div>
                 ))
               ) : (
-                <div className="flex-shrink-0 w-full h-full flex items-center justify-center p-0">
-                  <img
+                <div className="relative flex-shrink-0 w-full h-full">
+                  <Image
                     src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80"
                     alt={product.name}
-                    className="w-full h-full object-contain"
+                    fill
+                    sizes="(max-width: 639px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-contain p-3"
                   />
                 </div>
               )}

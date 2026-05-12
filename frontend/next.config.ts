@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   reactCompiler: true,
   images: {
+    unoptimized: true,
+    deviceSizes: [390, 640, 768, 1024, 1280, 1920],
     remotePatterns: [
       {
         protocol: 'http',
