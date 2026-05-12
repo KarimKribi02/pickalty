@@ -30,6 +30,9 @@ jobs:
             npm install --legacy-peer-deps
             npm run build
 
+            echo "🐌 Running slug migration on production DB..."
+            npx ts-node --transpile-only src/scripts/migrate-slugs.ts || echo "⚠️ Slug migration skipped (already done or error)"
+
             echo "🔧 Installing and Building Frontend..."
             cd ../frontend
             npm install --legacy-peer-deps
