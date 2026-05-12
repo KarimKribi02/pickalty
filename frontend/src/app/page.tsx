@@ -1047,7 +1047,7 @@ export default function HomePage() {
 
                   {/* Info + Button Line */}
                   <div className="flex flex-col min-[450px]:flex-row min-[450px]:items-center justify-between w-full gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-8">
-                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em]">
+                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/60 uppercase tracking-[0.2em]">
                       Casques & Cadenas
                     </p>
                     <div className="inline-flex items-center gap-3 text-[10px] min-[450px]:text-[11px] font-black text-[#99cc00] uppercase tracking-[0.25em] border-b-2 border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500 whitespace-nowrap">
@@ -1078,7 +1078,7 @@ export default function HomePage() {
 
                   {/* Info + Button Line */}
                   <div className="flex flex-col min-[450px]:flex-row min-[450px]:items-center justify-between w-full gap-4 sm:flex-col sm:items-start sm:justify-start sm:gap-8">
-                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/40 uppercase tracking-[0.2em]">
+                    <p className="text-[10px] min-[450px]:text-[11px] font-medium text-white/60 uppercase tracking-[0.2em]">
                       Modèles 2024
                     </p>
                     <div className="inline-flex items-center gap-3 text-[10px] min-[450px]:text-[11px] font-black text-white uppercase tracking-[0.25em] border-b-2 border-white/20 group-hover:border-[#99cc00] pb-1 transform group-hover:translate-x-2 transition-transform duration-500 whitespace-nowrap">

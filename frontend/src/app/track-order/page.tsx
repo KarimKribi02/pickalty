@@ -108,10 +108,11 @@ export default function TrackOrderPage() {
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                             <input
                                 type="text"
+                                aria-label="Référence de commande"
                                 value={reference}
                                 onChange={(e) => setReference(e.target.value.toUpperCase())}
                                 placeholder="Ex: INV-2026-XXXX"
-                                className="w-full h-14 pl-12 pr-4 rounded-2xl bg-black border border-white/10 text-white font-bold placeholder:text-slate-600 focus:outline-none focus:border-[#99cc00] transition-all"
+                                className="w-full h-14 pl-12 pr-4 rounded-2xl bg-black border border-white/10 text-white font-bold placeholder:text-slate-400 focus:outline-none focus:border-[#99cc00] transition-all"
                             />
                         </div>
                         <button

@@ -379,9 +379,9 @@ export default function Navbar() {
                                         key={item.name}
                                         href={item.href}
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className={`flex items-center gap-4 px-4 py-3.5 rounded-xl text-[15px] font-bold transition-all ${isActive ? 'bg-[#99cc00]/10 text-[#99cc00]' : 'text-white/60 hover:bg-white/5'}`}
+                                        className={`flex items-center gap-4 px-4 py-3.5 rounded-xl text-[15px] font-bold transition-all ${isActive ? 'bg-[#99cc00]/10 text-[#99cc00]' : 'text-white/80 hover:bg-white/5'}`}
                                     >
-                                        <span className={isActive ? 'text-[#99cc00]' : 'text-white/20'}>{item.icon}</span>
+                                        <span className={isActive ? 'text-[#99cc00]' : 'text-white/40'}>{item.icon}</span>
                                         {item.name}
                                     </Link>
                                 );
@@ -390,7 +390,7 @@ export default function Navbar() {
 
                         {/* Categories Accordion */}
                         <div className="p-4 pt-0">
-                            <h3 className="px-4 py-2 text-[11px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Les Catégories</h3>
+                            <h3 className="px-4 py-2 text-[11px] font-black text-white/40 uppercase tracking-[0.2em] mb-2">Les Catégories</h3>
                             <div className="space-y-1">
                                 {categoryTree.map((cat) => {
                                     const isExpanded = mobileExpandedCat === cat.id;
@@ -402,14 +402,14 @@ export default function Navbar() {
                                                 <Link
                                                     href={`/produits?categoryId=${cat.id}`}
                                                     onClick={() => setIsMobileMenuOpen(false)}
-                                                    className="flex-1 px-4 py-3 text-[14px] font-bold text-white/60 hover:text-[#99cc00] transition-colors"
+                                                    className="flex-1 px-4 py-3 text-[14px] font-bold text-white/80 hover:text-[#99cc00] transition-colors"
                                                 >
                                                     {cat.name}
                                                 </Link>
                                                 {hasChildren && (
                                                     <button
                                                         onClick={() => setMobileExpandedCat(isExpanded ? null : cat.id)}
-                                                        className={`p-3 text-white/20 hover:text-[#99cc00] transition-all ${isExpanded ? 'rotate-180' : ''}`}
+                                                        className={`p-3 text-white/40 hover:text-[#99cc00] transition-all ${isExpanded ? 'rotate-180' : ''}`}
                                                     >
                                                         <ChevronDown size={18} />
                                                     </button>
@@ -424,7 +424,7 @@ export default function Navbar() {
                                                                 key={sub.id}
                                                                 href={`/produits?categoryId=${sub.id}`}
                                                                 onClick={() => setIsMobileMenuOpen(false)}
-                                                                className="block px-8 py-2.5 text-[13px] font-bold text-white/40 hover:text-[#99cc00]"
+                                                                className="block px-8 py-2.5 text-[13px] font-bold text-white/60 hover:text-[#99cc00]"
                                                             >
                                                                 {sub.name}
                                                             </Link>
@@ -459,17 +459,17 @@ export default function Navbar() {
                         <div className="mt-auto p-8 bg-white/5">
                             <div className="flex items-center gap-4 mb-6">
                                 <Link href="/wishlist" onClick={() => setIsMobileMenuOpen(false)} className="relative flex-1 flex flex-col items-center gap-2 py-4 bg-black rounded-2xl border border-white/5 shadow-sm">
-                                    <Heart size={20} className="text-white/20" />
-                                    <span className="text-[11px] font-bold text-white/40">Souhaits</span>
+                                    <Heart size={20} className="text-white/40" />
+                                    <span className="text-[11px] font-bold text-white/60">Souhaits</span>
                                     <span className="absolute top-2 right-4 bg-[#99cc00] text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">{mounted ? wishlistCount : 0}</span>
                                 </Link>
                                 <Link href="/compare" onClick={() => setIsMobileMenuOpen(false)} className="relative flex-1 flex flex-col items-center gap-2 py-4 bg-black rounded-2xl border border-white/5 shadow-sm">
-                                    <GitCompare size={20} className="text-white/20" />
-                                    <span className="text-[11px] font-bold text-white/40">Comparer</span>
+                                    <GitCompare size={20} className="text-white/40" />
+                                    <span className="text-[11px] font-bold text-white/60">Comparer</span>
                                     <span className="absolute top-2 right-4 bg-[#99cc00] text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">{mounted ? compareCount : 0}</span>
                                 </Link>
                             </div>
-                            <p className="text-[11px] text-white/20 font-medium text-center uppercase tracking-widest">
+                            <p className="text-[11px] text-white/40 font-medium text-center uppercase tracking-widest">
                                 CDigital © {new Date().getFullYear()} — MOL Trottinette
                             </p>
                         </div>

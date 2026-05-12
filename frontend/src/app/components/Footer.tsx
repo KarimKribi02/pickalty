@@ -47,7 +47,7 @@ export default function Footer() {
                                 )}
                             </div>
                         </Link>
-                        <div className="text-[12px] sm:text-[14px] font-medium leading-relaxed text-slate-500 mb-4 sm:mb-8 max-w-sm">
+                        <div className="text-[12px] sm:text-[14px] font-medium leading-relaxed text-slate-400 mb-4 sm:mb-8 max-w-sm">
                             {(!mounted || settingsLoading) ? (
                                 <div className="space-y-2">
                                     <div className="w-full h-4 bg-white/5 animate-pulse rounded" />
@@ -63,13 +63,15 @@ export default function Footer() {
                                 href="https://www.instagram.com/mol.trottinette?igsh=eXR4aWludHNnYzZ2" 
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all"
+                                aria-label="Instagram"
+                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#99cc00] hover:text-black transition-all"
                             >
                                 <Instagram size={16} className="sm:!w-[18px] sm:!h-[18px]" />
                             </a>
                             <a 
                                 href="#" 
-                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-500 hover:bg-[#99cc00] hover:text-black transition-all"
+                                aria-label="Youtube"
+                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#99cc00] hover:text-black transition-all"
                             >
                                 <Youtube size={16} className="sm:!w-[18px] sm:!h-[18px]" />
                             </a>
@@ -80,14 +82,14 @@ export default function Footer() {
                     <div className="lg:col-span-1">
                         <h4 className="text-[15px] sm:text-[20px] font-bold text-white mb-4 sm:mb-8 font-display">Service Client</h4>
                         <ul className="space-y-2 sm:space-y-3">
-                            <li><Link href="/contact" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Contact</Link></li>
-                            <li><Link href="/blog" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Blog</Link></li>
-                            <li><Link href="/faqs" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">FAQ</Link></li>
-                            <li><Link href="/livraison" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Livraison</Link></li>
+                            <li><Link href="/contact" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Contact</Link></li>
+                            <li><Link href="/blog" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Blog</Link></li>
+                            <li><Link href="/faqs" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">FAQ</Link></li>
+                            <li><Link href="/livraison" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Livraison</Link></li>
                             <li><Link href="/track-order" className="text-[13px] sm:text-[15px] font-bold text-[#99cc00] hover:text-[#b4f500] transition-colors">Suivre ma commande</Link></li>
-                            <li><Link href="/retours" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Retours & Échanges</Link></li>
-                            <li><Link href="/confidentialite" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Confidentialité</Link></li>
-                            <li><Link href="/conditions-generales" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Conditions Générales</Link></li>
+                            <li><Link href="/retours" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Retours & Échanges</Link></li>
+                            <li><Link href="/confidentialite" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Confidentialité</Link></li>
+                            <li><Link href="/conditions-generales" className="text-[13px] sm:text-[15px] font-normal text-slate-400 hover:text-[#99cc00] transition-colors">Conditions Générales</Link></li>
                         </ul>
                     </div>
 

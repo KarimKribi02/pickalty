@@ -44,7 +44,7 @@ function CategoryTreeItem({
           onClick={handleToggle}
           className={`flex-1 flex items-center gap-3 py-2 text-[15px] transition-all text-left ${isSelected
             ? 'font-black text-[#99cc00] italic'
-            : 'font-medium text-slate-500 hover:text-white focus:text-[#99cc00]'
+            : 'font-medium text-slate-400 hover:text-white focus:text-[#99cc00]'
             }`}
           style={{ paddingLeft: `${level * 20}px` }}
         >
@@ -409,7 +409,7 @@ function ProductListingContent() {
                     <div className="space-y-1">
                       <button
                         onClick={() => setBrandId(null)}
-                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
+                        className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === null ? 'font-black text-[#99cc00]' : 'font-medium text-slate-400 hover:text-white'}`}
                       >
                         Toutes les marques
                       </button>
@@ -417,7 +417,7 @@ function ProductListingContent() {
                         <button
                           key={brand.id}
                           onClick={() => setBrandId(brand.id)}
-                          className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === brand.id ? 'font-black text-[#99cc00]' : 'font-medium text-slate-500 hover:text-white'}`}
+                          className={`w-full flex items-center gap-2 py-2 text-[14px] transition-colors uppercase tracking-widest ${brandId === brand.id ? 'font-black text-[#99cc00]' : 'font-medium text-slate-400 hover:text-white'}`}
                         >
                           {brand.name}
                         </button>
@@ -455,6 +455,7 @@ function ProductListingContent() {
                         <div className="relative flex-1">
                           <input
                             type="text"
+                            aria-label="Prix minimum"
                             value={minPrice?.toLocaleString() || '0'}
                             onChange={(e) => setMinPrice(Number(e.target.value.replace(/\D/g, '')))}
                             className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
@@ -464,6 +465,7 @@ function ProductListingContent() {
                         <div className="relative flex-1">
                           <input
                             type="text"
+                            aria-label="Prix maximum"
                             value={maxPrice?.toLocaleString() || '1000'}
                             onChange={(e) => setMaxPrice(Number(e.target.value.replace(/\D/g, '')))}
                             className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
@@ -485,6 +487,7 @@ function ProductListingContent() {
                           type="range"
                           min="0"
                           max="1000"
+                          aria-label="Prix minimum"
                           value={minPrice || 0}
                           onChange={(e) => setMinPrice(Math.min(Number(e.target.value), (maxPrice || 1000)))}
                           className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
@@ -495,6 +498,7 @@ function ProductListingContent() {
                           type="range"
                           min="0"
                           max="1000"
+                          aria-label="Prix maximum"
                           value={maxPrice || 1000}
                           onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), (minPrice || 0)))}
                           className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
@@ -522,7 +526,7 @@ function ProductListingContent() {
 
               {/* Availability */}
               <div>
-                <h3 className="text-[12px] font-black uppercase tracking-widest text-white/40 mb-5">Disponibilité</h3>
+                <h3 className="text-[12px] font-black uppercase tracking-widest text-white/60 mb-5">Disponibilité</h3>
                 <div className="relative group/scroll">
                   {/* Top Arrow Indicator */}
                   <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
@@ -536,7 +540,7 @@ function ProductListingContent() {
                         <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${inStock ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
                           {inStock && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                         </div>
-                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${inStock ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Stock</span>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${inStock ? 'text-[#99cc00]' : 'text-slate-400 group-hover:text-white'}`}>En Stock</span>
                       </label>
 
                       <label className="flex items-center gap-3 cursor-pointer group">
@@ -544,7 +548,7 @@ function ProductListingContent() {
                         <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${onSale ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
                           {onSale && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                         </div>
-                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>En Promotion</span>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-400 group-hover:text-white'}`}>En Promotion</span>
                       </label>
 
                       <label className="flex items-center gap-3 cursor-pointer group">
@@ -552,7 +556,7 @@ function ProductListingContent() {
                         <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
                           {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                         </div>
-                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-500 group-hover:text-white'}`}>MOL Exclusive</span>
+                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-400 group-hover:text-white'}`}>MOL Exclusive</span>
                       </label>
                     </div>
                   </div>
@@ -601,7 +605,7 @@ function ProductListingContent() {
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-[14px] font-black text-[#99cc00]">{price.toFixed(2).replace('.', ',')} MAD</span>
                                 {oldPrice && oldPrice > price && (
-                                  <span className="text-[12px] font-medium text-slate-500 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
+                                  <span className="text-[12px] font-medium text-slate-400 line-through">{(oldPrice).toFixed(2).replace('.', ',')} MAD</span>
                                 )}
                               </div>
                             </div>

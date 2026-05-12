@@ -245,6 +245,7 @@ export default function Header() {
                                     <input
                                         type="text"
                                         placeholder="Rechercher des produits"
+                                        aria-label="Rechercher des produits"
                                         value={searchQuery}
                                         onChange={(e) => {
                                             setSearchQuery(e.target.value);
@@ -252,7 +253,7 @@ export default function Header() {
                                         }}
                                         onFocus={() => setShowSuggestions(true)}
                                         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                                        className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
+                                        className="w-full bg-transparent h-full pl-6 pr-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-400 border-none"
                                     />
 
                                     {searchQuery && (
