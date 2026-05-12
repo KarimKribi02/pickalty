@@ -991,7 +991,7 @@ export default function HomePage() {
                     {brands.map(brand => (
                       <Link
                         key={`brand-2-${brand.id}`}
-                        href={`/products?brandId=${brand.id}`}
+                        href={`/produits?brandId=${brand.id}`}
                         className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
                       >
                         <img
