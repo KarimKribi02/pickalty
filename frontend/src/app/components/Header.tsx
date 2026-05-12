@@ -113,7 +113,7 @@ export default function Header() {
     };
 
     return (
-        <header className="w-full bg-[#070707]/95 backdrop-blur-md sticky top-0 lg:relative z-[100] lg:z-auto lg:shadow-none border-b border-white/5">
+        <header className={`w-full bg-[#070707]/95 backdrop-blur-md sticky top-0 lg:relative border-b border-white/5 transition-all duration-300 ${(isCategoryOpen || showSuggestions) ? 'z-[200]' : 'z-[100] lg:z-auto'}`}>
             {/* Top Bar - Visible on mobile/tablet */}
             <div className="border-b border-white/5 py-1.5">
                 <div className="mx-auto flex max-w-[1400px] items-center justify-between px-2 sm:px-6 lg:px-8">
@@ -241,7 +241,7 @@ export default function Header() {
                                     <div className="fixed inset-0 bg-black/5 z-[80]" onClick={() => setShowSuggestions(false)} />
                                 )}
 
-                                <div className={`flex w-full items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative z-[90] ${showSuggestions ? 'bg-[#111] ring-8 ring-black/20 border-[#99cc00]/20' : 'focus-within:bg-[#111] focus-within:border-[#99cc00]/30'}`}>
+                                <div className={`flex w-full items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative z-[150] ${showSuggestions ? 'bg-[#111] ring-8 ring-black/20 border-[#99cc00]/20' : 'focus-within:bg-[#111] focus-within:border-[#99cc00]/30'}`}>
                                     <input
                                         type="text"
                                         placeholder="Rechercher des produits"
@@ -262,7 +262,7 @@ export default function Header() {
                                                 setSearchQuery('');
                                                 setSuggestedProducts([]);
                                             }}
-                                            className="p-2 text-slate-500 hover:text-[#99cc00] transition-colors"
+                                            className="p-2 text-slate-400 hover:text-[#99cc00] transition-colors"
                                         >
                                             <X size={16} />
                                         </button>
@@ -279,15 +279,15 @@ export default function Header() {
                                             </button>
 
                                             {isCategoryOpen && (
-                                                <div className="absolute top-[calc(100%+12px)] right-0 z-[100] min-w-[240px] bg-[#111] rounded-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 py-2 animate-in fade-in zoom-in duration-200 origin-top">
-                                                    <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#111] border-t border-l border-white/10 rotate-45"></div>
+                                                <div className="absolute top-[calc(100%+12px)] right-0 z-[200] min-w-[260px] bg-[#0D0D0D] rounded-[16px] shadow-[0_30px_90px_rgba(0,0,0,0.8)] border border-white/10 py-3 animate-in fade-in zoom-in duration-200 origin-top-right">
+                                                    <div className="absolute -top-1.5 right-6 w-3 h-3 bg-[#0D0D0D] border-t border-l border-white/10 rotate-45"></div>
                                                     <div className="max-h-[360px] overflow-y-auto custom-scrollbar">
                                                         <button
                                                             onClick={() => {
                                                                 setSelectedCategory(null);
                                                                 setIsCategoryOpen(false);
                                                             }}
-                                                            className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-500 border-b border-white/5 hover:bg-white/5 transition-colors"
+                                                            className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-slate-400 border-b border-white/5 hover:bg-white/5 transition-colors"
                                                         >
                                                             Toutes les catég...
                                                         </button>
@@ -298,9 +298,10 @@ export default function Header() {
                                                                     setSelectedCategory(cat);
                                                                     setIsCategoryOpen(false);
                                                                 }}
-                                                                className={`w-full text-left px-5 py-3 text-[14px] font-medium transition-colors hover:bg-white/5 ${selectedCategory?.id === cat.id ? 'text-[#99cc00] bg-white/5' : 'text-slate-300'} ${cat.parentId ? 'pl-8 text-[13px] border-l-2 border-transparent' : ''}`}
+                                                                className={`w-full text-left px-6 py-3.5 text-[14px] font-bold transition-all hover:bg-[#99cc00]/5 flex items-center justify-between group ${selectedCategory?.id === cat.id ? 'text-[#99cc00] bg-[#99cc00]/5' : 'text-slate-300 hover:text-white'} ${cat.parentId ? 'pl-10 text-[13px] opacity-80' : ''}`}
                                                             >
-                                                                {cat.name}
+                                                                <span className="truncate">{cat.name}</span>
+                                                                {selectedCategory?.id === cat.id && <div className="w-1.5 h-1.5 rounded-full bg-[#99cc00] shadow-[0_0_8px_#99cc00]"></div>}
                                                             </button>
                                                         ))}
                                                     </div>
@@ -320,12 +321,12 @@ export default function Header() {
 
                                 {/* Search Suggestions Panel */}
                                 {showSuggestions && searchQuery.length >= 2 && (
-                                    <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[100] bg-[#0D0D0D] rounded-b-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                                    <div className="absolute top-[calc(100%+1px)] left-0 right-0 z-[200] bg-[#0D0D0D] rounded-b-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                                         <div className="max-h-[500px] overflow-y-auto custom-scrollbar pb-2">
                                             <div className="mt-2">
                                                 <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
                                                     <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
-                                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de catégories</span>
+                                                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-wider">Suggestions de catégories</span>
                                                 </div>
                                                 <div className="mt-1">
                                                     {flatCategories
@@ -349,7 +350,7 @@ export default function Header() {
                                             <div className="mt-4">
                                                 <div className="flex items-center gap-3 px-6 py-2 bg-white/5">
                                                     <div className="w-1.5 h-6 bg-[#99cc00] rounded-full"></div>
-                                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">Suggestions de produits</span>
+                                                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-wider">Suggestions de produits</span>
                                                 </div>
                                                 <div className="mt-2 px-6 space-y-1">
                                                     {suggestedProducts.map(product => (
