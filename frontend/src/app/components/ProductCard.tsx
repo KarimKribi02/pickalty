@@ -150,6 +150,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
                   e.stopPropagation();
                   toggleWishlist(productNumId);
                 }}
+                aria-label={isWishlisted ? "Retirer de la liste de souhaits" : "Ajouter à la liste de souhaits"}
                 title={isWishlisted ? "Retirer de la liste de souhaits" : "Ajouter à la liste de souhaits"}
               >
                 {isWishlisted ? (
@@ -165,6 +166,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
                   e.stopPropagation();
                   toggleCompare(productNumId);
                 }}
+                aria-label={isCompared ? "Retirer du comparateur" : "Ajouter au comparateur"}
                 title={isCompared ? "Retirer du comparateur" : "Ajouter au comparateur"}
               >
                 <RefreshCw size={14} strokeWidth={isCompared ? 2.5 : 1.5} className="sm:w-4 sm:h-4 w-[14px] h-[14px]" />
@@ -251,6 +253,8 @@ export default function ProductCard({ product, className = '', imageClassName = 
                     imageUrl: product.imageUrl
                   });
                 }}
+                aria-label={`Ajouter ${product.name} au panier`}
+                title={`Ajouter ${product.name} au panier`}
                 className="rounded-[8px] flex items-center justify-center transition-colors duration-300 w-8 h-8 sm:w-9 sm:h-9 bg-[#99cc00]/10 text-[#99cc00] lg:group-hover/card:bg-[#99cc00] lg:group-hover/card:text-black shrink-0"
               >
                 <ShoppingCart size={16} strokeWidth={2.5} className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -269,6 +273,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
                 e.stopPropagation();
                 toggleWishlist(productNumId);
               }}
+              aria-label={isWishlisted ? "Retirer de la liste de souhaits" : "Ajouter à la liste de souhaits"}
               title={isWishlisted ? "Retirer de la liste de souhaits" : "Ajouter à la liste de souhaits"}
             >
               {isWishlisted ? (
@@ -284,6 +289,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
                 e.stopPropagation();
                 toggleCompare(productNumId);
               }}
+              aria-label={isCompared ? "Retirer du comparateur" : "Ajouter au comparateur"}
               title={isCompared ? "Retirer du comparateur" : "Ajouter au comparateur"}
             >
               <RefreshCw size={14} strokeWidth={isCompared ? 2.5 : 1.5} className="sm:w-4 sm:h-4 w-[14px] h-[14px]" />

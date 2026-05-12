@@ -309,6 +309,7 @@ export default function Header() {
 
                                         <button
                                             onClick={handleSearch}
+                                            aria-label="Rechercher"
                                             className="flex h-[34px] w-[34px] shrink-0 items-center justify-center bg-[#99cc00] text-black rounded-[7px] transition-all hover:bg-[#b4f500] active:scale-95 shadow-sm"
                                         >
                                             <Search size={18} strokeWidth={3} />
