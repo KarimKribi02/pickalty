@@ -154,7 +154,7 @@ export default function AboutUsPage() {
           </p>
           <div className="flex gap-4">
             <Link
-              href="/products"
+              href="/produits"
               className="group flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black text-[13px] uppercase tracking-wider hover:bg-[#b4f500] transition-all shadow-lg shadow-[#99cc00]/20 hover:-translate-y-1"
             >
               Voir la collection
@@ -478,7 +478,7 @@ export default function AboutUsPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/products"
+              href="/produits"
               className="group inline-flex items-center justify-center gap-2 bg-black text-white px-10 py-4 rounded-xl font-black text-[14px] uppercase tracking-wider hover:bg-black/80 transition-all shadow-xl hover:-translate-y-1"
             >
               Explorer le store

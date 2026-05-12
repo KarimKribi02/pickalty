@@ -104,7 +104,7 @@ export default function ShoppingCartPage() {
                 <h1 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">Votre panier est vide</h1>
                 <p className="text-slate-500 mb-8 max-w-md text-center font-medium">Découvrez nos produits et commencez vos achats dès maintenant.</p>
                 <Link
-                    href="/products"
+                    href="/produits"
                     className="flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-xl shadow-[#99cc00]/20"
                 >
                     Voir la boutique <ArrowRight size={16} />
@@ -190,7 +190,7 @@ export default function ShoppingCartPage() {
 
                                 {/* Details */}
                                 <div className="flex-1 min-w-0">
-                                    <Link href={`/products/${item.productId}`} className="text-xl font-bold text-white hover:text-[#99cc00] transition-colors block mb-2 truncate">
+                                    <Link href={`/produits/${item.productId}`} className="text-xl font-bold text-white hover:text-[#99cc00] transition-colors block mb-2 truncate">
                                         {item.name}
                                     </Link>
                                     <div className="flex items-center gap-6 mb-4">
@@ -234,7 +234,7 @@ export default function ShoppingCartPage() {
                         ))}
 
                         <div className="pt-8 border-t border-white/5 flex items-center justify-between">
-                            <Link href="/products" className="text-xs font-black uppercase tracking-widest text-slate-500 hover:text-[#99cc00] flex items-center gap-2 transition-colors">
+                            <Link href="/produits" className="text-xs font-black uppercase tracking-widest text-slate-500 hover:text-[#99cc00] flex items-center gap-2 transition-colors">
                                 <ArrowRight size={14} className="rotate-180" /> Continuer vos achats
                             </Link>
                             <button

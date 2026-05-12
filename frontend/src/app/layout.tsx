@@ -8,6 +8,10 @@ import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { CompareProvider } from "./context/CompareContext";
 import { SettingsProvider } from "./context/SettingsContext";
+import { AuthProvider } from "./context/AuthContext";
+import { NotificationProvider } from "./context/NotificationContext";
+import NotificationOverlay from "./components/NotificationOverlay";
+import ScrollToTop from "./components/ScrollToTop";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,14 +19,71 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "MOL Trottinette – Mobilité Urbaine Premium",
-  description: "Leader des trottinettes électriques et accessoires premium au Maroc. Performance, style et service expert.",
-};
+  metadataBase: new URL("https://moltrottinette.com"),
 
-import { AuthProvider } from "./context/AuthContext";
-import { NotificationProvider } from "./context/NotificationContext";
-import NotificationOverlay from "./components/NotificationOverlay";
-import ScrollToTop from "./components/ScrollToTop";
+  title: {
+    default: "MOL Trottinette – Trottinette Électrique au Maroc",
+    template: "%s | MOL Trottinette",
+  },
+
+  description:
+    "Achetez votre trottinette électrique au Maroc chez MOL Trottinette. Dualtron, Ducati, Ecoxtream, Urban Glide, OKAI et plus. Livraison rapide partout au Maroc.",
+
+  keywords: [
+    // general
+    "trottinette électrique maroc",
+    "mol trottinette",
+    "achat trottinette maroc",
+    "trottinette électrique prix maroc",
+    "trottinette livraison maroc",
+    // marques
+    "dualtron maroc",
+    "ducati trottinette maroc",
+    "ecoxtream maroc",
+    "evoscoot maroc",
+    "hezzo maroc",
+    "joyor maroc",
+    "kukirin maroc",
+    "max wheel maroc",
+    "okai maroc",
+    "rock-i maroc",
+    "urban glide maroc",
+  ],
+
+  openGraph: {
+    type: "website",
+    locale: "fr_MA",
+    url: "https://moltrottinette.com",
+    siteName: "MOL Trottinette",
+    title: "MOL Trottinette – Trottinette Électrique au Maroc",
+    description:
+      "Large choix de trottinettes électriques au Maroc. Dualtron, Teverun, Kaabo. Livraison rapide.",
+    images: [
+      {
+        url: "/og-image.jpg", // 1200×630px — zidha f /public
+        width: 1200,
+        height: 630,
+        alt: "MOL Trottinette – Trottinettes électriques au Maroc",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "MOL Trottinette – Trottinette Électrique au Maroc",
+    description: "Large choix de trottinettes électriques au Maroc.",
+    images: ["/og-image.jpg"],
+  },
+
+  alternates: {
+    canonical: "https://moltrottinette.com",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function RootLayout({
   children,
@@ -30,9 +91,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <head>
-        {/* Inline script to prevent flash of wrong theme before React hydrates */}
+        {/* Prevent flash of wrong theme before React hydrates */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -48,11 +109,7 @@ export default function RootLayout({
           }}
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -64,9 +121,7 @@ export default function RootLayout({
                 <WishlistProvider>
                   <CompareProvider>
                     <CartProvider>
-                      <PublicShell>
-                        {children}
-                      </PublicShell>
+                      <PublicShell>{children}</PublicShell>
                       <NotificationOverlay />
                       <ScrollToTop />
                     </CartProvider>

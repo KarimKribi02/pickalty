@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, use } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api, Product, Review } from '../../lib/api';
 import { useWishlist } from '../../context/WishlistContext';
@@ -18,6 +18,7 @@ import { useNotification } from '../../context/NotificationContext';
 import ProductImageZoom from '../../components/ProductImageZoom';
 
 const cleanText = (html: string) => {
+    if (!html) return '';
     return html
         .replace(/<[^>]*>?/gm, '')
         .replace(/&nbsp;/g, ' ')
@@ -28,8 +29,7 @@ const cleanText = (html: string) => {
         .trim();
 };
 
-export default function ProductDetailsPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = use(params);
+export default function ProductDetailsClient({ slug }: { slug: string }) {
     const { showToast } = useNotification();
     const [product, setProduct] = useState<Product | null>(null);
     const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
         async function loadData() {
             try {
                 setLoading(true);
-                const data = await api.getProductById(id);
+                const data = await api.getProductBySlug(slug);
                 setProduct(data);
 
                 if (data) {
@@ -59,10 +59,11 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                     const recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
                     const updated = [data.id, ...recentlyViewed.filter((rid: number) => rid !== data.id)].slice(0, 12);
                     localStorage.setItem('recentlyViewed', JSON.stringify(updated));
+                    
+                    // Load approved reviews from API using the product id from data
+                    const approvedReviews = await api.getProductReviews(data.id);
+                    setReviews(approvedReviews);
                 }
-                // Load approved reviews from API
-                const approvedReviews = await api.getProductReviews(id);
-                setReviews(approvedReviews);
 
                 // Load Settings for WhatsApp ordering
                 const storeSettings = await api.getSettings();
@@ -75,10 +76,11 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
             }
         }
         loadData();
-    }, [id]);
+    }, [slug]);
 
     const handleSubmitReview = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!product) return;
         if (!reviewName || !reviewComment || reviewRating === 0) {
             showToast('Veuillez remplir tous les champs et donner une note.', 'error');
             return;
@@ -86,7 +88,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
         try {
             await api.submitReview({
-                productId: Number(id),
+                productId: Number(product.id),
                 name: reviewName,
                 rating: reviewRating,
                 comment: reviewComment,
@@ -130,7 +132,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
         return (
             <div className="flex h-screen flex-col items-center justify-center gap-4 bg-[#070707]">
                 <h1 className="text-2xl font-bold text-white">Produit non trouvé</h1>
-                <a href="/products" className="text-[#99cc00] hover:underline">Retour à la boutique</a>
+                <Link href="/produits" className="text-[#99cc00] hover:underline">Retour à la boutique</Link>
             </div>
         );
     }
@@ -159,7 +161,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                         <>
                             <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/20 shrink-0" />
                             <Link
-                                href={`/products?categoryId=${product.categoryId}`}
+                                href={`/produits?categoryId=${product.categoryId}`}
                                 className="hover:text-[#99cc00] transition-colors truncate max-w-[80px] xs:max-w-[120px] sm:max-w-none shrink-0"
                             >
                                 {product.category.name}
@@ -428,7 +430,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                     <div className="flex items-center gap-2">
                                         <span className="text-slate-500 font-medium">Catégories :</span>
                                         <Link
-                                            href={`/products?categoryId=${product.categoryId}`}
+                                            href={`/produits?categoryId=${product.categoryId}`}
                                             className="text-[#99cc00] hover:underline"
                                         >
                                             {product.category.name}
@@ -441,7 +443,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                                         {product.tags.map((tag, i) => (
                                             <div key={tag} className="flex items-center group">
                                                 <Link
-                                                    href={`/products?search=${encodeURIComponent(tag)}`}
+                                                    href={`/produits?search=${encodeURIComponent(tag)}`}
                                                     className="hover:underline"
                                                 >
                                                     {tag}

@@ -81,7 +81,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
       className={`h-full min-w-0 ${className}`}
     >
       <Link
-        href={`/products/${product.id}`}
+        href={`/produits/${product.slug || product.id}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={`group/card flex transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] relative h-full bg-[#111] border border-white/5 rounded-[8px] p-3 sm:p-4 min-w-0 ${isList

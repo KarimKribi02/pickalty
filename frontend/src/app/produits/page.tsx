@@ -585,7 +585,7 @@ function ProductListingContent() {
                         const price = Number(product.price);
                         const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
                         return (
-                          <a key={product.id} href={`/products/${product.id}`} className="flex gap-4 group">
+                          <Link key={product.id} href={`/produits/${product.slug || product.id}`} className="flex gap-4 group">
                             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#111] p-1 transition-all group-hover:border-[#99cc00]/20 group-hover:shadow-md">
                               {product.imageUrl ? (
                                 <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
@@ -605,7 +605,7 @@ function ProductListingContent() {
                                 )}
                               </div>
                             </div>
-                          </a>
+                          </Link>
                         );
                       })}
                     </div>

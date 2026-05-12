@@ -150,7 +150,7 @@ export default function WishlistPage() {
                             Coup de foudre ? Ajoutez vos produits préférés ici pour les retrouver plus tard.
                         </p>
                         <Link
-                            href="/products"
+                            href="/produits"
                             className="w-full sm:w-auto flex items-center justify-center min-h-[44px] px-10 py-3 bg-[#99cc00] text-black font-black uppercase tracking-widest text-sm rounded-xl shadow-lg hover:bg-[#b4f500] transition-all active:scale-95"
                         >
                             Découvrir la Boutique
@@ -183,7 +183,7 @@ export default function WishlistPage() {
 
                                         {/* Product Image */}
                                         <Link
-                                            href={`/products/${product.id}`}
+                                            href={`/produits/${product.slug || product.id}`}
                                             className="relative w-full aspect-square bg-[#0d0d0d] flex items-center justify-center overflow-hidden"
                                         >
                                             {product.imageUrl ? (
@@ -205,7 +205,7 @@ export default function WishlistPage() {
 
                                         {/* Card body */}
                                         <div className="flex flex-1 flex-col p-4">
-                                            <Link href={`/products/${product.id}`}>
+                                            <Link href={`/produits/${product.slug || product.id}`}>
                                                 <h3
                                                     style={{ fontSize: 'clamp(0.8rem, 1.5vw, 0.95rem)' }}
                                                     className="font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#99cc00] transition-colors"
@@ -257,7 +257,7 @@ export default function WishlistPage() {
                         {/* Bottom CTA */}
                         <div className="flex justify-center mt-10 sm:mt-16">
                             <Link
-                                href="/products"
+                                href="/produits"
                                 className="w-full sm:w-auto flex items-center justify-center min-h-[44px] px-10 py-3 border border-white/10 rounded-xl font-black uppercase tracking-widest text-white bg-white/5 hover:bg-white/10 hover:border-[#99cc00]/30 transition-all text-sm text-center"
                             >
                                 Explorer plus de produits
@@ -311,7 +311,7 @@ export default function WishlistPage() {
                                 {recentlyViewed.map((product) => (
                                     <Link
                                         key={product.id}
-                                        href={`/products/${product.id}`}
+                                        href={`/produits/${product.slug || product.id}`}
                                         className="shrink-0 group flex flex-col"
                                         style={{
                                             scrollSnapAlign: 'start',

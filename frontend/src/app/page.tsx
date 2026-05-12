@@ -161,6 +161,7 @@ export default function HomePage() {
 
         return {
           id: p.id,
+          slug: p.slug,
           image: p.imageUrl || '/placeholder-product.png',
           name: p.name,
           price: `${Number(p.price).toLocaleString('fr-MA')} MAD`,
@@ -432,7 +433,7 @@ export default function HomePage() {
               </motion.p>
 
               <div className="flex gap-5 pt-2">
-                <Link href="/products" className="px-12 py-4.5 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
+                <Link href="/produits" className="px-12 py-4.5 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
                   VOIR NOS TROTTINETTES
                 </Link>
                 <Link href="#categories" className="px-12 py-4.5 border-2 border-white/10 hover:border-white/20 text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] transition-all">
@@ -476,14 +477,14 @@ export default function HomePage() {
                       pointerEvents: currentSlide === index ? 'auto' : 'none',
                     }}
                   >
-                    <Link href={`/products/${slide.id}`} className="relative w-full h-full flex items-center justify-center cursor-pointer group/card">
+                    <Link href={`/produits/${slide.slug || slide.id}`} className="relative w-full h-full flex items-center justify-center cursor-pointer group/card">
                       <img src={slide.image} alt={slide.name} className="w-full h-full object-contain transition-transform duration-700 group-hover/card:scale-110 drop-shadow-[0_30px_80px_rgba(0,0,0,0.8)]" />
                     </Link>
                   </div>
                 ))}
               </div>
 
-              <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="absolute left-[-10%] bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-5 py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[200px] cursor-pointer hover:scale-105 transition-transform" style={{ background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(153, 204, 0, 0.15))` }}>
+              <Link href={`/produits/${heroSlides[currentSlide]?.slug || heroSlides[currentSlide]?.id}`} className="absolute left-[-10%] bottom-[12%] z-20 backdrop-blur-xl border border-white/5 px-5 py-4 rounded-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.6)] floating-reverse -rotate-3 max-w-[200px] cursor-pointer hover:scale-105 transition-transform" style={{ background: `linear-gradient(135deg, rgba(26, 26, 26, 0.4), rgba(153, 204, 0, 0.15))` }}>
                 <div className="flex items-center gap-2 mb-1.5"><div className="w-1.5 h-1.5 rounded-full bg-[#99cc00] animate-pulse" /><span className="text-[9px] font-black text-[#99cc00] uppercase tracking-widest">Disponible</span></div>
                 <p className="text-white font-black text-sm uppercase tracking-tight leading-tight truncate">{heroSlides[currentSlide]?.name}</p>
                 <p className="text-[#99cc00] font-black text-sm mt-1">{heroSlides[currentSlide]?.price}</p>
@@ -577,7 +578,7 @@ export default function HomePage() {
             </p>
 
             <div className="pt-2 hidden">
-              <Link href="/products" className="inline-block px-8 py-3 bg-[#99cc00] text-black rounded-xl font-black text-[12px] uppercase tracking-[0.15em] shadow-lg shadow-[#99cc00]/20">
+              <Link href="/produits" className="inline-block px-8 py-3 bg-[#99cc00] text-black rounded-xl font-black text-[12px] uppercase tracking-[0.15em] shadow-lg shadow-[#99cc00]/20">
                 VOIR LA BOUTIQUE
               </Link>
             </div>
@@ -601,7 +602,7 @@ export default function HomePage() {
                     className="relative z-10 w-full flex flex-col items-center"
                   >
                     {/* Grounded Product Image - Scaled up for better presence */}
-                    <Link href={`/products/${heroSlides[currentSlide]?.id}`} className="block w-full translate-y-[60px] z-10 scale-125 sm:scale-110">
+                    <Link href={`/produits/${heroSlides[currentSlide]?.slug || heroSlides[currentSlide]?.id}`} className="block w-full translate-y-[60px] z-10 scale-125 sm:scale-110">
                       <img
                         src={heroSlides[currentSlide]?.image}
                         alt={heroSlides[currentSlide]?.name}
@@ -616,7 +617,7 @@ export default function HomePage() {
 
                     {/* CTA Button under image (Mobile & Tablet) */}
                     <div className="relative z-30 translate-y-[80px] md:translate-y-[90px] mb-12 md:mb-20 scale-90 md:scale-100">
-                      <Link href="/products" className="inline-block px-10 md:px-12 py-3.5 md:py-4 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-xl md:rounded-2xl font-black text-[12px] md:text-sm uppercase tracking-[0.15em] md:tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
+                      <Link href="/produits" className="inline-block px-10 md:px-12 py-3.5 md:py-4 bg-[#99cc00] hover:bg-[#b4f500] text-black rounded-xl md:rounded-2xl font-black text-[12px] md:text-sm uppercase tracking-[0.15em] md:tracking-[0.2em] shadow-2xl shadow-[#99cc00]/40 transition-all transform hover:-translate-y-1">
                         VOIR LA BOUTIQUE
                       </Link>
                     </div>
@@ -974,7 +975,7 @@ export default function HomePage() {
                     {brands.map(brand => (
                       <Link
                         key={`brand-1-${brand.id}`}
-                        href={`/products?brandId=${brand.id}`}
+                        href={`/produits?brandId=${brand.id}`}
                         className="transition-transform duration-500 ease-out hover:scale-110 shrink-0"
                       >
                         <img
@@ -1016,7 +1017,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
 
             {/* Card 1: Sécurité */}
-            <Link href="/products" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
+            <Link href="/produits" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
               <div className="flex flex-col sm:flex-row h-full">
                 <div className="w-full sm:w-[50%] md:w-[60%] h-[220px] sm:h-full relative overflow-hidden">
                   <img
@@ -1058,7 +1059,7 @@ export default function HomePage() {
             </Link>
 
             {/* Card 2: Performance */}
-            <Link href="/products" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
+            <Link href="/produits" className="group relative min-h-[420px] sm:h-[280px] md:h-[320px] lg:h-[320px] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl hover:shadow-[#99cc00]/5 transition-all duration-700 bg-[#0a0a0a]">
               <div className="flex flex-col-reverse sm:flex-row h-full">
                 <div className="flex-1 bg-[#0a0a0a] flex flex-col justify-center p-6 sm:p-8 lg:p-12 relative z-20 border-t sm:border-t-0 sm:border-r border-white/5 text-left">
                   <div className="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-px bg-white/10" />
@@ -1212,7 +1213,7 @@ export default function HomePage() {
               Profitez de la livraison offerte sur toutes vos commandes de trottinettes électriques.
             </p>
             <Link
-              href="/products"
+              href="/produits"
               className="group relative px-8 py-4 bg-[#99cc00] rounded-full overflow-hidden flex items-center gap-4 transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_20px_40px_-15px_rgba(153,204,0,0.4)] w-fit mx-auto lg:mx-0"
             >
               <span className="relative z-10 text-[11px] font-black text-black uppercase tracking-[0.2em]">

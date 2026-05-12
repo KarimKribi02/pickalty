@@ -21,8 +21,8 @@ const MobileBottomNav = () => {
     const { totalItems } = useCart();
     const { count: wishlistCount } = useWishlist();
 
-    const isShopPage = pathname === '/products' || pathname?.startsWith('/products/');
-    const isActuallyShop = pathname === '/products'; // Only show filter on main shop page
+    const isShopPage = pathname === '/produits' || pathname?.startsWith('/produits/');
+    const isActuallyShop = pathname === '/produits'; // Only show filter on main shop page
 
     const navItems: NavItem[] = [
         {
@@ -34,8 +34,8 @@ const MobileBottomNav = () => {
         {
             label: 'Boutique',
             icon: Store,
-            href: '/products',
-            active: pathname === '/products',
+            href: '/produits',
+            active: pathname === '/produits',
         },
         {
             label: 'Panier',

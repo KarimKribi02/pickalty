@@ -17,6 +17,7 @@ export interface Category {
 export interface Product {
     id: number;
     name: string;
+    slug: string | null;
     sku: string | null;
     price: number;
     oldPrice?: number | null;
@@ -269,7 +270,8 @@ function fixImageUrls<T>(data: T): T {
 // ─── Fetch Helpers ────────────────────────────────────────────────────────────
 
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-    const token = Cookies.get('auth_token');
+    const isBrowser = typeof window !== 'undefined';
+    const token = isBrowser ? Cookies.get('auth_token') : null;
     const baseUrl = API_BASE.replace(/\/$/, '');
     const cleanPath = path.replace(/^\//, '');
     const url = `${baseUrl}/${cleanPath}`;
@@ -316,6 +318,7 @@ export const api = {
     getProductStats: () => apiFetch<ProductStats>('/products/stats'),
     getTags: () => apiFetch<string[]>('/products/tags'),
     getProductById: (id: string | number) => apiFetch<Product>(`/products/${id}`),
+    getProductBySlug: (slug: string) => apiFetch<Product>(`/products/slug/${slug}`),
     createProduct: (data: Partial<Product> & { categoryName?: string }) => apiFetch<Product>('/products', {
         method: 'POST',
         body: JSON.stringify(data),

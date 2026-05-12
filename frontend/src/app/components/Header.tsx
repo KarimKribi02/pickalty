@@ -109,7 +109,7 @@ export default function Header() {
 
         setShowSuggestions(false);
         setIsMobileSearchOpen(false);
-        router.push(`/products?${params.toString()}`);
+        router.push(`/produits?${params.toString()}`);
     };
 
     return (
@@ -354,7 +354,7 @@ export default function Header() {
                                                         <button
                                                             key={product.id}
                                                             onClick={() => {
-                                                                router.push(`/products/${product.id}`);
+                                                                router.push(`/produits/${product.slug || product.id}`);
                                                                 setShowSuggestions(false);
                                                             }}
                                                             className="w-full flex items-center gap-4 p-2 rounded-lg hover:bg-white/5 transition-colors group text-left"

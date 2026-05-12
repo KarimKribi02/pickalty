@@ -17,6 +17,9 @@ export class Product {
     @Column()
     name: string;
 
+    @Column({ unique: true, nullable: true })
+    slug: string;
+
     @Column({ nullable: true })
     sku: string;
 

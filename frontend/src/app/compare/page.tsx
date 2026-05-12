@@ -134,7 +134,7 @@ export default function ComparePage() {
                     <p className="text-slate-500 max-w-md mb-10 font-medium leading-relaxed text-sm sm:text-base">
                         Parcourez notre catalogue et cliquez sur l'icône de comparaison pour voir les produits côte à côte.
                     </p>
-                    <Link href="/products" className="flex items-center gap-2 px-8 py-4 min-h-[44px] bg-[#99cc00] text-black font-black rounded-2xl hover:-translate-y-1 transition-all active:scale-95">
+                    <Link href="/produits" className="flex items-center gap-2 px-8 py-4 min-h-[44px] bg-[#99cc00] text-black font-black rounded-2xl hover:-translate-y-1 transition-all active:scale-95">
                         <ArrowLeft size={18} strokeWidth={2.5} />
                         Retourner à la boutique
                     </Link>
@@ -283,7 +283,7 @@ export default function ComparePage() {
 
                                             {/* Commander button — full width, 44px min-height */}
                                             <Link
-                                                href={`/products/${product.id}`}
+                                                href={`/produits/${product.slug || product.id}`}
                                                 className="w-full min-h-[44px] py-3 px-3 bg-[#99cc00] text-black font-black text-[11px] sm:text-[13px] rounded-xl hover:bg-[#b4f500] transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider mt-auto"
                                             >
                                                 <ShoppingCart size={14} strokeWidth={2.5} />
@@ -296,7 +296,7 @@ export default function ComparePage() {
                                             className="group flex flex-col items-center justify-center bg-white/[0.02] border-b border-white/5"
                                             style={{ minHeight: 340 }}
                                         >
-                                            <Link href="/products" className="flex flex-col items-center gap-3 text-center p-6">
+                                            <Link href="/produits" className="flex flex-col items-center gap-3 text-center p-6">
                                                 <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-[#99cc00] group-hover:text-black transition-all">
                                                     <Plus size={22} />
                                                 </div>
@@ -342,20 +342,19 @@ export default function ComparePage() {
                         </div>
                     </div>
 
-                    {/* Promo */}
-                    <div className="bg-[#99cc00] rounded-[2rem] p-7 sm:p-10 relative overflow-hidden">
+                    {/* Promo - Now Free Delivery */}
+                    <div className="bg-[#99cc00] rounded-[2rem] p-7 sm:p-10 relative overflow-hidden group">
                         <div className="relative z-10">
-                            <h3 className="text-xl sm:text-2xl font-black text-black mb-3 italic uppercase">Offre Mobilité</h3>
-                            <p className="text-black/60 font-black mb-8 leading-relaxed max-w-[85%] uppercase tracking-tighter text-sm sm:text-base">
-                                -10% sur tous les accessoires avec le code{' '}
-                                <span className="text-black bg-white px-2 py-0.5 rounded">MOL2026</span>
+                            <h3 className="text-xl sm:text-2xl font-black text-black mb-3 italic uppercase">Livraison Offerte</h3>
+                            <p className="text-black font-bold mb-8 leading-relaxed max-w-[85%] uppercase tracking-tight text-sm sm:text-base">
+                                Profitez de la livraison gratuite sur toutes nos trottinettes électriques partout au Maroc.
                             </p>
-                            <button className="min-h-[44px] bg-black text-white px-8 py-3 rounded-xl font-black uppercase text-xs hover:bg-black/80 transition-all active:scale-95 shadow-lg">
-                                En profiter
-                            </button>
+                            <Link href="/produits" className="inline-flex min-h-[44px] bg-black text-white px-8 py-3 rounded-xl font-black uppercase text-xs hover:bg-black/80 transition-all active:scale-95 shadow-lg items-center justify-center">
+                                Voir la boutique
+                            </Link>
                         </div>
-                        <div className="absolute right-0 bottom-0 opacity-10 rotate-12 translate-x-1/4 translate-y-1/4 text-black">
-                            <Tag size={140} className="fill-current" />
+                        <div className="absolute right-0 bottom-0 opacity-10 rotate-12 translate-x-1/4 translate-y-1/4 text-black group-hover:scale-110 transition-transform duration-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-truck"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-5l-4-4h-3v10"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
                         </div>
                     </div>
                 </div>

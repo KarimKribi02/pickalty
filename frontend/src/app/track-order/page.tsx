@@ -237,7 +237,7 @@ export default function TrackOrderPage() {
                         <Link href="/contact" className="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all">
                             Contacter le support
                         </Link>
-                        <Link href="/products" className="px-6 py-3 rounded-xl bg-[#99cc00]/10 border border-[#99cc00]/20 text-[#99cc00] text-xs font-black uppercase tracking-widest hover:bg-[#99cc00]/20 transition-all">
+                        <Link href="/produits" className="px-6 py-3 rounded-xl bg-[#99cc00]/10 border border-[#99cc00]/20 text-[#99cc00] text-xs font-black uppercase tracking-widest hover:bg-[#99cc00]/20 transition-all">
                             Continuer mes achats
                         </Link>
                     </div>

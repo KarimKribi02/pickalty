@@ -85,7 +85,7 @@ export default function Navbar() {
 
     const mainNavItems = [
         { name: 'Accueil', href: '/', icon: <Home size={18} /> },
-        { name: 'Boutique', href: '/products', icon: <Store size={18} /> },
+        { name: 'Boutique', href: '/produits', icon: <Store size={18} /> },
         { name: 'Nos Marques', href: '/marques', icon: <ShieldCheck size={18} /> },
         { name: 'À Propos', href: '/about', icon: <Info size={18} /> },
     ];
@@ -142,7 +142,7 @@ export default function Navbar() {
                                                 return (
                                                     <Link
                                                         key={cat.id}
-                                                        href={`/products?categoryId=${cat.id}`}
+                                                        href={`/produits?categoryId=${cat.id}`}
                                                         onMouseEnter={() => {
                                                             setTimeout(() => {
                                                                 setHoveredCatId(cat.id);
@@ -169,7 +169,7 @@ export default function Navbar() {
                                             <div className="border-t border-white/5 my-2 mx-6"></div>
 
                                             <Link
-                                                href="/products?sort=newest"
+                                                href="/produits?sort=newest"
                                                 onClick={() => setIsMenuOpen(false)}
                                                 onMouseEnter={() => { setTimeout(() => { setHoveredCatId(null); setHoveredSubCatId(null); }, 100); }}
                                                 className="flex items-center px-12 py-[12px] text-[15px] font-bold text-white/60 hover:text-[#99cc00] bg-transparent hover:bg-white/5 transition-colors"
@@ -177,7 +177,7 @@ export default function Navbar() {
                                                 Nouveautés
                                             </Link>
                                             <Link
-                                                href="/products?onSale=true"
+                                                href="/produits?onSale=true"
                                                 onClick={() => setIsMenuOpen(false)}
                                                 onMouseEnter={() => { setTimeout(() => { setHoveredCatId(null); setHoveredSubCatId(null); }, 100); }}
                                                 className="flex items-center px-12 py-[12px] text-[15px] font-bold text-white/60 hover:text-[#99cc00] bg-transparent hover:bg-white/5 transition-colors"
@@ -195,7 +195,7 @@ export default function Navbar() {
                                                 return (
                                                     <Link
                                                         key={sub.id}
-                                                        href={`/products?categoryId=${sub.id}`}
+                                                        href={`/produits?categoryId=${sub.id}`}
                                                         onMouseEnter={() => {
                                                             setTimeout(() => {
                                                                 setHoveredSubCatId(sub.id);
@@ -400,7 +400,7 @@ export default function Navbar() {
                                         <div key={cat.id} className="overflow-hidden">
                                             <div className="flex items-center justify-between">
                                                 <Link
-                                                    href={`/products?categoryId=${cat.id}`}
+                                                    href={`/produits?categoryId=${cat.id}`}
                                                     onClick={() => setIsMobileMenuOpen(false)}
                                                     className="flex-1 px-4 py-3 text-[14px] font-bold text-white/60 hover:text-[#99cc00] transition-colors"
                                                 >
@@ -422,7 +422,7 @@ export default function Navbar() {
                                                         {cat.children!.map((sub) => (
                                                             <Link
                                                                 key={sub.id}
-                                                                href={`/products?categoryId=${sub.id}`}
+                                                                href={`/produits?categoryId=${sub.id}`}
                                                                 onClick={() => setIsMobileMenuOpen(false)}
                                                                 className="block px-8 py-2.5 text-[13px] font-bold text-white/40 hover:text-[#99cc00]"
                                                             >
@@ -439,14 +439,14 @@ export default function Navbar() {
                                 <div className="border-t border-white/5 my-4 mx-4"></div>
 
                                 <Link
-                                    href="/products?sort=newest"
+                                    href="/produits?sort=newest"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className="block px-4 py-3 text-[14px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
                                 >
                                     Nouveautés
                                 </Link>
                                 <Link
-                                    href="/products?onSale=true"
+                                    href="/produits?onSale=true"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className="block px-4 py-3 text-[14px] font-bold text-[#99cc00] hover:bg-white/5 transition-colors uppercase tracking-widest"
                                 >

@@ -99,7 +99,7 @@ export default function Footer() {
                                 categories.map((cat) => (
                                     <li key={cat.id}>
                                         <Link
-                                            href={`/products?categoryId=${cat.id}`}
+                                            href={`/produits?categoryId=${cat.id}`}
                                             className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors"
                                         >
                                             {cat.name}
@@ -108,12 +108,12 @@ export default function Footer() {
                                 ))
                             ) : (
                                 <>
-                                    <li><Link href="/products?search=Trottinettes" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Trottinettes</Link></li>
-                                    <li><Link href="/products?search=Accessoires" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Accessoires</Link></li>
-                                    <li><Link href="/products?search=Batteries" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Batteries</Link></li>
-                                    <li><Link href="/products?search=Protections" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Protections</Link></li>
-                                    <li><Link href="/products?search=Pieces" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Pièces Détachées</Link></li>
-                                    <li><Link href="/products?search=Entretien" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Entretien</Link></li>
+                                    <li><Link href="/produits?search=Trottinettes" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Trottinettes</Link></li>
+                                    <li><Link href="/produits?search=Accessoires" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Accessoires</Link></li>
+                                    <li><Link href="/produits?search=Batteries" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Batteries</Link></li>
+                                    <li><Link href="/produits?search=Protections" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Protections</Link></li>
+                                    <li><Link href="/produits?search=Pieces" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Pièces Détachées</Link></li>
+                                    <li><Link href="/produits?search=Entretien" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Entretien</Link></li>
                                 </>
                             )}
                         </ul>

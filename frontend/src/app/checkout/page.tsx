@@ -80,7 +80,7 @@ export default function CheckoutPage() {
                                 Voir mon Panier
                             </Link>
                             <Link 
-                                href="/products"
+                                href="/produits"
                                 className="w-full sm:w-auto px-12 py-5 bg-white/5 border border-white/10 text-white font-black uppercase text-xs tracking-[0.2em] rounded-2xl hover:bg-white/10 transition-all flex items-center justify-center gap-3"
                             >
                                 Explorer la Boutique

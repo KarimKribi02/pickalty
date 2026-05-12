@@ -5,6 +5,7 @@ import { Product } from './product.entity';
 import { Category } from '../categories/category.entity';
 import { CategoriesService } from '../categories/categories.service';
 import { CreateProductDto, UpdateProductDto } from './dto/create-product.dto';
+import { generateSlug } from '../utils/slug';
 
 @Injectable()
 export class ProductsService {
@@ -131,6 +132,9 @@ export class ProductsService {
 
     async create(data: CreateProductDto): Promise<Product> {
         const product = this.productRepository.create(data);
+        if (!product.slug && product.name) {
+            product.slug = await this.generateUniqueSlug(product.name);
+        }
         const saved = await this.productRepository.save(product);
         await this.categoriesService.syncActiveStatus();
         return saved;
@@ -161,18 +165,59 @@ export class ProductsService {
         } as any;
     }
 
+    async findBySlug(slug: string): Promise<Product | null> {
+        const qb = this.productRepository.createQueryBuilder('product')
+            .leftJoinAndSelect('product.category', 'category')
+            .leftJoinAndSelect('product.brand', 'brand')
+            .leftJoin('reviews', 'review', 'review.productId = product.id AND review.status = :status', { status: 'approved' })
+            .addSelect('AVG(review.rating)', 'product_ratingAvg')
+            .addSelect('COUNT(review.id)', 'product_reviewCount')
+            .where('product.slug = :slug', { slug })
+            .groupBy('product.id')
+            .addGroupBy('category.id')
+            .addGroupBy('brand.id');
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        if (entities.length === 0) return null;
+
+        const entity = entities[0];
+        const rawItem = raw[0];
+
+        return {
+            ...entity,
+            ratingAvg: rawItem ? parseFloat(rawItem.product_ratingAvg) || 0 : 0,
+            reviewCount: rawItem ? parseInt(rawItem.product_reviewCount) || 0 : 0,
+        } as any;
+    }
+
     async update(id: number, data: UpdateProductDto): Promise<Product> {
-        const updateResult = await this.productRepository.update(id, data);
-        if (updateResult.affected === 0) {
-            throw new Error('Product not found');
+        const product = await this.productRepository.findOne({ where: { id } });
+        if (!product) throw new Error('Product not found');
+
+        // If name changed, update slug
+        if (data.name && data.name !== product.name) {
+            data.slug = await this.generateUniqueSlug(data.name);
         }
 
+        await this.productRepository.update(id, data);
         const updatedProduct = await this.findOne(id);
         if (!updatedProduct) {
             throw new Error('Product not found after update');
         }
         await this.categoriesService.syncActiveStatus();
         return updatedProduct;
+    }
+
+    private async generateUniqueSlug(name: string): Promise<string> {
+        const baseSlug = generateSlug(name);
+        let slug = baseSlug;
+        let counter = 1;
+
+        while (await this.productRepository.findOne({ where: { slug } })) {
+            slug = `${baseSlug}-${counter}`;
+            counter++;
+        }
+        return slug;
     }
 
     async remove(id: number): Promise<void> {

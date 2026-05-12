@@ -84,7 +84,7 @@ export default function MarquesPage() {
                         {brands.map((brand) => (
                             <motion.div key={brand.id} variants={itemVariants}>
                                 <Link
-                                    href={`/products?brandId=${brand.id}`}
+                                    href={`/produits?brandId=${brand.id}`}
                                     className="bg-[#111] border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] hover:border-white/20 transition-all duration-500 group cursor-pointer aspect-square sm:aspect-auto sm:h-[180px]"
                                 >
                                     {/* Logo Container */}

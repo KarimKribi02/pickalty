@@ -8,6 +8,10 @@ export class CreateProductDto {
   @IsOptional()
   sku?: string;
 
+  @IsString()
+  @IsOptional()
+  slug?: string;
+
   @IsNumber()
   price: number;
 
@@ -65,6 +69,10 @@ export class UpdateProductDto {
   @IsString()
   @IsOptional()
   sku?: string;
+
+  @IsString()
+  @IsOptional()
+  slug?: string;
 
   @IsNumber()
   @IsOptional()

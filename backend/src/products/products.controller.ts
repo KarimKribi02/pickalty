@@ -60,6 +60,13 @@ export class ProductsController {
         return this.productsService.getUniqueTags();
     }
 
+    @Get('slug/:slug')
+    async findBySlug(@Param('slug') slug: string) {
+        const product = await this.productsService.findBySlug(slug);
+        if (!product) throw new NotFoundException(`Product with slug ${slug} not found`);
+        return product;
+    }
+
     @Get(':id')
     async findOne(@Param('id') id: string) {
         const product = await this.productsService.findOne(Number(id));

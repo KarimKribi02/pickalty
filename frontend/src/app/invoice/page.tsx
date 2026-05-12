@@ -98,7 +98,7 @@ function InvoiceContent() {
                     Nous n'avons trouvé aucune trace de cette commande.
                 </p>
                 <Link
-                    href="/products"
+                    href="/produits"
                     className="flex items-center gap-2 bg-[#99cc00] text-black px-8 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#b4f500] transition-colors shadow-lg shadow-[#99cc00]/20"
                 >
                     <ArrowLeft size={16} /> Retour à la boutique
@@ -199,7 +199,7 @@ function InvoiceContent() {
                 {/* Floating Action Bar */}
                 <div className="flex flex-col sm:flex-row justify-between items-center bg-[#111] p-4 rounded-2xl shadow-sm border border-white/5 mb-8 gap-4 print:hidden mx-2 sm:mx-0">
                     <Link
-                        href={orderId ? "/admin/orders" : "/products"}
+                        href={orderId ? "/admin/orders" : "/produits"}
                         className="flex items-center text-[11px] sm:text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors"
                     >
                         <ArrowLeft size={16} className="mr-2" /> {orderId ? "Retour aux commandes" : "Continuer vos achats"}

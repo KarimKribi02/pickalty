@@ -14,7 +14,7 @@ export default function OrderConfirmationPage() {
                 <h2 className="text-xl font-bold leading-tight tracking-tight italic uppercase">MOL <span className="text-[#99cc00]">Trottinette</span></h2>
               </div>
               <nav className="hidden md:flex items-center gap-8">
-                <Link className="text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-[#99cc00] transition-colors" href="/products">Boutique</Link>
+                <Link className="text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-[#99cc00] transition-colors" href="/produits">Boutique</Link>
                 <Link className="text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-[#99cc00] transition-colors" href="/about">À Propos</Link>
                 <Link className="text-slate-400 text-sm font-bold uppercase tracking-widest hover:text-[#99cc00] transition-colors" href="/contact">Support</Link>
               </nav>
@@ -84,7 +84,7 @@ export default function OrderConfirmationPage() {
               </div>
 
               <div className="flex flex-col items-center gap-6 pt-4">
-                <Link href="/products" className="bg-[#99cc00] hover:bg-[#b4f500] text-black px-10 py-4 rounded-2xl font-black text-lg shadow-2xl shadow-[#99cc00]/20 transition-all flex items-center gap-2 uppercase tracking-widest italic">
+                <Link href="/produits" className="bg-[#99cc00] hover:bg-[#b4f500] text-black px-10 py-4 rounded-2xl font-black text-lg shadow-2xl shadow-[#99cc00]/20 transition-all flex items-center gap-2 uppercase tracking-widest italic">
                   Continuer mes Achats
                   <span className="material-symbols-outlined">arrow_forward</span>
                 </Link>
