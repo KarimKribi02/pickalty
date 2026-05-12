@@ -186,7 +186,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
             <ProductRating
               productId={product.id}
               starSize={isList ? 12 : 10}
-              textSize={isList ? "text-[11px] sm:text-[13px] ml-1.5" : "text-[10px] sm:text-[12px] ml-1.5 text-slate-500"}
+              textSize={isList ? "text-[11px] sm:text-[13px] ml-1.5" : "text-[10px] sm:text-[12px] ml-1.5 text-slate-400"}
               initialAvg={product.ratingAvg}
               initialCount={product.reviewCount}
             />
@@ -201,7 +201,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
                   {price.toLocaleString('fr-MA', { minimumFractionDigits: 2 }).replace('.', ',')} <span className="text-[13px] sm:text-[15px]">MAD</span>
                 </span>
                 {isOnSale && oldPrice && (
-                  <span className="text-slate-500 line-through leading-none font-normal text-[12px] sm:text-[15px]">
+                  <span className="text-slate-400 line-through leading-none font-normal text-[12px] sm:text-[15px]">
                     {oldPrice.toLocaleString('fr-MA', { minimumFractionDigits: 2 }).replace('.', ',')} MAD
                   </span>
                 )}
@@ -231,7 +231,7 @@ export default function ProductCard({ product, className = '', imageClassName = 
               {/* Price Area Grid */}
               <div className="flex flex-col justify-end min-w-0">
                 {isOnSale && oldPrice ? (
-                  <span className="text-slate-500 line-through leading-none font-normal text-[11px] sm:text-[12px] mb-1 sm:mb-1.5 truncate">
+                  <span className="text-slate-400 line-through leading-none font-normal text-[11px] sm:text-[12px] mb-1 sm:mb-1.5 truncate">
                     {oldPrice.toLocaleString('fr-MA', { minimumFractionDigits: 2 }).replace('.', ',')} MAD
                   </span>
                 ) : (

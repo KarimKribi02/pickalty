@@ -11,7 +11,7 @@ export default function ConfidentialitePage() {
                     <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
                         Politique de <span className="text-[#99cc00]">Confidentialité</span>
                     </h1>
-                    <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto italic">
+                    <p className="text-lg text-slate-400 font-medium max-w-2xl mx-auto italic">
                         La protection de vos données personnelles est une priorité absolue chez MOL Trottinette. Découvrez comment nous gérons vos informations en toute transparence.
                     </p>
                 </div>
@@ -21,7 +21,7 @@ export default function ConfidentialitePage() {
                 <div className="space-y-16">
                     {/* Intro */}
                     <div className="prose prose-invert max-w-none">
-                        <p className="text-slate-500 font-medium leading-[1.8] text-[17px]">
+                        <p className="text-slate-400 font-medium leading-[1.8] text-[17px]">
                             Cette politique de confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos données à caractère personnel lorsque vous utilisez notre site web <span className="text-[#99cc00] font-bold">moltrottinette.ma</span> et nos services associés. En utilisant notre site, vous acceptez les pratiques décrites dans cette politique.
                         </p>
                     </div>
@@ -34,7 +34,7 @@ export default function ConfidentialitePage() {
                             </div>
                             <h2 className="text-lg font-black text-white uppercase italic leading-tight">Collecte des Données</h2>
                         </div>
-                        <div className="text-slate-500 font-medium leading-relaxed space-y-4">
+                        <div className="text-slate-400 font-medium leading-relaxed space-y-4">
                             <p>Nous collectons les informations que vous nous fournissez directement :</p>
                             <ul className="list-disc pl-6 space-y-2">
                                 <li>Informations d'identification (Nom, prénom, adresse e-mail, numéro de téléphone).</li>
@@ -55,7 +55,7 @@ export default function ConfidentialitePage() {
                             </div>
                             <h2 className="text-lg font-black text-white uppercase italic leading-tight">Utilisation des Informations</h2>
                         </div>
-                        <div className="text-slate-500 font-medium leading-relaxed space-y-4">
+                        <div className="text-slate-400 font-medium leading-relaxed space-y-4">
                             <p>Les données collectées sont utilisées pour les finalités suivantes :</p>
                             <ul className="list-disc pl-6 space-y-2">
                                 <li>Traitement et expédition de vos commandes.</li>
@@ -76,7 +76,7 @@ export default function ConfidentialitePage() {
                             </div>
                             <h2 className="text-lg font-black text-white uppercase italic leading-tight">Sécurité & Protection</h2>
                         </div>
-                        <div className="text-slate-500 font-medium leading-relaxed">
+                        <div className="text-slate-400 font-medium leading-relaxed">
                             <p>Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, altération ou divulgation. Nos systèmes sont régulièrement mis à jour pour garantir un niveau de protection optimal.</p>
                         </div>
                     </div>
@@ -91,7 +91,7 @@ export default function ConfidentialitePage() {
                             </div>
                             <h2 className="text-lg font-black text-white uppercase italic leading-tight">Vos Droits</h2>
                         </div>
-                        <div className="text-slate-500 font-medium leading-relaxed">
+                        <div className="text-slate-400 font-medium leading-relaxed">
                             <p>Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et d'opposition aux données vous concernant. Pour exercer ces droits, vous pouvez nous contacter à tout moment.</p>
                         </div>
                     </div>
@@ -99,7 +99,7 @@ export default function ConfidentialitePage() {
 
                 {/* Footer Note */}
                 <div className="mt-24 pt-12 border-t border-white/5 text-center">
-                    <p className="text-slate-600 text-sm font-bold uppercase tracking-widest">Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                    <p className="text-slate-400 text-sm font-bold uppercase tracking-widest">Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                 </div>
             </div>
         </div>

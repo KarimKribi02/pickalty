@@ -46,7 +46,7 @@ export default function ConditionsGeneralesPage() {
                     <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
                         Conditions <span className="text-[#99cc00]">Générales</span>
                     </h1>
-                    <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto italic">
+                    <p className="text-lg text-slate-400 font-medium max-w-2xl mx-auto italic">
                         Veuillez lire attentivement les conditions régissant l'utilisation de nos services et vos achats sur moltrottinette.ma.
                     </p>
                 </div>
@@ -66,7 +66,7 @@ export default function ConditionsGeneralesPage() {
                                         {section.title}
                                     </h2>
                                 </div>
-                                <p className="text-slate-500 font-medium leading-[1.8] text-[16px] pl-16">
+                                <p className="text-slate-400 font-medium leading-[1.8] text-[16px] pl-16">
                                     {section.content}
                                 </p>
                             </section>
@@ -74,13 +74,13 @@ export default function ConditionsGeneralesPage() {
                     </div>
 
                     <div className="mt-20 p-8 bg-black rounded-3xl border border-dashed border-white/10 text-center">
-                        <p className="text-slate-600 font-bold italic">
+                        <p className="text-slate-400 font-bold italic">
                             Dernière mise à jour du document : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                         </p>
                     </div>
                 </div>
                 
-                <div className="mt-12 text-center text-slate-500 text-sm font-medium uppercase tracking-widest">
+                <div className="mt-12 text-center text-slate-400 text-sm font-medium uppercase tracking-widest">
                     Pour toute question relative à ces conditions, merci de <Link href="/contact" className="text-[#99cc00] font-black hover:underline">nous contacter</Link>.
                 </div>
             </div>

@@ -1234,7 +1234,7 @@ export default function HomePage() {
             ].map((item, idx) => (
               <div key={idx} className="flex flex-col p-5 border border-white/5 rounded-2xl bg-white/5 backdrop-blur-md hover:bg-white/10 transition-colors cursor-default">
                 <h4 className="text-white font-black text-xs uppercase tracking-tight">{item.title}</h4>
-                <p className="text-white/40 text-[9px] font-medium mt-0.5 uppercase tracking-wider">{item.desc}</p>
+                <p className="text-white/60 text-[9px] font-medium mt-0.5 uppercase tracking-wider">{item.desc}</p>
               </div>
             ))}
           </div>

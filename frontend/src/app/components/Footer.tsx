@@ -102,7 +102,7 @@ export default function Footer() {
                                     <li key={cat.id}>
                                         <Link
                                             href={`/produits?categoryId=${cat.id}`}
-                                            className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors"
+                                            className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors"
                                         >
                                             {cat.name}
                                         </Link>
@@ -110,12 +110,12 @@ export default function Footer() {
                                 ))
                             ) : (
                                 <>
-                                    <li><Link href="/produits?search=Trottinettes" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Trottinettes</Link></li>
-                                    <li><Link href="/produits?search=Accessoires" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Accessoires</Link></li>
-                                    <li><Link href="/produits?search=Batteries" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Batteries</Link></li>
-                                    <li><Link href="/produits?search=Protections" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Protections</Link></li>
-                                    <li><Link href="/produits?search=Pieces" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Pièces Détachées</Link></li>
-                                    <li><Link href="/produits?search=Entretien" className="text-[13px] sm:text-[15px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors">Entretien</Link></li>
+                                    <li><Link href="/produits?search=Trottinettes" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Trottinettes</Link></li>
+                                    <li><Link href="/produits?search=Accessoires" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Accessoires</Link></li>
+                                    <li><Link href="/produits?search=Batteries" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Batteries</Link></li>
+                                    <li><Link href="/produits?search=Protections" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Protections</Link></li>
+                                    <li><Link href="/produits?search=Pieces" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Pièces Détachées</Link></li>
+                                    <li><Link href="/produits?search=Entretien" className="text-[13px] sm:text-[15px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors">Entretien</Link></li>
                                 </>
                             )}
                         </ul>
@@ -130,7 +130,7 @@ export default function Footer() {
                                     <li key={post.id}>
                                         <Link
                                             href={`/blog/post/${post.slug}`}
-                                            className="text-[14px] font-normal text-slate-500 hover:text-[#99cc00] transition-colors line-clamp-2 leading-snug"
+                                            className="text-[14px] font-normal text-slate-300 hover:text-[#99cc00] transition-colors line-clamp-2 leading-snug"
                                         >
                                             {post.title}
                                         </Link>
@@ -158,19 +158,19 @@ export default function Footer() {
                         <ul className="space-y-3 sm:space-y-4">
                             <li className="flex items-start gap-3">
                                 <MapPin size={18} className="text-[#99cc00] shrink-0 mt-0.5" />
-                                <span className="text-[14px] font-medium text-slate-500">
+                                <span className="text-[14px] font-medium text-slate-300">
                                     {(!mounted || settingsLoading) ? <div className="w-32 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.address || "Casablanca, Maroc")}
                                 </span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Phone size={18} className="text-[#99cc00] shrink-0" />
-                                <span className="text-[14px] font-bold text-slate-500">
+                                <span className="text-[14px] font-bold text-slate-300">
                                     {(!mounted || settingsLoading) ? <div className="w-24 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.phoneNumber || "+212 5XX XX XX XX")}
                                 </span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Mail size={18} className="text-[#99cc00] shrink-0" />
-                                <span className="text-[14px] font-bold text-slate-500 truncate">
+                                <span className="text-[14px] font-bold text-slate-300 truncate">
                                     {(!mounted || settingsLoading) ? <div className="w-40 h-4 bg-white/5 animate-pulse rounded" /> : (settings?.supportEmail || "contact@moltrottinette.ma")}
                                 </span>
                             </li>
@@ -180,7 +180,7 @@ export default function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="border-t border-white/5 pt-5 sm:pt-10">
-                    <p className="text-[13px] font-medium text-slate-500">
+                    <p className="text-[13px] font-medium text-slate-300">
                         Copyright © <a href="https://cdigital.ma/" target="_blank" rel="noopener noreferrer" className="text-[#99cc00] font-bold hover:underline">CDigital</a> {new Date().getFullYear()}. All rights reserved.
                     </p>
                 </div>

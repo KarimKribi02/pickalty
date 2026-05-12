@@ -15,7 +15,7 @@ export default function RetoursPage() {
                     <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
                         Retours & <span className="text-[#99cc00]">Échanges</span>
                     </h1>
-                    <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto italic">
+                    <p className="text-lg text-slate-400 font-medium max-w-2xl mx-auto italic">
                         Votre satisfaction est notre priorité. Si un produit ne vous convient pas, nous sommes là pour faciliter votre retour ou échange.
                     </p>
                 </div>

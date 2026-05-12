@@ -31,7 +31,7 @@ export default function LivraisonPage() {
                             <Clock size={28} />
                         </div>
                         <h3 className="text-xl font-black text-white mb-4 uppercase italic">24h - 48h</h3>
-                        <p className="text-slate-500 font-medium leading-relaxed italic">
+                        <p className="text-slate-400 font-medium leading-relaxed italic">
                             Délai moyen pour les grandes villes comme Casablanca, Rabat, Marrakech et Tanger.
                         </p>
                     </div>
@@ -40,7 +40,7 @@ export default function LivraisonPage() {
                             <MapPin size={28} />
                         </div>
                         <h3 className="text-xl font-black text-white mb-4 uppercase italic">Couverture Nationale</h3>
-                        <p className="text-slate-500 font-medium leading-relaxed italic">
+                        <p className="text-slate-400 font-medium leading-relaxed italic">
                             Nous livrons dans toutes les provinces du royaume, du nord au sud.
                         </p>
                     </div>
@@ -49,7 +49,7 @@ export default function LivraisonPage() {
                             <ShieldCheck size={28} />
                         </div>
                         <h3 className="text-xl font-black text-white mb-4 uppercase italic">Paiement Sécurisé</h3>
-                        <p className="text-slate-500 font-medium leading-relaxed italic">
+                        <p className="text-slate-400 font-medium leading-relaxed italic">
                             Payez en toute confiance à la réception de votre colis (Cash on Delivery).
                         </p>
                     </div>
@@ -75,7 +75,7 @@ export default function LivraisonPage() {
                                     </div>
                                     <div>
                                         <h4 className="text-lg font-bold text-white mb-1">{step.title}</h4>
-                                        <p className="text-slate-500 font-medium leading-relaxed">{step.desc}</p>
+                                        <p className="text-slate-400 font-medium leading-relaxed">{step.desc}</p>
                                     </div>
                                 </div>
                             ))}
@@ -115,7 +115,7 @@ export default function LivraisonPage() {
                     <h2 className="text-3xl font-black text-white mb-6 uppercase italic tracking-tight">
                         Besoin d'une <span className="text-[#99cc00]">Livraison Express ?</span>
                     </h2>
-                    <p className="text-slate-500 font-medium mb-10 max-w-xl mx-auto italic leading-relaxed">
+                    <p className="text-slate-400 font-medium mb-10 max-w-xl mx-auto italic leading-relaxed">
                         Pour des besoins urgents ou des livraisons spéciales de flotte, contactez-nous directement pour un service sur mesure.
                     </p>
                     <Link 

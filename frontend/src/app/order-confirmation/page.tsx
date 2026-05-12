@@ -42,12 +42,12 @@ export default function OrderConfirmationPage() {
               <div className="bg-[#111] rounded-[32px] shadow-2xl border border-white/5 overflow-hidden">
                 <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/5">
                   <h3 className="text-white font-black uppercase italic text-lg">Résumé de la Commande</h3>
-                  <span className="text-sm text-slate-500 font-bold">Effectuée le {new Date().toLocaleDateString('fr-FR')}</span>
+                  <span className="text-sm text-slate-400 font-bold">Effectuée le {new Date().toLocaleDateString('fr-FR')}</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="text-slate-500 text-[10px] uppercase tracking-[0.2em] font-black">
+                      <tr className="text-slate-400 text-[10px] uppercase tracking-[0.2em] font-black">
                         <th className="px-6 py-4">Article</th>
                         <th className="px-6 py-4 text-center">Quantité</th>
                         <th className="px-6 py-4 text-right">Prix</th>
@@ -58,7 +58,7 @@ export default function OrderConfirmationPage() {
                         <td className="px-6 py-4">
                           <div className="flex flex-col">
                             <span className="text-white font-bold italic">Dualtron Thunder 3</span>
-                            <span className="text-[11px] text-slate-500 uppercase font-black">Performance Extrême</span>
+                            <span className="text-[11px] text-slate-400 uppercase font-black">Performance Extrême</span>
                           </div>
                         </td>
                         <td className="px-6 py-4 text-center text-slate-400 font-bold">1</td>
@@ -88,7 +88,7 @@ export default function OrderConfirmationPage() {
                   Continuer mes Achats
                   <span className="material-symbols-outlined">arrow_forward</span>
                 </Link>
-                <p className="text-slate-500 text-sm max-w-md font-medium italic">
+                <p className="text-slate-400 text-sm max-w-md font-medium italic">
                   Un message de confirmation a été envoyé sur votre WhatsApp. Vous pouvez suivre l'état de votre livraison directement avec notre équipe support.
                 </p>
               </div>

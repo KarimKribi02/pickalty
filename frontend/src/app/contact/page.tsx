@@ -130,7 +130,7 @@ export default function ContactPage() {
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-3">
-                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Nom Complet</label>
+                                    <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Nom Complet</label>
                                     <input 
                                         name="name"
                                         required
@@ -140,7 +140,7 @@ export default function ContactPage() {
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Adresse Email</label>
+                                    <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Adresse Email</label>
                                     <input 
                                         name="email"
                                         required
@@ -151,7 +151,7 @@ export default function ContactPage() {
                                 </div>
                             </div>
                             <div className="space-y-3">
-                                <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Sujet</label>
+                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Sujet</label>
                                 <input 
                                     name="_subject"
                                     required
@@ -161,7 +161,7 @@ export default function ContactPage() {
                                 />
                             </div>
                             <div className="space-y-3">
-                                <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Votre Message</label>
+                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Votre Message</label>
                                 <textarea 
                                     name="message"
                                     required
@@ -266,7 +266,7 @@ export default function ContactPage() {
                                     <p className="text-xs text-slate-400 font-bold group-hover:text-white/80">Support technique direct</p>
                                 </div>
                             </div>
-                            <div className="text-slate-500 group-hover:text-white transition-colors">
+                            <div className="text-slate-400 group-hover:text-white transition-colors">
                                 <Clock size={20} />
                             </div>
                         </a>

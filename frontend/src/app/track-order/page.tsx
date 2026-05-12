@@ -105,7 +105,7 @@ export default function TrackOrderPage() {
                 <div className="bg-[#111] rounded-[32px] p-8 border border-white/5 shadow-2xl mb-12">
                     <form onSubmit={handleTrack} className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                             <input
                                 type="text"
                                 aria-label="Référence de commande"
@@ -165,7 +165,7 @@ export default function TrackOrderPage() {
                                                 {step.icon}
                                             </div>
                                             <div className="text-left md:text-center">
-                                                <p className={`text-[13px] font-black uppercase tracking-widest ${isCompleted ? 'text-white' : 'text-slate-600'}`}>
+                                                <p className={`text-[13px] font-black uppercase tracking-widest ${isCompleted ? 'text-white' : 'text-slate-400'}`}>
                                                     {step.label}
                                                 </p>
                                                 {isActive && (
@@ -233,7 +233,7 @@ export default function TrackOrderPage() {
 
                 {/* FAQ/Help */}
                 <div className="mt-16 text-center">
-                    <p className="text-slate-500 text-[13px] font-black uppercase tracking-widest mb-6">Vous ne trouvez pas votre référence ?</p>
+                    <p className="text-slate-400 text-[13px] font-black uppercase tracking-widest mb-6">Vous ne trouvez pas votre référence ?</p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link href="/contact" className="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all">
                             Contacter le support

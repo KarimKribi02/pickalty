@@ -66,7 +66,7 @@ export default function FAQsPage() {
                     <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
                         Questions <span className="text-[#99cc00]">Fréquentes</span>
                     </h1>
-                    <p className="text-lg text-slate-500 font-medium mb-10 max-w-2xl mx-auto italic">
+                    <p className="text-lg text-slate-400 font-medium mb-10 max-w-2xl mx-auto italic">
                         Trouvez rapidement des réponses à vos questions sur nos trottinettes, la livraison et nos services.
                     </p>
                     
@@ -126,7 +126,7 @@ export default function FAQsPage() {
                                                     )}
                                                 </button>
                                                 {isOpen && (
-                                                    <div className="px-6 pb-6 text-slate-500 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                                                    <div className="px-6 pb-6 text-slate-400 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
                                                         {item.a}
                                                     </div>
                                                 )}
@@ -149,7 +149,7 @@ export default function FAQsPage() {
                                 <Search className="w-8 h-8 text-white/20" />
                             </div>
                             <h3 className="text-xl font-bold text-white mb-2 italic uppercase">Aucun résultat trouvé</h3>
-                            <p className="text-slate-500 font-medium max-w-md mx-auto">
+                            <p className="text-slate-400 font-medium max-w-md mx-auto">
                                 Nous n'avons trouvé aucune réponse pour &quot;{searchQuery}&quot;. Essayez d'utiliser des termes différents.
                             </p>
                         </div>

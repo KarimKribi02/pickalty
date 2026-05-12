@@ -415,7 +415,7 @@ export default function Header() {
                     >
                         <div className="relative flex items-center" ref={searchContainerRef}>
                             <div className="flex flex-1 items-center rounded-[7px] bg-white/5 border border-white/10 h-[46px] group transition-all relative">
-                                <Search size={18} className="ml-4 text-slate-500" />
+                                <Search size={18} className="ml-4 text-slate-400" />
                                 <input
                                     type="text"
                                     placeholder="Rechercher des produits..."
@@ -426,13 +426,13 @@ export default function Header() {
                                     }}
                                     onFocus={() => setShowSuggestions(true)}
                                     onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                                    className="w-full bg-transparent h-full px-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-500 border-none"
+                                    className="w-full bg-transparent h-full px-3 text-[14px] font-medium outline-none text-white placeholder:text-slate-400 border-none"
                                     autoFocus
                                 />
                                 {searchQuery && (
                                     <button
                                         onClick={() => setSearchQuery('')}
-                                        className="p-2 mr-1 text-slate-500 hover:text-[#99cc00]"
+                                        className="p-2 mr-1 text-slate-400 hover:text-[#99cc00]"
                                     >
                                         <X size={16} />
                                     </button>

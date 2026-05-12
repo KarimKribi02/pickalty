@@ -231,7 +231,7 @@ function ProductListingContent() {
           onClick={() => setPage(i)}
           className={`flex h-10 w-10 items-center justify-center rounded-xl text-[14px] font-black shadow-sm transition-all ${page === i
             ? 'bg-[#99cc00] text-black shadow-[#99cc00]/20 scale-110'
-            : 'bg-[#111] text-slate-500 hover:text-white hover:bg-white/10'
+            : 'bg-[#111] text-slate-400 hover:text-white hover:bg-white/10'
             }`}
         >
           {i}
@@ -251,8 +251,8 @@ function ProductListingContent() {
 
         {start > 1 && (
           <>
-            <button onClick={() => setPage(1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-500 hover:text-white transition-colors shadow-sm">1</button>
-            {start > 2 && <span className="flex h-10 w-6 items-center justify-center text-slate-600 font-bold">...</span>}
+            <button onClick={() => setPage(1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-400 hover:text-white transition-colors shadow-sm">1</button>
+            {start > 2 && <span className="flex h-10 w-6 items-center justify-center text-slate-400 font-bold">...</span>}
           </>
         )}
 
@@ -260,8 +260,8 @@ function ProductListingContent() {
 
         {end < totalPages && (
           <>
-            {end < totalPages - 1 && <span className="flex h-10 w-6 items-center justify-center text-slate-600 font-bold">...</span>}
-            <button onClick={() => setPage(totalPages)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-500 hover:text-white transition-colors shadow-sm">{totalPages}</button>
+            {end < totalPages - 1 && <span className="flex h-10 w-6 items-center justify-center text-slate-400 font-bold">...</span>}
+            <button onClick={() => setPage(totalPages)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[14px] font-black text-slate-400 hover:text-white transition-colors shadow-sm">{totalPages}</button>
           </>
         )}
 
@@ -675,7 +675,7 @@ function ProductListingContent() {
                               sort === 'relevance' ? 'Pertinence' :
                                 sort === 'rating' ? 'Les mieux notés' : 'Derniers'
                     }</span>
-                    <span className={`material-symbols-outlined text-slate-500 transition-transform duration-300 ${isSortOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                    <span className={`material-symbols-outlined text-slate-400 transition-transform duration-300 ${isSortOpen ? 'rotate-180' : ''}`}>expand_more</span>
                   </button>
 
                   {isSortOpen && (

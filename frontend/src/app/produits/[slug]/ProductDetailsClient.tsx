@@ -381,13 +381,13 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
                                     <div className="flex flex-col border-l border-white/5">
                                         <button
                                             onClick={() => setQuantity(q => Math.min(q + 1, product.stock || 99))}
-                                            className="w-[32px] sm:w-[36px] h-[20px] sm:h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] border-b border-white/5 transition-colors"
+                                            className="w-[32px] sm:w-[36px] h-[20px] sm:h-[24px] flex items-center justify-center text-slate-400 hover:bg-white/5 hover:text-[#99cc00] border-b border-white/5 transition-colors"
                                         >
                                             <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={3} />
                                         </button>
                                         <button
                                             onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                                            className="w-[32px] sm:w-[36px] h-[20px] sm:h-[24px] flex items-center justify-center text-slate-500 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
+                                            className="w-[32px] sm:w-[36px] h-[20px] sm:h-[24px] flex items-center justify-center text-slate-400 hover:bg-white/5 hover:text-[#99cc00] transition-colors"
                                         >
                                             <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={3} />
                                         </button>
@@ -445,13 +445,13 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
                             <div className="space-y-2 pt-3 sm:pt-5 border-t border-white/5 text-[12px] sm:text-[13px]">
                                 {product.sku && (
                                     <div className="flex items-center gap-2">
-                                        <span className="text-slate-500 font-medium">SKU :</span>
+                                        <span className="text-slate-400 font-medium">SKU :</span>
                                         <span className="text-slate-300">{product.sku}</span>
                                     </div>
                                 )}
                                 {product.category && (
                                     <div className="flex items-center gap-2">
-                                        <span className="text-slate-500 font-medium">Catégories :</span>
+                                        <span className="text-slate-400 font-medium">Catégories :</span>
                                         <Link
                                             href={`/produits?categoryId=${product.categoryId}`}
                                             className="text-[#99cc00] hover:underline"
@@ -462,7 +462,7 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
                                 )}
                                 {product.tags && product.tags.length > 0 && (
                                     <div className="flex items-center gap-2 flex-wrap text-[#99cc00]">
-                                        <span className="text-slate-500 font-medium whitespace-nowrap">Tags :</span>
+                                        <span className="text-slate-400 font-medium whitespace-nowrap">Tags :</span>
                                         {product.tags.map((tag, i) => (
                                             <div key={tag} className="flex items-center group">
                                                 <Link
@@ -472,7 +472,7 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
                                                     {tag}
                                                 </Link>
                                                 {i < product.tags!!.length - 1 && (
-                                                    <span className="text-slate-500 ml-1 mr-2">,</span>
+                                                    <span className="text-slate-400 ml-1 mr-2">,</span>
                                                 )}
                                             </div>
                                         ))}
@@ -480,7 +480,7 @@ export default function ProductDetailsClient({ slug }: { slug: string }) {
                                 )}
                                 {/* Social Share */}
                                 <div className="flex items-center gap-3 pt-2">
-                                    <span className="text-slate-500 font-medium">Partager :</span>
+                                    <span className="text-slate-400 font-medium">Partager :</span>
                                     <div className="flex items-center gap-2">
                                         <button
                                             onClick={() => handleShare('facebook')}

@@ -91,7 +91,7 @@ export default function WishlistPage() {
                             Ma Liste de Souhaits
                         </h1>
                         <p style={{ fontSize: 'clamp(0.75rem, 2vw, 1rem)' }}
-                            className="text-slate-500 mt-1 font-medium flex flex-wrap gap-1 items-center">
+                            className="text-slate-400 mt-1 font-medium flex flex-wrap gap-1 items-center">
                             Vous avez
                             <span className="font-black text-[#99cc00] tracking-wider">{wishlistIds.length} articles</span>
                             précieusement conservés
@@ -146,7 +146,7 @@ export default function WishlistPage() {
                             className="font-black text-white mb-3 uppercase italic tracking-tight">
                             Votre liste est vide
                         </h3>
-                        <p className="text-slate-500 font-medium mb-8 max-w-sm leading-relaxed text-sm sm:text-base">
+                        <p className="text-slate-400 font-medium mb-8 max-w-sm leading-relaxed text-sm sm:text-base">
                             Coup de foudre ? Ajoutez vos produits préférés ici pour les retrouver plus tard.
                         </p>
                         <Link
@@ -225,7 +225,7 @@ export default function WishlistPage() {
                                                         <span className="text-[10px] opacity-60 font-bold ml-1">MAD</span>
                                                     </span>
                                                     {isSale && oldPrice && (
-                                                        <span className="text-[11px] font-medium text-slate-500 line-through mt-0.5">
+                                                        <span className="text-[11px] font-medium text-slate-400 line-through mt-0.5">
                                                             {oldPrice.toLocaleString('fr-MA')}
                                                         </span>
                                                     )}
