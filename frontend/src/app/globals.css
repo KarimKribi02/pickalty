@@ -359,6 +359,21 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Dual Range Slider Fix */
+  .dual-range-input {
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+  }
+
+  .dual-range-input::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  .dual-range-input::-moz-range-thumb {
+    pointer-events: auto;
+  }
 }
 
 /* ─── Mobile overflow guard ─────────────────────────────────── */

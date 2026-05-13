@@ -171,6 +171,7 @@ export interface ProductStats {
     lowStock: number;
     outOfStock: number;
     active: number;
+    maxPrice?: number;
 }
 
 export interface OrderStats {

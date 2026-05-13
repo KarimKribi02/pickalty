@@ -77,6 +77,7 @@ function CategoryTreeItem({
     </div>
   );
 }
+const FALLBACK_MAX_PRICE = 20000;
 
 function ProductListingContent() {
   const searchParams = useSearchParams();
@@ -118,6 +119,7 @@ function ProductListingContent() {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [isLimitOpen, setIsLimitOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [maxPriceLimit, setMaxPriceLimit] = useState(FALLBACK_MAX_PRICE);
 
   // Debounce search input
   useEffect(() => {
@@ -149,6 +151,11 @@ function ProductListingContent() {
   useEffect(() => {
     api.getCategoriesWithProducts().then(setCategories).catch(console.error);
     api.getBrandsWithProducts().then(setBrands).catch(console.error);
+    api.getProductStats().then(stats => {
+      if (stats.maxPrice) {
+        setMaxPriceLimit(Math.ceil(stats.maxPrice / 100) * 100); // Round up to nearest 100
+      }
+    }).catch(console.error);
   }, []);
 
   // Load Products
@@ -161,8 +168,8 @@ function ProductListingContent() {
         search: debouncedSearch || undefined,
         categoryId: categoryId || undefined,
         brandId: brandId || undefined,
-        minPrice: minPrice || undefined,
-        maxPrice: maxPrice || undefined,
+        minPrice: (minPrice !== null && minPrice !== undefined) ? minPrice : undefined,
+        maxPrice: (maxPrice !== null && maxPrice !== undefined) ? maxPrice : undefined,
         inStock: inStock || undefined,
         onSale: onSale || undefined,
         ecoFriendly: ecoFriendly || undefined,
@@ -456,8 +463,12 @@ function ProductListingContent() {
                           <input
                             type="text"
                             aria-label="Prix minimum"
-                            value={minPrice?.toLocaleString() || '0'}
-                            onChange={(e) => setMinPrice(Number(e.target.value.replace(/\D/g, '')))}
+                            placeholder="Min"
+                            value={minPrice === null ? '' : minPrice.toLocaleString()}
+                            onChange={(e) => {
+                              const val = e.target.value.replace(/\D/g, '');
+                              setMinPrice(val === '' ? null : Number(val));
+                            }}
                             className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
                           />
                         </div>
@@ -466,8 +477,12 @@ function ProductListingContent() {
                           <input
                             type="text"
                             aria-label="Prix maximum"
-                            value={maxPrice?.toLocaleString() || '1000'}
-                            onChange={(e) => setMaxPrice(Number(e.target.value.replace(/\D/g, '')))}
+                            placeholder="Max"
+                            value={maxPrice === null ? '' : maxPrice.toLocaleString()}
+                            onChange={(e) => {
+                              const val = e.target.value.replace(/\D/g, '');
+                              setMaxPrice(val === '' ? null : Number(val));
+                            }}
                             className="w-full h-12 rounded-xl border border-white/10 bg-white/5 text-center text-[15px] font-black text-white outline-none focus:border-[#99cc00] transition-colors"
                           />
                         </div>
@@ -477,8 +492,8 @@ function ProductListingContent() {
                         <div
                           className="absolute h-full bg-[#99cc00] rounded-full"
                           style={{
-                            left: `${((minPrice || 0) / 1000) * 100}%`,
-                            right: `${100 - (((maxPrice || 1000) / 1000) * 100)}%`
+                            left: `${((minPrice || 0) / maxPriceLimit) * 100}%`,
+                            right: `${100 - (((maxPrice || maxPriceLimit) / maxPriceLimit) * 100)}%`
                           }}
                         ></div>
 
@@ -486,32 +501,32 @@ function ProductListingContent() {
                         <input
                           type="range"
                           min="0"
-                          max="1000"
+                          max={maxPriceLimit}
                           aria-label="Prix minimum"
                           value={minPrice || 0}
-                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), (maxPrice || 1000)))}
-                          className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
+                          onChange={(e) => setMinPrice(Math.min(Number(e.target.value), (maxPrice || maxPriceLimit)))}
+                          className="dual-range-input h-1 opacity-0 cursor-pointer z-40"
                         />
 
                         {/* Max Slider */}
                         <input
                           type="range"
                           min="0"
-                          max="1000"
+                          max={maxPriceLimit}
                           aria-label="Prix maximum"
-                          value={maxPrice || 1000}
+                          value={maxPrice || maxPriceLimit}
                           onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), (minPrice || 0)))}
-                          className="absolute w-full h-1 opacity-0 cursor-pointer pointer-events-auto z-30"
+                          className="dual-range-input h-1 opacity-0 cursor-pointer z-30"
                         />
 
                         {/* Visual Thumbs */}
                         <div
                           className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
-                          style={{ left: `${((minPrice || 0) / 1000) * 100}%` }}
+                          style={{ left: `${((minPrice || 0) / maxPriceLimit) * 100}%` }}
                         ></div>
                         <div
                           className="absolute top-1/2 -translate-y-1/2 -ml-2 h-4 w-4 rounded-full bg-[#99cc00] ring-4 ring-[#99cc00]/20 cursor-pointer shadow-lg shadow-black pointer-events-none z-20"
-                          style={{ left: `${((maxPrice || 1000) / 1000) * 100}%` }}
+                          style={{ left: `${((maxPrice || maxPriceLimit) / maxPriceLimit) * 100}%` }}
                         ></div>
                       </div>
                     </div>
@@ -549,14 +564,6 @@ function ProductListingContent() {
                           {onSale && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
                         </div>
                         <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${onSale ? 'text-[#99cc00]' : 'text-slate-400 group-hover:text-white'}`}>En Promotion</span>
-                      </label>
-
-                      <label className="flex items-center gap-3 cursor-pointer group">
-                        <input type="checkbox" className="hidden" checked={ecoFriendly} onChange={(e) => setEcoFriendly(e.target.checked)} />
-                        <div className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors ${ecoFriendly ? 'border-[#99cc00] bg-[#99cc00]' : 'border-white/10 bg-white/5 group-hover:border-white/20'}`}>
-                          {ecoFriendly && <span className="material-symbols-outlined text-[14px] text-black font-black">check</span>}
-                        </div>
-                        <span className={`text-[13px] font-black uppercase tracking-widest transition-colors ${ecoFriendly ? 'text-[#99cc00]' : 'text-slate-400 group-hover:text-white'}`}>MOL Exclusive</span>
                       </label>
                     </div>
                   </div>

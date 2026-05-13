@@ -119,15 +119,24 @@ export class ProductsService {
         lowStock: number;
         outOfStock: number;
         active: number;
+        maxPrice: number;
     }> {
         const total = await this.productRepository.count();
         const outOfStock = await this.productRepository.count({ where: { stock: 0 } });
         const lowStock = await this.productRepository.count({
             where: { stock: LessThanOrEqual(10) },
         });
+        
+        // Get max price
+        const maxPriceResult = await this.productRepository
+            .createQueryBuilder('product')
+            .select('MAX(product.price)', 'max')
+            .getRawOne();
+        const maxPrice = parseFloat(maxPriceResult?.max) || 0;
+
         // lowStock includes outOfStock, so subtract
         const active = total - outOfStock;
-        return { total, lowStock: lowStock - outOfStock, outOfStock, active };
+        return { total, lowStock: lowStock - outOfStock, outOfStock, active, maxPrice };
     }
 
     async create(data: CreateProductDto): Promise<Product> {

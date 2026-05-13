@@ -22,32 +22,34 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://moltrottinette.com"),
 
   title: {
-    default: "MOL Trottinette – Trottinette Électrique au Maroc",
+    default: "MOL Trottinette – Vente & Réparation Trottinette Électrique au Maroc",
     template: "%s | MOL Trottinette",
   },
 
   description:
-    "Achetez votre trottinette électrique au Maroc chez MOL Trottinette. Dualtron, Ducati, Ecoxtream, Urban Glide, OKAI et plus. Livraison rapide partout au Maroc.",
+    "MOL Trottinette : Le spécialiste de la trottinette électrique au Maroc. Vente, entretien et réparation de marques premium : Dualtron, Ducati, Ecoxtream, Urban Glide, OKAI. Livraison express à Marrakech et partout au Maroc.",
 
   keywords: [
-    // general
-    "trottinette électrique maroc",
-    "mol trottinette",
-    "achat trottinette maroc",
-    "trottinette électrique prix maroc",
-    "trottinette livraison maroc",
+    // Marrakech / Local
+    "trottinette électrique marrakech",
+    "magasin trottinette marrakech",
+    "réparation trottinette marrakech",
+    "vente trottinette marrakech",
+    "mol trottinette marrakech",
+    "showroom trottinette marrakech",
+    "entretien trottinette marrakech",
     // marques
-    "dualtron maroc",
-    "ducati trottinette maroc",
-    "ecoxtream maroc",
-    "evoscoot maroc",
-    "hezzo maroc",
-    "joyor maroc",
-    "kukirin maroc",
-    "max wheel maroc",
-    "okai maroc",
-    "rock-i maroc",
-    "urban glide maroc",
+    "dualtron",
+    "ducati trottinette",
+    "ecoxtream",
+    "evoscoot",
+    "hezzo",
+    "joyor",
+    "kukirin",
+    "max wheel",
+    "okai",
+    "rock-i",
+    "urban glide",
   ],
 
   openGraph: {
@@ -111,6 +113,64 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": "MOL Trottinette",
+              "image": "https://moltrottinette.ma/icon.png",
+              "@id": "https://moltrottinette.ma",
+              "url": "https://moltrottinette.ma",
+              "telephone": "+212600000000",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Marrakech, Maroc",
+                "addressLocality": "Marrakech",
+                "postalCode": "40000",
+                "addressCountry": "MA"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 31.6295,
+                "longitude": -7.9811
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ],
+                "opens": "09:00",
+                "closes": "19:00"
+              },
+              "sameAs": [
+                "https://www.facebook.com/moltrottinette",
+                "https://www.instagram.com/moltrottinette"
+              ]
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "url": "https://moltrottinette.ma",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://moltrottinette.ma/produits?search={search_term_string}",
+                "query-input": "required name=search_term_string"
+              }
+            })
+          }}
         />
       </head>
       <body className={`${inter.variable} antialiased`} suppressHydrationWarning>
