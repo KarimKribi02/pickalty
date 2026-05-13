@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     url: "https://moltrottinette.com",
     siteName: "MOL Trottinette",
-    title: "MOL Trottinette – Trottinette Électrique au Maroc",
+    title: "MOL Trottinette",
     description:
       "Large choix de trottinettes électriques au Maroc. Dualtron, Teverun, Kaabo. Livraison rapide.",
     images: [
@@ -65,14 +65,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg", // 1200×630px — zidha f /public
         width: 1200,
         height: 630,
-        alt: "MOL Trottinette – Trottinettes électriques au Maroc",
+        alt: "MOL Trottinette",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "MOL Trottinette – Trottinette Électrique au Maroc",
+    title: "MOL Trottinette",
     description: "Large choix de trottinettes électriques au Maroc.",
     images: ["/og-image.jpg"],
   },
@@ -121,10 +121,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               "name": "MOL Trottinette",
-              "image": "https://moltrottinette.ma/icon.png",
-              "@id": "https://moltrottinette.ma",
-              "url": "https://moltrottinette.ma",
-              "telephone": "+212600000000",
+              "image": "https://moltrottinette.com/icon.png",
+              "@id": "https://moltrottinette.com",
+              "url": "https://moltrottinette.com",
+              "telephone": "+212676499929",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Marrakech, Maroc",
@@ -163,10 +163,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "url": "https://moltrottinette.ma",
+              "url": "https://moltrottinette.com",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://moltrottinette.ma/produits?search={search_term_string}",
+                "target": "https://moltrottinette.com/produits?search={search_term_string}",
                 "query-input": "required name=search_term_string"
               }
             })
