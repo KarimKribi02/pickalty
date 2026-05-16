@@ -65,10 +65,9 @@ export default function UsersManagementPage() {
         try {
             if (editingUser) {
                 // If editing, only send password if it was actually typed
-                const payload = { ...formData };
-                if (!payload.password) {
-                    delete payload.password;
-                }
+                const { password, ...otherData } = formData;
+                const payload = password ? { ...formData } : { ...otherData };
+                
                 await api.updateUser(editingUser.id, payload);
             } else {
                 await api.createUser(formData);

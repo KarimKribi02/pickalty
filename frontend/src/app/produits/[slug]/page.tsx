@@ -10,7 +10,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  
+
   // If numeric, it might be an ID, try to get the real slug
   let productSlug = slug;
   if (/^\d+$/.test(slug)) {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       if (product && product.slug) {
         productSlug = product.slug;
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   try {
@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
     } else {
       product = await api.getProductBySlug(slug);
     }
-  } catch (e) {}
+  } catch (e) { }
 
   const productSchema = (product && product.name) ? {
     "@context": "https://schema.org",
