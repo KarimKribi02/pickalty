@@ -318,7 +318,8 @@ function ProductListingContent() {
                 ].map((option) => (
                   <button
                     key={option.value}
-                    onClick={() => {
+                    onMouseDown={(e) => {
+                      e.preventDefault(); // Prevent focus loss from the parent if any
                       setSort(option.value);
                       setIsSortOpen(false);
                     }}
@@ -371,7 +372,7 @@ function ProductListingContent() {
                   <div className="absolute -top-4 left-0 right-0 flex justify-center opacity-0 group-hover/scroll:opacity-20 transition-opacity pointer-events-none">
                     <ChevronDown size={14} className="rotate-180 text-[#99cc00]" />
                   </div>
-                  
+
                   <div className="max-h-[400px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
                     <div className="space-y-1">
                       <button
@@ -700,7 +701,8 @@ function ProductListingContent() {
                       ].map((option) => (
                         <button
                           key={option.value}
-                          onClick={() => {
+                          onMouseDown={(e) => {
+                            e.preventDefault();
                             setSort(option.value);
                             setIsSortOpen(false);
                           }}

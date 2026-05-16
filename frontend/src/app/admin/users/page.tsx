@@ -19,6 +19,7 @@ export default function UsersManagementPage() {
         role: 'manager' as User['role'],
         isActive: true,
     });
+    const [showPassword, setShowPassword] = useState(false);
 
     const fetchUsers = async () => {
         try {
@@ -63,7 +64,12 @@ export default function UsersManagementPage() {
         e.preventDefault();
         try {
             if (editingUser) {
-                await api.updateUser(editingUser.id, formData);
+                // If editing, only send password if it was actually typed
+                const payload = { ...formData };
+                if (!payload.password) {
+                    delete payload.password;
+                }
+                await api.updateUser(editingUser.id, payload);
             } else {
                 await api.createUser(formData);
             }
@@ -226,14 +232,26 @@ export default function UsersManagementPage() {
                                     <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
                                         Mot de passe {editingUser && '(Laisser vide pour ne pas changer)'}
                                     </label>
-                                    <input
-                                        type="password"
-                                        value={formData.password}
-                                        onChange={e => setFormData({ ...formData, password: e.target.value })}
-                                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
-                                        placeholder="••••••••"
-                                        required={!editingUser}
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type={showPassword ? "text" : "password"}
+                                            value={formData.password}
+                                            onChange={e => setFormData({ ...formData, password: e.target.value })}
+                                            className="w-full px-4 py-2.5 pr-12 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
+                                            placeholder={editingUser ? "Laisser vide pour conserver l'actuel" : "••••••••"}
+                                            required={!editingUser}
+                                            autoComplete="new-password"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                                        >
+                                            <span className="material-symbols-outlined text-[20px]">
+                                                {showPassword ? 'visibility_off' : 'visibility'}
+                                            </span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div>
                                     <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Rôle</label>

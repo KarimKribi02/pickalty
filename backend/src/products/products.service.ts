@@ -68,16 +68,6 @@ export class ProductsService {
             qb.andWhere('product.isFeatured = :isFeatured', { isFeatured });
         }
 
-        if (sort === 'priceAsc') {
-            qb.orderBy('product.price', 'ASC');
-        } else if (sort === 'priceDesc') {
-            qb.orderBy('product.price', 'DESC');
-        } else if (sort === 'popularity') {
-            qb.orderBy('product.stock', 'ASC'); // proxy for popularity
-        } else {
-            qb.orderBy('product.createdAt', 'DESC'); // newest
-        }
-
         qb.leftJoin('reviews', 'review', 'review.productId = product.id AND review.status = :status', { status: 'approved' })
             .select(['product', 'category', 'brand'])
             .addSelect('AVG(review.rating)', 'product_ratingAvg')
@@ -85,6 +75,24 @@ export class ProductsService {
             .groupBy('product.id')
             .addGroupBy('category.id')
             .addGroupBy('brand.id');
+
+        console.log('DEBUG: findAll sort parameter:', sort);
+
+        if (sort === 'priceAsc') {
+            qb.orderBy('product.price', 'ASC');
+        } else if (sort === 'priceDesc') {
+            qb.orderBy('product.price', 'DESC');
+        } else if (sort === 'alpha') {
+            qb.orderBy('product.name', 'ASC');
+        } else if (sort === 'rating') {
+            qb.orderBy('product_ratingAvg', 'DESC');
+            qb.addOrderBy('product_reviewCount', 'DESC');
+        } else if (sort === 'popularity') {
+            qb.orderBy('product.stock', 'ASC');
+        } else {
+            qb.orderBy('product.createdAt', 'DESC');
+        }
+        qb.addOrderBy('product.id', 'DESC');
 
         qb.skip((page - 1) * limit).take(limit);
 

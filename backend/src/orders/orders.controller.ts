@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { Order } from './order.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -61,5 +61,19 @@ export class OrdersController {
     @Post(':id/resend-invoice')
     resendInvoice(@Param('id') id: string) {
         return this.ordersService.resendInvoice(Number(id));
+    }
+
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+    @Delete(':id')
+    remove(@Param('id') id: string) {
+        return this.ordersService.remove(Number(id));
+    }
+
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+    @Post('bulk-delete')
+    removeBulk(@Body('ids') ids: number[]) {
+        return this.ordersService.removeBulk(ids);
     }
 }

@@ -1,4 +1,4 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL as string;
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -245,7 +245,7 @@ function normalizeImageUrl(url: string | null | undefined): string | null {
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
         return url;
     }
-    return `${API_BASE.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+    return `${(API_BASE || '').replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
 }
 
 function fixImageUrls<T>(data: T): T {
@@ -273,7 +273,7 @@ function fixImageUrls<T>(data: T): T {
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
     const isBrowser = typeof window !== 'undefined';
     const token = isBrowser ? Cookies.get('auth_token') : null;
-    const baseUrl = API_BASE.replace(/\/$/, '');
+    const baseUrl = (API_BASE || '').replace(/\/$/, '');
     const cleanPath = path.replace(/^\//, '');
     const url = `${baseUrl}/${cleanPath}`;
     
@@ -287,6 +287,11 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
         },
     });
     if (!res.ok) {
+        if (res.status === 401 && isBrowser) {
+            Cookies.remove('auth_token');
+            // Small delay to allow the user to see the error if needed, or just redirect
+            window.location.href = '/';
+        }
         const err = await res.json().catch(() => ({}));
         throw new Error(err.message || `API error ${res.status}: ${path}`);
     }
@@ -386,6 +391,13 @@ export const api = {
         method: 'POST',
     }),
     trackOrder: (reference: string) => apiFetch<Order>(`/orders/track/${reference}`),
+    deleteOrder: (id: number) => apiFetch<void>(`/orders/${id}`, {
+        method: 'DELETE',
+    }),
+    bulkDeleteOrders: (ids: number[]) => apiFetch<void>('/orders/bulk-delete', {
+        method: 'POST',
+        body: JSON.stringify({ ids }),
+    }),
 
     // Categories
     getCategories: (activeOnly = false) => apiFetch<Category[]>(`/categories${activeOnly ? '?active=true' : ''}`),

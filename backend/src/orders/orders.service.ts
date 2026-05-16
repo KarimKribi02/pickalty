@@ -158,4 +158,16 @@ export class OrdersService {
         await this.mailService.sendInvoice(order);
         return { success: true, message: 'Devis renvoyé avec succès.' };
     }
+
+    async remove(id: number): Promise<void> {
+        const result = await this.orderRepository.delete(id);
+        if (result.affected === 0) {
+            throw new NotFoundException(`Order with ID ${id} not found`);
+        }
+    }
+
+    async removeBulk(ids: number[]): Promise<void> {
+        if (!ids || ids.length === 0) return;
+        await this.orderRepository.delete(ids);
+    }
 }

@@ -13,14 +13,18 @@ export class AuthService {
 
   async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.usersService.findByEmail(email);
-    if (user && user.isActive) {
-      const isMatch = await bcrypt.compare(pass, user.password);
-      if (isMatch) {
-        const { password, ...result } = user;
-        return result;
-      }
+    if (!user) return null;
+
+    const isMatch = await bcrypt.compare(pass, user.password);
+    if (!isMatch) return null;
+
+    // Check if account is active. Use Boolean() for robustness with different DB drivers.
+    if (!Boolean(user.isActive)) {
+      throw new UnauthorizedException('Votre compte a été désactivé. Veuillez contacter un administrateur.');
     }
-    return null;
+
+    const { password, ...result } = user;
+    return result;
   }
 
   async login(user: any) {
