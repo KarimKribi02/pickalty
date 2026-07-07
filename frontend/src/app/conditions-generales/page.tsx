@@ -22,12 +22,12 @@ const sections = [
     {
         icon: <AlertCircle className="w-6 h-6" />,
         title: "4. Responsabilités",
-        content: "MOL Trottinette ne saurait être tenue pour responsable des dommages résultant d'une mauvaise utilisation du produit acheté (non-respect des consignes de sécurité, absence de protections, etc.)."
+        content: "Pickalty ne saurait être tenue pour responsable des dommages résultant d'une mauvaise utilisation du produit acheté (non-respect des consignes de sécurité, absence de protections, etc.)."
     },
     {
         icon: <FileCheck className="w-6 h-6" />,
         title: "5. Propriété Intellectuelle",
-        content: "Tous les contenus du site (logos, images, textes) sont la propriété exclusive de MOL Trottinette et sont protégés par le droit d'auteur au Maroc."
+        content: "Tous les contenus du site (logos, images, textes) sont la propriété exclusive de Pickalty et sont protégés par le droit d'auteur au Maroc."
     },
     {
         icon: <Gavel className="w-6 h-6" />,
@@ -38,50 +38,49 @@ const sections = [
 
 export default function ConditionsGeneralesPage() {
     return (
-        <div className="flex-1 bg-[#070707] min-h-screen">
+        <div className="flex-1 bg-[#F8F8F8] min-h-screen">
             {/* Hero Header */}
-            <div className="bg-[#070707] border-b border-white/5 py-24 relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/5 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+            <div className="bg-[#F8F8F8] border-b border-slate-200 py-24 relative overflow-hidden">
                 <div className="max-w-4xl mx-auto px-4 text-center relative">
-                    <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
-                        Conditions <span className="text-[#99cc00]">Générales</span>
+                    <h1 className="text-4xl md:text-5xl font-black text-[#111111] mb-6 tracking-tight uppercase italic">
+                        Conditions <span className="text-primary">Générales</span>
                     </h1>
-                    <p className="text-lg text-slate-400 font-medium max-w-2xl mx-auto italic">
-                        Veuillez lire attentivement les conditions régissant l'utilisation de nos services et vos achats sur moltrottinette.ma.
+                    <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto italic">
+                        Veuillez lire attentivement les conditions régissant l'utilisation de nos services et vos achats sur pickalty.ma.
                     </p>
                 </div>
             </div>
 
             {/* Content Section */}
             <div className="max-w-4xl mx-auto px-4 py-20">
-                <div className="bg-[#111] rounded-[48px] p-8 md:p-16 border border-white/5 shadow-2xl">
+                <div className="bg-white rounded-[48px] p-8 md:p-16 border border-slate-200 shadow-md">
                     <div className="space-y-12">
                         {sections.map((section, i) => (
                             <section key={i} className="group">
                                 <div className="flex items-center gap-4 mb-4">
-                                    <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-[#99cc00] group-hover:bg-[#99cc00] group-hover:text-black transition-all duration-300">
+                                    <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-primary border border-slate-100 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                                         {section.icon}
                                     </div>
-                                    <h2 className="text-xl font-black text-white uppercase italic tracking-tight underline decoration-[#99cc00]/20 decoration-4 underline-offset-8">
+                                    <h2 className="text-xl font-black text-[#111111] uppercase italic tracking-tight underline decoration-primary/20 decoration-4 underline-offset-8">
                                         {section.title}
                                     </h2>
                                 </div>
-                                <p className="text-slate-400 font-medium leading-[1.8] text-[16px] pl-16">
+                                <p className="text-slate-650 font-medium leading-[1.8] text-[16px] pl-16">
                                     {section.content}
                                 </p>
                             </section>
                         ))}
                     </div>
 
-                    <div className="mt-20 p-8 bg-black rounded-3xl border border-dashed border-white/10 text-center">
-                        <p className="text-slate-400 font-bold italic">
+                    <div className="mt-20 p-8 bg-slate-50 rounded-3xl border border-dashed border-slate-200 text-center">
+                        <p className="text-slate-500 font-bold italic">
                             Dernière mise à jour du document : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                         </p>
                     </div>
                 </div>
                 
-                <div className="mt-12 text-center text-slate-400 text-sm font-medium uppercase tracking-widest">
-                    Pour toute question relative à ces conditions, merci de <Link href="/contact" className="text-[#99cc00] font-black hover:underline">nous contacter</Link>.
+                <div className="mt-12 text-center text-slate-500 text-sm font-medium uppercase tracking-widest">
+                    Pour toute question relative à ces conditions, merci de <Link href="/contact" className="text-primary font-black hover:underline">nous contacter</Link>.
                 </div>
             </div>
         </div>

@@ -62,7 +62,7 @@ export default function PortalClient() {
             <div className="inline-flex items-center justify-center w-14 h-14 bg-slate-800 border border-slate-700 rounded-2xl shadow-inner mb-6">
               <ShieldCheck className="text-[#0ea5e9] w-7 h-7" />
             </div>
-            <h1 className="text-xl font-bold text-white tracking-tight">Portail Administrateur</h1>
+            <h1 className="text-xl font-bold text-black tracking-tight">Portail Administrateur</h1>
             <p className="text-slate-500 text-xs font-medium mt-1">Saisissez vos identifiants pour continuer</p>
           </div>
 
@@ -74,7 +74,7 @@ export default function PortalClient() {
                   type="email" 
                   required
                   placeholder="admin@mol.ma"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-white placeholder-slate-700 focus:ring-1 focus:ring-[#0ea5e9] focus:border-[#0ea5e9] transition-all outline-none text-sm"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-black placeholder-slate-700 focus:ring-1 focus:ring-[#0ea5e9] focus:border-[#0ea5e9] transition-all outline-none text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoFocus
@@ -89,7 +89,7 @@ export default function PortalClient() {
                   type="password" 
                   required
                   placeholder="••••••••"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-white placeholder-slate-700 focus:ring-1 focus:ring-[#0ea5e9] focus:border-[#0ea5e9] transition-all outline-none text-sm"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-black placeholder-slate-700 focus:ring-1 focus:ring-[#0ea5e9] focus:border-[#0ea5e9] transition-all outline-none text-sm"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -105,7 +105,7 @@ export default function PortalClient() {
             <button 
               type="submit" 
               disabled={isLoading || !email || !password}
-              className="w-full bg-[#0ea5e9] hover:bg-[#0284c7] disabled:bg-slate-800 disabled:text-slate-500 text-white py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 mt-4"
+              className="w-full bg-[#0ea5e9] hover:bg-[#0284c7] disabled:bg-slate-800 disabled:text-slate-500 text-black py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 mt-4"
             >
               <span>{isLoading ? 'Connexion...' : 'Se connecter'}</span>
               {!isLoading && <ArrowRight className="w-4 h-4" />}

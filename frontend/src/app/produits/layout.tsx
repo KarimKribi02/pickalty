@@ -1,16 +1,19 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Catalogue Trottinettes Électriques",
-  description: "Découvrez notre large gamme de trottinettes électriques à Marrakech. Les meilleures marques au meilleur prix : Dualtron, Ducati, Ecoxtream, Urban Glide et plus encore.",
+  title: "Catalogue Vélos & E-Bikes Premium | Pickalty",
+  description: "Découvrez notre large gamme de vélos et E-Bikes premium au Maroc. Les meilleures marques au meilleur prix : Trek, Giant, Specialized, Scott, Cannondale et plus encore.",
   keywords: [
-    "catalogue trottinette marrakech",
-    "prix trottinette électrique marrakech",
-    "marques trottinette électrique",
-    "accessoires trottinette marrakech",
-    "pièces détachées trottinette marrakech",
-    "trottinette électrique adulte marrakech",
-    "trottinette électrique puissante maroc"
+    "catalogue velo maroc",
+    "prix velo electrique maroc",
+    "marques velo electrique",
+    "accessoires velo maroc",
+    "pièces détachées velo maroc",
+    "velo electrique adulte maroc",
+    "vtt maroc",
+    "city bike maroc",
+    "e-bike maroc",
+    "pickalty boutique velo"
   ],
 };
 

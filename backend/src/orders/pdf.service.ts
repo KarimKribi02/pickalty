@@ -40,10 +40,10 @@ export class PdfService {
         doc
             .fillColor('#BF1737')
             .fontSize(24)
-            .text('MOL DROGUERIE', 50, 45, { align: 'left' })
+            .text('MOL PICKALTY', 50, 45, { align: 'left' })
             .fillColor('#444444')
             .fontSize(10)
-            .text('Droguerie Maroc - Casablanca', 50, 75, { align: 'left' })
+            .text('Pickalty Maroc - Casablanca', 50, 75, { align: 'left' })
             .text('Email: simoibaali2004@gmail.com', 50, 90, { align: 'left' })
             .moveDown();
             

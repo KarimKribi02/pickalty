@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!product) return { title: 'Produit non trouvé' };
 
     return {
-      title: `${product.name} | MOL Trottinettes`,
-      description: product.description?.replace(/<[^>]*>?/gm, '').slice(0, 160) || `Découvrez ${product.name} chez MOL Trottinettes.`,
+      title: `${product.name} | Pickalty`,
+      description: product.description?.replace(/<[^>]*>?/gm, '').slice(0, 160) || `Découvrez ${product.name} chez Pickalty, votre boutique vélos & E-Bikes premium au Maroc.`,
       alternates: {
         canonical: `/produits/${product.slug}`,
       },
@@ -68,11 +68,11 @@ export default async function Page({ params }: Props) {
     "sku": product.id?.toString() || "",
     "brand": {
       "@type": "Brand",
-      "name": product.brand?.name || "MOL Trottinette"
+      "name": product.brand?.name || "Pickalty"
     },
     "offers": {
       "@type": "Offer",
-      "url": `https://moltrottinette.ma/produits/${product.slug || slug}`,
+      "url": `https://pickalty.ma/produits/${product.slug || slug}`,
       "priceCurrency": "MAD",
       "price": product.price || 0,
       "availability": (product.stock && product.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"

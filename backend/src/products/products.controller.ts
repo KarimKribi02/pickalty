@@ -75,7 +75,7 @@ export class ProductsController {
     }
 
     @UseGuards(JwtAuthGuard, RolesGuard)
-    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
+    @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Post()
     @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
     create(@Body() data: CreateProductDto) {
@@ -83,7 +83,7 @@ export class ProductsController {
     }
 
     @UseGuards(JwtAuthGuard, RolesGuard)
-    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
+    @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Patch(':id')
     @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
     async update(@Param('id') id: string, @Body() data: UpdateProductDto) {
@@ -95,7 +95,7 @@ export class ProductsController {
     }
 
     @UseGuards(JwtAuthGuard, RolesGuard)
-    @Roles(UserRole.MANAGER, UserRole.SUPER_ADMIN)
+    @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SUPER_ADMIN)
     @Delete(':id')
     remove(@Param('id') id: string) {
         return this.productsService.remove(Number(id));

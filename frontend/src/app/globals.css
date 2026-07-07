@@ -5,12 +5,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #99cc00;
-  --color-secondary: #141414;
-  --color-accent: #b4f500;
-  --color-background-light: #0d0d0d;
-  --color-background-dark: #070707;
-  --color-card: #111111;
+  --color-primary: #1B7A37;
+  --color-secondary: #111111;
+  --color-accent: #145E2A;
+  --color-background-light: #FFFFFF;
+  --color-background-secondary: #F8F8F8;
+  --color-card: #ffffff;
 
   --font-display: "Inter", sans-serif;
 
@@ -18,7 +18,6 @@
   --radius-lg: 1.25rem;
   --radius-xl: 2rem;
   --radius-full: 9999px;
-
   @keyframes slow-zoom {
     0% {
       transform: scale(1);
@@ -147,11 +146,11 @@
   }
 
   html {
-    background-color: #070707 !important;
+    background-color: #F8F8F8 !important;
   }
 
   body {
-    @apply font-display bg-[#070707] text-slate-300;
+    @apply font-display bg-[#F8F8F8] text-[#111111];
     line-height: 1.5;
   }
 }
@@ -174,12 +173,12 @@
   }
 
   .text-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.15);
     color: transparent;
   }
 
   .text-outline-bold {
-    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.4);
+    -webkit-text-stroke: 2.5px rgba(0, 0, 0, 0.2);
     color: transparent;
   }
 
@@ -255,30 +254,30 @@
     }
   }
 
-  /* Custom modern scrollbar - RKHAM Green (#99cc00) */
+  /* Custom modern scrollbar - Tan/Copper (#1B7A37) */
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.05);
     border-radius: 10px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(153, 204, 0, 0.4);
+    background: rgba(27, 122, 55, 0.4);
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(153, 204, 0, 0.8);
+    background: rgba(27, 122, 55, 0.8);
   }
 
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(153, 204, 0, 0.4) rgba(255, 255, 255, 0.05);
+    scrollbar-color: rgba(27, 122, 55, 0.4) rgba(0, 0, 0, 0.05);
   }
 
   .blog-card-shadow {

@@ -25,8 +25,8 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#070707]">
-        <div className="w-12 h-12 border-4 border-[#99cc00]/20 border-t-[#99cc00] rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-[#f6f6f6]">
+        <div className="w-12 h-12 border-4 border-[#1B7A37]/20 border-t-[#1B7A37] rounded-full animate-spin"></div>
       </div>
     );
   }

@@ -39,12 +39,12 @@ const nextConfig: NextConfig = {
       // Production domains
       {
         protocol: 'https',
-        hostname: '**.moltrottinettes.ma',
+        hostname: '**.pickaltys.ma',
         pathname: '/uploads/**',
       },
       {
         protocol: 'https',
-        hostname: '**.moldroguerie.ma',
+        hostname: '**.molpickalty.ma',
         pathname: '/uploads/**',
       },
     ],

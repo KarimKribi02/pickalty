@@ -154,7 +154,7 @@ export default function AdminAnalyticsPage() {
                         <button
                             onClick={loadAnalytics}
                             disabled={!customRange.from || !customRange.to}
-                            className="px-8 py-3 bg-primary text-white text-sm font-black rounded-xl hover:opacity-90 disabled:opacity-50 transition-all active:scale-[0.98]"
+                            className="px-8 py-3 bg-primary text-black text-sm font-black rounded-xl hover:opacity-90 disabled:opacity-50 transition-all active:scale-[0.98]"
                         >
                             APPLY FILTER
                         </button>
@@ -384,7 +384,7 @@ export default function AdminAnalyticsPage() {
                         <div className="size-24 bg-slate-50 rounded-full flex items-center justify-center mb-8 relative">
                             <span className="material-symbols-outlined text-[48px] text-slate-300">inventory_2</span>
                             <div className="absolute -top-1 -right-1 size-6 bg-[#BF1737] rounded-full flex items-center justify-center border-4 border-white">
-                                <span className="material-symbols-outlined text-[12px] text-white font-black">close</span>
+                                <span className="material-symbols-outlined text-[12px] text-black font-black">close</span>
                             </div>
                         </div>
                         <h3 className="text-2xl font-black text-slate-900 mb-3">No Inventory Data Found</h3>
@@ -394,7 +394,7 @@ export default function AdminAnalyticsPage() {
                         <div className="flex flex-col sm:flex-row items-center gap-4 mt-10">
                             <a
                                 href="/admin/products"
-                                className="px-10 py-4 bg-[#BF1737] text-white text-[13px] font-black rounded-2xl hover:bg-[#A3142F] transition-all transform hover:-translate-y-1 active:scale-95 shadow-xl shadow-[#BF1737]/20 flex items-center gap-2 uppercase tracking-widest"
+                                className="px-10 py-4 bg-[#BF1737] text-black text-[13px] font-black rounded-2xl hover:bg-[#A3142F] transition-all transform hover:-translate-y-1 active:scale-95 shadow-xl shadow-[#BF1737]/20 flex items-center gap-2 uppercase tracking-widest"
                             >
                                 <span className="material-symbols-outlined text-[18px]">add</span>
                                 Add First Product

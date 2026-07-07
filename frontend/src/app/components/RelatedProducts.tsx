@@ -31,9 +31,9 @@ export default function RelatedProducts({ categoryId, currentProductId }: { cate
   return (
     <div className="mt-8 mb-10 sm:mt-16 sm:mb-20 max-w-[1200px] mx-auto">
       <div className="mb-4 sm:mb-8">
-        <h3 className="text-[clamp(15px,4.5vw,20px)] font-bold text-white mb-3 font-display">Produits connexes</h3>
+        <h3 className="text-[clamp(15px,4.5vw,20px)] font-bold text-black mb-3 font-display">Produits connexes</h3>
         <div className="h-[1px] w-full bg-white/5 relative">
-          <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#99cc00]"></div>
+          <div className="absolute top-0 left-0 h-[3px] -top-[1px] w-[60px] bg-[#1B7A37]"></div>
         </div>
       </div>
 

@@ -15,11 +15,11 @@ export class SettingsService implements OnModuleInit {
     const count = await this.settingsRepository.count();
     if (count === 0) {
       const defaultSettings = this.settingsRepository.create({
-        storeName: 'Droguerie Paris Central',
-        supportEmail: 'support@droguerie.com',
-        phoneNumber: '+33 1 23 45 67 89',
-        address: '15 Rue de Rivoli, 75004 Paris, France',
-        description: 'MOL Droguerie est votre partenaire de confiance pour tout l\'outillage professionnel, la quincaillerie et les matériaux de construction au Maroc. Nous nous engageons à vous fournir la meilleure qualité au meilleur prix.',
+        storeName: 'Pickalty',
+        supportEmail: 'support@pickalty.com',
+        phoneNumber: '06 12 34 56 78',
+        address: '123 Rue de la Technologie, Casablanca, Maroc',
+        description: 'At Pickalty, we believe transportation should be enjoyable, sustainable, and accessible. Our mission is to provide premium bicycles and electric bikes that combine innovation, comfort, and performance for every rider. Whether you\'re commuting through the city, exploring mountain trails, or enjoying weekend rides, Pickalty offers carefully selected models backed by expert service and reliable support.',
       });
       await this.settingsRepository.save(defaultSettings);
     }

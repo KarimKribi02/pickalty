@@ -4,8 +4,8 @@
 node_modules/
 dist/
 build/
-backend/droguerie-backend/dist/
-backend/droguerie-backend/node_modules/
+backend/pickalty-backend/dist/
+backend/pickalty-backend/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -43,7 +43,7 @@ yarn-error.log*
 
 # user uploads
 uploads/
-backend/droguerie-backend/uploads/
+backend/pickalty-backend/uploads/
 
 # log files
 *.log

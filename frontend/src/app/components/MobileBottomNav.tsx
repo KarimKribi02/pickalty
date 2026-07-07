@@ -67,7 +67,7 @@ const MobileBottomNav = () => {
     }
 
     return (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#070707]/80 backdrop-blur-xl border-t border-white/5 pb-safe print:hidden print-hidden">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#f6f6f6]/80 backdrop-blur-xl border-t border-white/5 pb-safe print:hidden print-hidden">
             <div className="flex items-center justify-around h-16 px-2">
                 {navItems.map((item, index) => {
                     const Icon = item.icon;
@@ -76,16 +76,16 @@ const MobileBottomNav = () => {
                             <div className="relative">
                                 <Icon 
                                     size={22} 
-                                    className={`transition-colors ${item.active ? 'text-[#99cc00]' : 'text-slate-400'}`} 
+                                    className={`transition-colors ${item.active ? 'text-[#1B7A37]' : 'text-slate-400'}`} 
                                     strokeWidth={item.active ? 2.5 : 2}
                                 />
                                 {item.badge !== undefined && item.badge > 0 && (
-                                    <span className="absolute -top-1.5 -right-2 bg-red-600 text-white text-[10px] font-black h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center border border-[#070707]">
+                                    <span className="absolute -top-1.5 -right-2 bg-red-600 text-black text-[10px] font-black h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center border border-[#f6f6f6]">
                                         {item.badge}
                                     </span>
                                 )}
                             </div>
-                            <span className={`text-[10px] font-bold uppercase tracking-wider transition-colors ${item.active ? 'text-[#99cc00]' : 'text-slate-500'}`}>
+                            <span className={`text-[10px] font-bold uppercase tracking-wider transition-colors ${item.active ? 'text-[#1B7A37]' : 'text-slate-500'}`}>
                                 {item.label}
                             </span>
                         </div>

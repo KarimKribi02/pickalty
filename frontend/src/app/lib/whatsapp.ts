@@ -1,5 +1,5 @@
 /**
- * Utility to generate WhatsApp order links for MolTrottinette
+ * Utility to generate WhatsApp order links for Pickalty
  */
 
 export interface OrderDetails {
@@ -44,7 +44,7 @@ function sanitizePhoneNumber(phone: string): string {
 }
 
 export function generateWhatsAppLink(order: OrderDetails, customNumber?: string): string {
-    const header = "🛒 *NOUVELLE COMMANDE - MOLTROTTINETTE*\n\n";
+    const header = "🛒 *NOUVELLE COMMANDE - PICKALTY*\n\n";
 
     const itemsList = order.items
         .map(item => `• *${item.name}*\n  Quantité: ${item.quantity}\n  Prix: ${Number(item.price).toFixed(2)} MAD`)
@@ -60,7 +60,7 @@ export function generateWhatsAppLink(order: OrderDetails, customNumber?: string)
         if (order.customerInfo.address) customerSection += `Adresse: ${order.customerInfo.address}\n`;
     }
 
-    const fullMessage = `${header}${itemsList}${footer}${customerSection}\n\n_Commande générée via MolTrottinette_`;
+    const fullMessage = `${header}${itemsList}${footer}${customerSection}\n\n_Commande générée via Pickalty_`;
 
     const encodedMessage = encodeURIComponent(fullMessage);
     const finalNumber = sanitizePhoneNumber(customNumber || DEFAULT_WHATSAPP_NUMBER);

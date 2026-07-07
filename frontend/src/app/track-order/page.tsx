@@ -89,20 +89,20 @@ export default function TrackOrderPage() {
     const currentStep = order ? getStatusStep(order.status) : 0;
 
     return (
-        <div className="flex-1 bg-[#070707] min-h-screen pt-32 pb-24 px-4">
+        <div className="flex-1 bg-[#F8F8F8] min-h-screen pt-32 pb-24 px-4">
             <div className="max-w-4xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12 animate-fade-in">
-                    <h1 className="text-4xl md:text-5xl font-black text-white mb-4 italic uppercase">
-                        Suivi de <span className="text-[#99cc00]">Commande</span>
+                    <h1 className="text-4xl md:text-5xl font-black text-[#111111] mb-4 italic uppercase">
+                        Suivi de <span className="text-primary">Commande</span>
                     </h1>
-                    <p className="text-slate-400 max-w-xl mx-auto font-medium italic">
+                    <p className="text-slate-500 max-w-xl mx-auto font-medium italic">
                         Entrez votre référence de devis pour connaître l'état d'avancement de votre livraison en temps réel.
                     </p>
                 </div>
 
                 {/* Search Box */}
-                <div className="bg-[#111] rounded-[32px] p-8 border border-white/5 shadow-2xl mb-12">
+                <div className="bg-white rounded-[32px] p-8 border border-[#E5E7EB] shadow-xs mb-12">
                     <form onSubmit={handleTrack} className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
@@ -112,16 +112,16 @@ export default function TrackOrderPage() {
                                 value={reference}
                                 onChange={(e) => setReference(e.target.value.toUpperCase())}
                                 placeholder="Ex: INV-2026-XXXX"
-                                className="w-full h-14 pl-12 pr-4 rounded-2xl bg-black border border-white/10 text-white font-bold placeholder:text-slate-400 focus:outline-none focus:border-[#99cc00] transition-all"
+                                className="w-full h-14 pl-12 pr-4 rounded-2xl bg-white border border-[#E5E7EB] text-[#111111] font-bold placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all"
                             />
                         </div>
                         <button
                             type="submit"
                             disabled={loading || !reference.trim()}
-                            className="h-14 px-10 rounded-2xl bg-[#99cc00] text-black font-black uppercase tracking-wider hover:bg-[#b4f500] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
+                            className="h-14 px-10 rounded-2xl bg-primary text-white font-black uppercase tracking-wider hover:bg-accent transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
                         >
                             {loading ? (
-                                <div className="w-6 h-6 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                                <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
                             ) : (
                                 <>
                                     Rechercher
@@ -142,12 +142,12 @@ export default function TrackOrderPage() {
                 {order && (
                     <div className="animate-in fade-in slide-in-from-bottom-5 duration-500">
                         {/* Timeline */}
-                        <div className="bg-[#111] rounded-[32px] p-8 md:p-12 border border-white/5 shadow-2xl mb-8">
+                        <div className="bg-white rounded-[32px] p-8 md:p-12 border border-[#E5E7EB] shadow-xs mb-8">
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16 relative">
                                 {/* Connecting line */}
-                                <div className="absolute top-[26px] left-6 right-6 h-[2px] bg-white/5 hidden md:block" />
+                                <div className="absolute top-[26px] left-6 right-6 h-[2px] bg-slate-100 hidden md:block" />
                                 <div 
-                                    className="absolute top-[26px] left-6 h-[2px] bg-[#99cc00] transition-all duration-1000 hidden md:block" 
+                                    className="absolute top-[26px] left-6 h-[2px] bg-primary transition-all duration-1000 hidden md:block" 
                                     style={{ width: `${(Math.max(0, currentStep - 1) / 3) * 100}%` }}
                                 />
 
@@ -159,17 +159,17 @@ export default function TrackOrderPage() {
                                         <div key={step.id} className="relative z-10 flex md:flex-col items-center gap-4 md:gap-4 group">
                                             <div className={`
                                                 w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500
-                                                ${isCompleted ? 'bg-[#99cc00] text-black scale-110 shadow-[0_0_20px_rgba(153,204,0,0.3)]' : 'bg-black text-slate-700 border border-white/5'}
-                                                ${isActive ? 'ring-4 ring-[#99cc00]/20' : ''}
+                                                ${isCompleted ? 'bg-primary text-white scale-110 shadow-[0_0_20px_rgba(183,147,91,0.3)]' : 'bg-white text-slate-400 border border-[#E5E7EB]'}
+                                                ${isActive ? 'ring-4 ring-primary/20' : ''}
                                             `}>
                                                 {step.icon}
                                             </div>
                                             <div className="text-left md:text-center">
-                                                <p className={`text-[13px] font-black uppercase tracking-widest ${isCompleted ? 'text-white' : 'text-slate-400'}`}>
+                                                <p className={`text-[13px] font-black uppercase tracking-widest ${isCompleted ? 'text-[#111111]' : 'text-slate-400'}`}>
                                                     {step.label}
                                                 </p>
                                                 {isActive && (
-                                                    <span className="text-[10px] text-[#99cc00] font-black uppercase">En cours</span>
+                                                    <span className="text-[10px] text-primary font-black uppercase">En cours</span>
                                                 )}
                                             </div>
                                         </div>
@@ -178,52 +178,52 @@ export default function TrackOrderPage() {
                             </div>
 
                             {/* Order Info Grid */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-12 border-t border-white/5">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-12 border-t border-[#E5E7EB]">
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2 text-[#99cc00] mb-2">
+                                    <div className="flex items-center gap-2 text-primary mb-2">
                                         <Hash className="w-4 h-4" />
                                         <span className="text-[10px] font-black uppercase tracking-widest">Référence</span>
                                     </div>
-                                    <p className="text-white font-bold">{order.invoiceReference}</p>
+                                    <p className="text-[#111111] font-bold">{order.invoiceReference}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2 text-[#99cc00] mb-2">
+                                    <div className="flex items-center gap-2 text-primary mb-2">
                                         <User className="w-4 h-4" />
                                         <span className="text-[10px] font-black uppercase tracking-widest">Client</span>
                                     </div>
-                                    <p className="text-white font-bold">{order.customerName}</p>
+                                    <p className="text-[#111111] font-bold">{order.customerName}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2 text-[#99cc00] mb-2">
+                                    <div className="flex items-center gap-2 text-primary mb-2">
                                         <Calendar className="w-4 h-4" />
                                         <span className="text-[10px] font-black uppercase tracking-widest">Date Commande</span>
                                     </div>
-                                    <p className="text-white font-bold">{new Date(order.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                                    <p className="text-[#111111] font-bold">{new Date(order.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2 text-[#99cc00] mb-2">
+                                    <div className="flex items-center gap-2 text-primary mb-2">
                                         <CreditCard className="w-4 h-4" />
                                         <span className="text-[10px] font-black uppercase tracking-widest">Total</span>
                                     </div>
-                                    <p className="text-white font-bold">{order.totalPrice.toLocaleString()} MAD</p>
+                                    <p className="text-[#111111] font-bold">{order.totalPrice.toLocaleString()} MAD</p>
                                 </div>
                             </div>
                         </div>
 
                         {/* Summary Message */}
-                        <div className="bg-[#99cc00]/5 border border-[#99cc00]/10 rounded-2xl p-6 flex items-start gap-4">
-                            <div className="w-10 h-10 rounded-xl bg-[#99cc00]/20 flex items-center justify-center flex-shrink-0">
-                                <Package className="w-5 h-5 text-[#99cc00]" />
+                        <div className="bg-primary/5 border border-primary/10 rounded-2xl p-6 flex items-start gap-4">
+                            <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <Package className="w-5 h-5 text-primary" />
                             </div>
                             <div>
-                                <p className="text-white font-bold mb-1 italic">
+                                <p className="text-[#111111] font-bold mb-1 italic">
                                     {order.status === 'pending' && "Votre commande a été reçue et est en attente de confirmation."}
                                     {order.status === 'confirmed' && "Votre commande a été confirmée ! Nous préparons vos articles."}
                                     {order.status === 'processing' && "Votre colis est en cours de préparation dans notre entrepôt."}
                                     {order.status === 'completed' && "Votre commande a été livrée avec succès. Merci de votre confiance !"}
                                     {order.status === 'cancelled' && "Cette commande a été annulée."}
                                 </p>
-                                <p className="text-slate-400 text-sm font-medium italic">
+                                <p className="text-slate-500 text-sm font-medium italic">
                                     Besoin d'aide ? Contactez notre support WhatsApp au +212 6 XX XX XX XX
                                 </p>
                             </div>
@@ -233,12 +233,12 @@ export default function TrackOrderPage() {
 
                 {/* FAQ/Help */}
                 <div className="mt-16 text-center">
-                    <p className="text-slate-400 text-[13px] font-black uppercase tracking-widest mb-6">Vous ne trouvez pas votre référence ?</p>
+                    <p className="text-slate-500 text-[13px] font-black uppercase tracking-widest mb-6">Vous ne trouvez pas votre référence ?</p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link href="/contact" className="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all">
+                        <Link href="/contact" className="px-6 py-3 rounded-xl bg-white border border-[#E5E7EB] text-[#111111] text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-all">
                             Contacter le support
                         </Link>
-                        <Link href="/produits" className="px-6 py-3 rounded-xl bg-[#99cc00]/10 border border-[#99cc00]/20 text-[#99cc00] text-xs font-black uppercase tracking-widest hover:bg-[#99cc00]/20 transition-all">
+                        <Link href="/produits" className="px-6 py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary text-xs font-black uppercase tracking-widest hover:bg-primary/20 transition-all">
                             Continuer mes achats
                         </Link>
                     </div>

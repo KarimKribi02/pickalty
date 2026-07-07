@@ -5,18 +5,20 @@ import { Sparkles } from 'lucide-react';
 
 const TICKER_ITEMS = [
     'MOBILITÉ ÉLECTRIQUE',
-    'TROTTINETTES',
-    'ENTRETIEN PRO',
-    'SÉCURITÉ URBAINE',
+    'VÉLOS ÉLECTRIQUES',
+    'MOUNTAIN BIKES',
+    'CITY BIKES',
+    'E-BIKES PREMIUM',
+    'PICKALTY',
     'ACCESSOIRES',
     'AUTONOMIE',
-    'MOL TROTTINETTE',
+    'TREK • GIANT • CUBE',
     'GUIDES ACHAT',
 ];
 
 export default function BlogTicker() {
     return (
-        <div className="bg-[#99cc00] py-2 overflow-hidden whitespace-nowrap border-y border-black/5 relative z-20">
+        <div className="bg-[#1B7A37] py-2 overflow-hidden whitespace-nowrap border-y border-black/5 relative z-20">
             <div className="flex animate-marquee gap-16 items-center">
                 {/* Double the items to ensure seamless loop */}
                 {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (

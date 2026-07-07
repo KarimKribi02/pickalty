@@ -139,7 +139,7 @@ export default function AdminInventoryPage() {
                                 key={filter.id}
                                 onClick={() => setStockFilter(filter.id as any)}
                                 className={`px-4 py-2 rounded-lg font-bold text-[13px] flex items-center gap-2 transition-all ${stockFilter === filter.id
-                                    ? 'bg-primary text-white shadow-lg shadow-primary/10'
+                                    ? 'bg-primary text-black shadow-lg shadow-primary/10'
                                     : 'text-slate-500 hover:bg-slate-50'
                                     }`}
                             >
@@ -299,7 +299,7 @@ export default function AdminInventoryPage() {
                                         <button
                                             key={i}
                                             onClick={() => setCurrentPage(page as number)}
-                                            className={`size-8 rounded-lg font-bold text-[13px] transition-all ${currentPage === page ? 'bg-primary text-white shadow-lg shadow-primary/10' : 'text-slate-500 hover:bg-slate-100'}`}
+                                            className={`size-8 rounded-lg font-bold text-[13px] transition-all ${currentPage === page ? 'bg-primary text-black shadow-lg shadow-primary/10' : 'text-slate-500 hover:bg-slate-100'}`}
                                         >
                                             {page}
                                         </button>

@@ -99,7 +99,7 @@ export default function UsersManagementPage() {
                     </div>
                     <button
                         onClick={() => handleOpenModal()}
-                        className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+                        className="flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
                     >
                         <span className="material-symbols-outlined">person_add</span>
                         Ajouter un Utilisateur
@@ -288,7 +288,7 @@ export default function UsersManagementPage() {
                                     </button>
                                     <button
                                         type="submit"
-                                        className="flex-1 px-4 py-2.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                                        className="flex-1 px-4 py-2.5 rounded-xl bg-primary text-black font-bold text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                                     >
                                         {editingUser ? 'Mettre à jour' : 'Créer l\'utilisateur'}
                                     </button>

@@ -99,7 +99,7 @@ export default function BlogListingPage() {
             window.scrollTo({ top: 400, behavior: 'smooth' });
           }}
           disabled={page === 1}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:border-[#99cc00] hover:text-[#99cc00] transition-all disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-black hover:border-[#1B7A37] hover:text-[#1B7A37] transition-all disabled:opacity-30"
         >
           <ChevronLeft size={18} />
         </button>
@@ -113,8 +113,8 @@ export default function BlogListingPage() {
                 window.scrollTo({ top: 400, behavior: 'smooth' });
               }}
               className={`flex h-10 w-10 items-center justify-center rounded-xl text-[14px] font-black transition-all ${page === i
-                ? 'bg-[#99cc00] text-black shadow-lg shadow-[#99cc00]/20 scale-110'
-                : 'border border-white/10 bg-white/5 text-slate-500 hover:border-[#99cc00] hover:text-[#99cc00]'
+                ? 'bg-[#1B7A37] text-black shadow-lg shadow-[#1B7A37]/20 scale-110'
+                : 'border border-white/10 bg-white/5 text-slate-500 hover:border-[#1B7A37] hover:text-[#1B7A37]'
                 }`}
             >
               {i}
@@ -128,7 +128,7 @@ export default function BlogListingPage() {
             window.scrollTo({ top: 400, behavior: 'smooth' });
           }}
           disabled={page === totalPages}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:border-[#99cc00] hover:text-[#99cc00] transition-all disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-black hover:border-[#1B7A37] hover:text-[#1B7A37] transition-all disabled:opacity-30"
         >
           <ChevronRight size={18} />
         </button>
@@ -141,7 +141,7 @@ export default function BlogListingPage() {
     .slice(0, 3);
 
   return (
-    <div className="flex-1 flex flex-col bg-[#070707] font-sans text-white selection:bg-[#99cc00]/20">
+    <div className="flex-1 flex flex-col bg-[#f6f6f6] font-sans text-black selection:bg-[#1B7A37]/20">
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -167,8 +167,8 @@ export default function BlogListingPage() {
                         onClick={() => setSelectedCategory(cat)}
                         className={`px-5 py-2 rounded-full text-[12px] font-black uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
                             selectedCategory === cat 
-                            ? 'bg-[#99cc00] text-black' 
-                            : 'text-slate-500 hover:text-[#99cc00] hover:bg-white/5'
+                            ? 'bg-[#1B7A37] text-black' 
+                            : 'text-slate-500 hover:text-[#1B7A37] hover:bg-white/5'
                         }`}
                       >
                           {cat}
@@ -183,10 +183,10 @@ export default function BlogListingPage() {
                       <button 
                         onClick={() => setIsSortOpen(!isSortOpen)}
                         onBlur={() => setTimeout(() => setIsSortOpen(false), 200)}
-                        className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg text-[11px] font-black text-white uppercase tracking-widest hover:border-[#99cc00] hover:text-[#99cc00] transition-all bg-white/5"
+                        className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg text-[11px] font-black text-black uppercase tracking-widest hover:border-[#1B7A37] hover:text-[#1B7A37] transition-all bg-white/5"
                       >
                           {sortBy === 'recent' ? 'Plus récent' : 'Plus ancien'}
-                          <span className={`material-symbols-outlined text-[16px] transition-transform duration-300 ${isSortOpen ? 'rotate-180 text-[#99cc00]' : 'text-slate-500'}`}>
+                          <span className={`material-symbols-outlined text-[16px] transition-transform duration-300 ${isSortOpen ? 'rotate-180 text-[#1B7A37]' : 'text-slate-500'}`}>
                               keyboard_arrow_down
                           </span>
                       </button>
@@ -206,8 +206,8 @@ export default function BlogListingPage() {
                                     }}
                                     className={`w-full text-left px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${
                                         sortBy === option.value 
-                                        ? 'bg-white/5 text-[#99cc00]' 
-                                        : 'text-slate-400 hover:bg-white/5 hover:text-[#99cc00]'
+                                        ? 'bg-white/5 text-[#1B7A37]' 
+                                        : 'text-slate-400 hover:bg-white/5 hover:text-[#1B7A37]'
                                     }`}
                                   >
                                       {option.label}
@@ -231,10 +231,10 @@ export default function BlogListingPage() {
         >
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-[2.5px] bg-[#99cc00]" />
-              <span className="text-[13px] font-black uppercase tracking-[0.3em] text-[#99cc00]">ARTICLES RECENTS</span>
+              <div className="w-10 h-[2.5px] bg-[#1B7A37]" />
+              <span className="text-[13px] font-black uppercase tracking-[0.3em] text-[#1B7A37]">ARTICLES RECENTS</span>
             </div>
-            <h2 className="text-[42px] font-black text-white leading-tight uppercase tracking-tight italic">
+            <h2 className="text-[42px] font-black text-black leading-tight uppercase tracking-tight italic">
               {selectedTag ? `#${selectedTag}` : (debouncedSearch ? `RESULTATS POUR "${debouncedSearch}"` : 'TOUT SAVOIR SUR LES TROTTINETTES')}
             </h2>
             {selectedTag && (
@@ -250,13 +250,13 @@ export default function BlogListingPage() {
           <div className="flex gap-4">
             <button
               onClick={() => setViewMode('grid')}
-              className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${viewMode === 'grid' ? 'bg-[#99cc00] text-black shadow-lg shadow-[#99cc00]/20 rotate-[-12deg]' : 'border border-white/10 bg-white/5 text-slate-500 hover:bg-white/10'}`}
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${viewMode === 'grid' ? 'bg-[#1B7A37] text-black shadow-lg shadow-[#1B7A37]/20 rotate-[-12deg]' : 'border border-white/10 bg-white/5 text-slate-500 hover:bg-white/10'}`}
             >
               <Grid size={22} strokeWidth={2.5} />
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${viewMode === 'list' ? 'bg-[#99cc00] text-black shadow-lg shadow-[#99cc00]/20 rotate-[12deg]' : 'border border-white/10 bg-white/5 text-slate-500 hover:bg-white/10'}`}
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${viewMode === 'list' ? 'bg-[#1B7A37] text-black shadow-lg shadow-[#1B7A37]/20 rotate-[12deg]' : 'border border-white/10 bg-white/5 text-slate-500 hover:bg-white/10'}`}
             >
               <ListIcon size={22} strokeWidth={2.5} />
             </button>
@@ -283,13 +283,13 @@ export default function BlogListingPage() {
             ) : posts.length === 0 ? (
               <div className="py-24 text-center flex flex-col items-center max-w-xl mx-auto">
                 <div className="h-24 w-24 rounded-full bg-white/5 flex items-center justify-center mb-8 border border-white/5 shadow-sm">
-                  <Search className="text-white/20" size={40} />
+                  <Search className="text-black/20" size={40} />
                 </div>
-                <h3 className="text-[28px] font-black text-white mb-4 uppercase">Aucun article trouvé</h3>
+                <h3 className="text-[28px] font-black text-black mb-4 uppercase">Aucun article trouvé</h3>
                 <p className="text-[16px] font-medium text-slate-500 leading-relaxed">
                   Désolé, nous n&apos;avons trouvé aucun article correspondant à votre recherche. Essayez d&apos;autres mots-clés ou explorez nos guides populaires.
                 </p>
-                <button onClick={() => setSearch('')} className="mt-10 px-8 py-4 bg-[#99cc00] text-black rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-[#99cc00]/10 transition-all hover:-translate-y-1 active:scale-95">
+                <button onClick={() => setSearch('')} className="mt-10 px-8 py-4 bg-[#1B7A37] text-black rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-[#1B7A37]/10 transition-all hover:-translate-y-1 active:scale-95">
                   VOIR TOUS LES ARTICLES
                 </button>
               </div>

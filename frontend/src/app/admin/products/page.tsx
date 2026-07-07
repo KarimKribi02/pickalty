@@ -242,7 +242,7 @@ export default function AdminProductsPage() {
               setCurrentTag('');
               setIsModalOpen(true);
             }}
-            className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95"
+            className="bg-primary hover:bg-primary/90 text-black px-5 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95"
           >
             <span className="material-symbols-outlined text-[20px]">add</span>
             Add New Product
@@ -391,7 +391,7 @@ export default function AdminProductsPage() {
                         }}
                         className={`size-8 inline-flex items-center justify-center rounded-full transition-all shadow-sm ${
                           product.isFeatured 
-                            ? 'bg-[#99cc00] text-black hover:bg-[#88bb00] shadow-[#99cc00]/20' 
+                            ? 'bg-[#1B7A37] text-black hover:bg-[#88bb00] shadow-[#1B7A37]/20' 
                             : 'bg-slate-100 text-slate-300 hover:text-slate-400 hover:bg-slate-200'
                         }`}
                         title={product.isFeatured ? 'Retirer du Hero' : 'Mettre en Hero'}
@@ -462,7 +462,7 @@ export default function AdminProductsPage() {
                     key={p}
                     onClick={() => setPage(p)}
                     disabled={loading}
-                    className={`size-10 rounded-xl text-sm font-bold transition-all ${page === p ? 'bg-primary text-white shadow-lg shadow-primary/25' : 'text-slate-600 hover:bg-white border border-transparent hover:border-slate-200'}`}
+                    className={`size-10 rounded-xl text-sm font-bold transition-all ${page === p ? 'bg-primary text-black shadow-lg shadow-primary/25' : 'text-slate-600 hover:bg-white border border-transparent hover:border-slate-200'}`}
                   >{p}</button>
                 );
               })}
@@ -585,7 +585,7 @@ export default function AdminProductsPage() {
                     <div className="col-span-2">
                       <label className="flex items-center gap-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-100 transition-all group">
                         <div className={`size-6 rounded-md border-2 flex items-center justify-center transition-all ${newProduct.isFeatured ? 'bg-primary border-primary' : 'bg-white border-slate-300'}`}>
-                          {newProduct.isFeatured && <span className="material-symbols-outlined text-white text-sm font-black">check</span>}
+                          {newProduct.isFeatured && <span className="material-symbols-outlined text-black text-sm font-black">check</span>}
                         </div>
                         <input
                           type="checkbox"
@@ -630,13 +630,13 @@ export default function AdminProductsPage() {
                         {newProduct.tags.map((tag, idx) => (
                           <span
                             key={idx}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-lg text-[10px] font-black uppercase tracking-widest transition-all group shadow-md"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-black rounded-lg text-[10px] font-black uppercase tracking-widest transition-all group shadow-md"
                           >
                             {tag}
                             <button
                               type="button"
                               onClick={() => setNewProduct(prev => ({ ...prev, tags: prev.tags.filter((_, i) => i !== idx) }))}
-                              className="text-white/60 hover:text-white"
+                              className="text-black/60 hover:text-black"
                             >
                               <span className="material-symbols-outlined text-[14px]">close</span>
                             </button>
@@ -670,7 +670,7 @@ export default function AdminProductsPage() {
                               setCurrentTag('');
                             }
                           }}
-                          className="px-6 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all shadow-md"
+                          className="px-6 bg-slate-900 text-black rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all shadow-md"
                         >
                           Ajouter
                         </button>
@@ -720,7 +720,7 @@ export default function AdminProductsPage() {
                             <img src={url} className="w-full h-full object-contain p-2" alt={`Preview ${idx + 1}`} />
                             
                             {newProduct.imageUrl === url && (
-                              <div className="absolute top-2 left-2 px-2 py-1 bg-primary text-[9px] font-black text-white uppercase tracking-widest rounded-lg shadow-lg">
+                              <div className="absolute top-2 left-2 px-2 py-1 bg-primary text-[9px] font-black text-black uppercase tracking-widest rounded-lg shadow-lg">
                                 Principale
                               </div>
                             )}
@@ -729,14 +729,14 @@ export default function AdminProductsPage() {
                               <button 
                                 type="button" 
                                 onClick={() => setNewProduct(prev => ({ ...prev, imageUrl: url }))}
-                                className="w-full text-[9px] bg-white text-slate-900 py-2 rounded-lg font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all transform translate-y-2 group-hover:translate-y-0"
+                                className="w-full text-[9px] bg-white text-slate-900 py-2 rounded-lg font-black uppercase tracking-widest hover:bg-primary hover:text-black transition-all transform translate-y-2 group-hover:translate-y-0"
                               >
                                 Définir Principale
                               </button>
                               <button 
                                 type="button" 
                                 onClick={() => handleRemoveImage(idx)}
-                                className="w-full text-[9px] bg-rose-500 text-white py-2 rounded-lg font-black uppercase tracking-widest hover:bg-rose-600 transition-all transform translate-y-2 group-hover:translate-y-0 delay-75"
+                                className="w-full text-[9px] bg-rose-500 text-black py-2 rounded-lg font-black uppercase tracking-widest hover:bg-rose-600 transition-all transform translate-y-2 group-hover:translate-y-0 delay-75"
                               >
                                 Supprimer
                               </button>
@@ -791,7 +791,7 @@ export default function AdminProductsPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 px-6 py-4 bg-primary text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
+                    className="flex-1 px-6 py-4 bg-primary text-black rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
                   >
                     {isSubmitting ? 'Traitement...' : (editingProduct ? 'Mettre à jour' : 'Ajouter le Produit')}
                   </button>

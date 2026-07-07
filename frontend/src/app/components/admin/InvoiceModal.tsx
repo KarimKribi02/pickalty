@@ -129,7 +129,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                     <div className="flex items-center gap-3">
                         <button
                             onClick={handlePrint}
-                            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                            className="flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                         >
                             <Download size={14} /> Télécharger / Imprimer
                         </button>
@@ -159,7 +159,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                         <div className="relative w-40 h-16 mb-2">
                                             <img
                                                 src={settings?.logoDarkUrl || settings?.logoUrl || "/icon.png"}
-                                                alt={settings?.storeName || "MOL Trottinette"}
+                                                alt={settings?.storeName || "Pickalty"}
                                                 className="w-full h-full object-contain object-left"
                                             />
                                         </div>
@@ -167,12 +167,12 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                                     <div className="text-sm font-medium text-slate-500 space-y-1">
                                         <p>{settings?.address || '123 Boulevard Hassan II'}</p>
                                         <p>{settings?.phoneNumber ? `Tél: ${settings.phoneNumber}` : 'Tél: +212 5 22 XX XX XX'}</p>
-                                        <p>{settings?.supportEmail ? `Email: ${settings.supportEmail}` : 'Email: contact@moltrottinette.ma'}</p>
+                                        <p>{settings?.supportEmail ? `Email: ${settings.supportEmail}` : 'Email: contact@pickalty.ma'}</p>
                                     </div>
                                 </div>
 
                                 <div className="text-left md:text-right">
-                                    <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-100 mb-2">Devis</h2>
+                                    <h2 className="text-4xl font-black uppercase tracking-tighter text-slate-900 mb-2">Devis</h2>
                                     <div className="space-y-1">
                                         <p className="text-sm font-bold text-slate-900">N° {order.invoiceNumber}</p>
                                         <p className="text-sm font-medium text-slate-500">Date : {new Date(order.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
@@ -247,7 +247,7 @@ export default function InvoiceModal({ orderId, isOpen, onClose }: InvoiceModalP
                             <div className="mt-16 pt-8 border-t border-slate-100 text-center text-xs font-medium text-slate-400">
                                 <p className="mb-1 font-black text-primary uppercase tracking-widest">Merci pour votre confiance</p>
                                 <p>Ce devis certifie la bonne réception de votre commande.</p>
-                                <p className="mt-2 text-[10px] text-slate-300 italic">Généré via MolTrottinette Management</p>
+                                <p className="mt-2 text-[10px] text-slate-300 italic">Généré via Pickalty Management</p>
                             </div>
                         </div>
                     )}

@@ -30,34 +30,34 @@ export default function BlogCard({ post, priority = false, layout = 'grid' }: Bl
         >
             <Link
                 href={`/blog/post/${post.slug}`}
-                className={`group bg-[#111] rounded-[40px] border border-white/5 flex flex-col overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-[#99cc00]/5 hover:-translate-y-2 hover:border-[#99cc00]/10 ${
+                className={`group bg-white rounded-[40px] border border-slate-200 flex flex-col overflow-hidden transition-all duration-500 hover:shadow-md hover:-translate-y-2 hover:border-primary/20 ${
                     layout === 'list' ? 'md:flex-row min-h-[340px]' : ''
                 }`}
             >
             {/* Image Section */}
-            <div className={`relative overflow-hidden shrink-0 ${
+            <div className={`relative overflow-hidden shrink-0 bg-slate-100 ${
                 layout === 'list' ? 'w-full md:w-[420px] aspect-[1.6] md:aspect-auto' : 'aspect-[1.5] w-full'
             }`}>
                 <img
                     src={post.imageUrl || '/placeholder-product.png'}
                     alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                     loading={priority ? 'eager' : 'lazy'}
                 />
 
                 {/* Floating Badges */}
                 <div className="absolute top-6 left-6 right-6 flex items-center justify-between gap-3 flex-wrap">
-                    <span className="px-4 py-2 rounded-full bg-[#99cc00] text-[10px] font-black uppercase tracking-[0.15em] text-black shadow-xl whitespace-nowrap">
+                    <span className="px-4 py-2 rounded-full bg-primary text-[10px] font-black uppercase tracking-[0.15em] text-white shadow-md whitespace-nowrap">
                         {post.category || 'GUIDE'}
                     </span>
 
-                    <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-black text-white uppercase tracking-wider whitespace-nowrap">
-                        <Clock size={12} className="text-[#99cc00]" strokeWidth={3} />
+                    <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-black text-white uppercase tracking-wider whitespace-nowrap">
+                        <Clock size={12} className="text-primary" strokeWidth={3} />
                         {readTime} MIN
                     </div>
                 </div>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
 
             {/* Content Section */}
@@ -67,13 +67,13 @@ export default function BlogCard({ post, priority = false, layout = 'grid' }: Bl
                 {/* HashTags Row */}
                 <div className={`flex flex-wrap gap-2 mb-5 ${layout === 'grid' ? 'min-h-[28px]' : ''}`}>
                     {post.tags && post.tags.length > 0 && post.tags.slice(0, 3).map((tag, i) => (
-                        <span key={i} className="px-3.5 py-1.5 rounded-xl bg-white/5 text-slate-500 text-[10px] font-black uppercase tracking-wider border border-white/10">
+                        <span key={i} className="px-3.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 text-[10px] font-black uppercase tracking-wider border border-slate-200">
                             #{tag}
                         </span>
                     ))}
                 </div>
 
-                <h3 className={`font-black text-white leading-[1.3] uppercase tracking-tight group-hover:text-[#99cc00] transition-colors line-clamp-2 italic ${
+                <h3 className={`font-black text-[#111111] leading-[1.3] uppercase tracking-tight group-hover:text-primary transition-colors line-clamp-2 italic ${
                     layout === 'list' ? 'text-[24px] md:text-[32px] mb-4' : 'text-[20px] h-[52px] mb-3'
                 }`}>
                     {post.title}
@@ -86,16 +86,16 @@ export default function BlogCard({ post, priority = false, layout = 'grid' }: Bl
                 </p>
 
                 {/* Footer Section */}
-                <div className={`mt-auto pt-8 border-t border-white/5 flex items-center justify-between ${
+                <div className={`mt-auto pt-8 border-t border-slate-100 flex items-center justify-between ${
                     layout === 'list' ? 'w-full' : ''
                 }`}>
                     <div className="flex items-center gap-5">
-                        <div className="w-12 h-12 rounded-full bg-[#99cc00]/10 flex items-center justify-center text-[#99cc00] font-black text-sm border border-[#99cc00]/20 uppercase">
+                        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black text-sm border border-primary/20 uppercase">
                             {(post.author || 'A').charAt(0)}
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-[15px] font-black text-white uppercase tracking-tight">{post.author || 'Admin'}</span>
-                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest bg-white/5 px-2 py-0.5 rounded-md w-fit -ml-2">
+                            <span className="text-[15px] font-black text-[#111111] uppercase tracking-tight">{post.author || 'Admin'}</span>
+                            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded-md w-fit -ml-2">
                                 {new Date(post.createdAt).toLocaleDateString('fr-MA', {
                                     day: 'numeric',
                                     month: 'long',
@@ -105,7 +105,7 @@ export default function BlogCard({ post, priority = false, layout = 'grid' }: Bl
                         </div>
                     </div>
 
-                    <div className="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center text-slate-500 group-hover:bg-[#99cc00] group-hover:text-black transition-all transform group-hover:rotate-[-45deg] shadow-sm border border-white/10">
+                    <div className="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 group-hover:bg-primary group-hover:text-white transition-all transform group-hover:rotate-[-45deg] shadow-sm border border-slate-200">
                         <ArrowRight size={20} strokeWidth={3} />
                     </div>
                 </div>

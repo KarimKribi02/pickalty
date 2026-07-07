@@ -1,4 +1,4 @@
- 'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -40,9 +40,9 @@ export default function MarquesPage() {
 
     if (loading) {
         return (
-            <div className="flex-1 bg-[#070707] flex items-center justify-center min-h-[60vh]">
+            <div className="flex-1 bg-[#F8F8F8] flex items-center justify-center min-h-[60vh]">
                 <div className="flex flex-col items-center gap-4">
-                    <div className="w-12 h-12 border-4 border-white/5 border-t-[#99cc00] rounded-full animate-spin"></div>
+                    <div className="w-12 h-12 border-4 border-slate-200 border-t-primary rounded-full animate-spin"></div>
                     <span className="text-slate-500 font-medium text-sm animate-pulse uppercase tracking-widest">Chargement...</span>
                 </div>
             </div>
@@ -50,7 +50,7 @@ export default function MarquesPage() {
     }
 
     return (
-        <div className="flex-1 flex flex-col bg-[#070707] py-20">
+        <div className="flex-1 flex flex-col bg-[#F8F8F8] py-20">
             <div className="mx-auto max-w-[1580px] px-6 lg:px-10">
 
                 {/* Header */}
@@ -59,10 +59,10 @@ export default function MarquesPage() {
                     animate={{ opacity: 1, x: 0 }}
                     className="mb-10"
                 >
-                    <h1 className="text-[32px] md:text-[36px] font-black text-white tracking-tight leading-none mb-4">
+                    <h1 className="text-[32px] md:text-[36px] font-black text-[#111111] tracking-tight leading-none mb-4">
                         Toutes nos Marques
                     </h1>
-                    <div className="h-1.5 w-24 bg-[#99cc00] rounded-full opacity-30" />
+                    <div className="h-1.5 w-24 bg-primary rounded-full opacity-30" />
                 </motion.div>
 
                 {/* Grid */}
@@ -70,7 +70,7 @@ export default function MarquesPage() {
                     <motion.div 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-32 bg-[#111] rounded-3xl border border-dashed border-white/5"
+                        className="text-center py-32 bg-white rounded-3xl border border-dashed border-slate-200"
                     >
                         <p className="text-slate-500 text-lg font-medium italic">Aucune marque disponible pour le moment.</p>
                     </motion.div>
@@ -85,7 +85,7 @@ export default function MarquesPage() {
                             <motion.div key={brand.id} variants={itemVariants}>
                                 <Link
                                     href={`/produits?brandId=${brand.id}`}
-                                    className="bg-[#111] border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] hover:border-white/20 transition-all duration-500 group cursor-pointer aspect-square sm:aspect-auto sm:h-[180px]"
+                                    className="bg-white border border-slate-100 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 shadow-xs hover:shadow-md hover:border-primary/20 transition-all duration-500 group cursor-pointer aspect-square sm:aspect-auto sm:h-[180px]"
                                 >
                                     {/* Logo Container */}
                                     <div className="flex-1 flex items-center justify-center w-full min-h-[100px]">
@@ -96,8 +96,8 @@ export default function MarquesPage() {
                                                 className="max-w-[140px] md:max-w-[160px] max-h-[80px] md:max-h-[100px] object-contain group-hover:scale-110 transition-transform duration-700 ease-out"
                                             />
                                         ) : (
-                                            <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/5 group-hover:bg-white/10 group-hover:border-[#99cc00]/20 transition-all duration-500">
-                                                <span className="text-2xl font-black text-white/20 uppercase group-hover:text-[#99cc00]">
+                                            <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200 group-hover:bg-slate-100 group-hover:border-primary/20 transition-all duration-500">
+                                                <span className="text-2xl font-black text-slate-400 uppercase group-hover:text-primary">
                                                     {brand.name.charAt(0)}
                                                 </span>
                                             </div>
@@ -106,10 +106,10 @@ export default function MarquesPage() {
 
                                     {/* Brand Name */}
                                     <div className="text-center group-hover:translate-y-[-4px] transition-transform duration-500">
-                                        <span className="text-[15px] font-bold text-white/80 tracking-tight group-hover:text-[#99cc00] transition-colors">
+                                        <span className="text-[15px] font-bold text-slate-700 tracking-tight group-hover:text-primary transition-colors">
                                             {brand.name}
                                         </span>
-                                        <div className="mt-1 h-0.5 w-0 bg-[#99cc00] mx-auto group-hover:w-full transition-all duration-500 rounded-full" />
+                                        <div className="mt-1 h-0.5 w-0 bg-primary mx-auto group-hover:w-full transition-all duration-500 rounded-full" />
                                     </div>
                                 </Link>
                             </motion.div>

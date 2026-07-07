@@ -223,7 +223,7 @@ export default function AdminOrdersPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <h2 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Gestion des Commandes</h2>
-          <p className="text-slate-500 mt-1 font-medium italic">Suivez et gérez les flux de ventes de votre droguerie.</p>
+          <p className="text-slate-500 mt-1 font-medium italic">Suivez et gérez les flux de ventes de votre pickalty.</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="relative hidden sm:block">
@@ -280,7 +280,7 @@ export default function AdminOrdersPage() {
             <button
               key={f.value}
               onClick={() => handleFilterChange(f.value)}
-              className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${statusFilter === f.value ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white text-slate-400 hover:text-slate-900 border border-slate-100 hover:border-slate-200'}`}
+              className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${statusFilter === f.value ? 'bg-primary text-black shadow-lg shadow-primary/20' : 'bg-white text-slate-400 hover:text-slate-900 border border-slate-100 hover:border-slate-200'}`}
             >{f.label}</button>
           ))}
 
@@ -292,7 +292,7 @@ export default function AdminOrdersPage() {
               <button
                 onClick={handleBulkDelete}
                 disabled={isBulkDeleting}
-                className="flex items-center gap-2 px-4 py-2 bg-rose-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-700 transition-all shadow-lg shadow-rose-200 disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 bg-rose-600 text-black rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-700 transition-all shadow-lg shadow-rose-200 disabled:opacity-50"
               >
                 <Trash2 size={14} />
                 {isBulkDeleting ? 'Suppression...' : `Supprimer`}
@@ -408,7 +408,7 @@ export default function AdminOrdersPage() {
 
                                 <div className="pt-2">
                                   <a
-                                    href={`https://wa.me/${order.phone?.replace(/\s+/g, '')}?text=${encodeURIComponent(`Bonjour ${order.customerName || ''}, je vous contacte concernant votre commande ${order.invoiceReference || `#${order.id}`} sur Droguerie Maroc.`)}`}
+                                    href={`https://wa.me/${order.phone?.replace(/\s+/g, '')}?text=${encodeURIComponent(`Bonjour ${order.customerName || ''}, je vous contacte concernant votre commande ${order.invoiceReference || `#${order.id}`} sur Pickalty Maroc.`)}`}
                                     target="_blank"
                                     className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 border border-green-100 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-green-100 transition-all"
                                   >
@@ -476,7 +476,7 @@ export default function AdminOrdersPage() {
                                   <button
                                     disabled={actionLoading === order.id}
                                     onClick={() => handleUpdateStatus(order.id, 'confirmed')}
-                                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-blue-100 flex flex-col items-center leading-tight"
+                                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-black py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-blue-100 flex flex-col items-center leading-tight"
                                   >
                                     <span>Confirmer & Envoyer Devis</span>
                                   </button>
@@ -485,7 +485,7 @@ export default function AdminOrdersPage() {
                                   <button
                                     disabled={actionLoading === order.id}
                                     onClick={() => handleUpdateStatus(order.id, 'processing')}
-                                    className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-indigo-100"
+                                    className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-black py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-indigo-100"
                                   >
                                     Lancer la préparation
                                   </button>
@@ -494,7 +494,7 @@ export default function AdminOrdersPage() {
                                   <button
                                     disabled={actionLoading === order.id}
                                     onClick={() => handleUpdateStatus(order.id, 'completed')}
-                                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-emerald-100"
+                                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-black py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-emerald-100"
                                   >
                                     Marquer comme livré
                                   </button>
@@ -560,13 +560,13 @@ export default function AdminOrdersPage() {
       {/* Floating Selection Bar */}
       {selectedIds.length > 0 && (
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[90] animate-in slide-in-from-bottom-10 duration-300">
-          <div className="bg-slate-900 text-white px-6 py-4 rounded-[24px] shadow-2xl flex items-center gap-6 backdrop-blur-md bg-opacity-95 border border-white/10">
+          <div className="bg-slate-900 text-black px-6 py-4 rounded-[24px] shadow-2xl flex items-center gap-6 backdrop-blur-md bg-opacity-95 border border-white/10">
             <div className="flex items-center gap-3 pr-6 border-r border-white/10">
-              <div className="bg-primary p-2 rounded-lg text-white">
+              <div className="bg-primary p-2 rounded-lg text-black">
                 <CheckSquare size={18} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/50 leading-none mb-1">Sélection</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-black/50 leading-none mb-1">Sélection</p>
                 <p className="text-sm font-black tracking-tight leading-none">{selectedIds.length} commandes</p>
               </div>
             </div>
@@ -574,14 +574,14 @@ export default function AdminOrdersPage() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setSelectedIds([])}
-                className="px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white/70 hover:text-white transition-all"
+                className="px-4 py-2 text-[10px] font-black uppercase tracking-widest text-black/70 hover:text-black transition-all"
               >
                 Désélectionner
               </button>
               <button
                 onClick={handleBulkDelete}
                 disabled={isBulkDeleting}
-                className="flex items-center gap-2 px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-rose-900/20 disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-black rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-rose-900/20 disabled:opacity-50"
               >
                 <Trash2 size={14} />
                 Supprimer

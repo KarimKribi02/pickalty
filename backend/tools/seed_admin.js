@@ -8,7 +8,7 @@ async function seedAdmin() {
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USERNAME || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'droguerie_db',
+    database: process.env.DB_NAME || 'pickalty_db',
   });
 
   try {

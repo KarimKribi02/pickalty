@@ -1,15 +1,16 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "À Propos de Nous",
-  description: "Découvrez MOL Trottinette, votre expert en mobilité urbaine à Marrakech. Showroom, service technique et passion pour les trottinettes électriques premium.",
+  title: "À Propos de Pickalty | Premium Bikes & E-Bikes Maroc",
+  description: "Découvrez Pickalty, votre expert en vélos et E-Bikes premium au Maroc. Showroom, service technique certifié et passion pour le cyclisme et la mobilité durable.",
   keywords: [
-    "expert trottinette marrakech",
-    "boutique trottinette marrakech",
-    "showroom mol trottinette",
-    "histoire mol trottinette",
-    "service après-vente trottinette marrakech",
-    "mobilité urbaine marrakech"
+    "expert velo maroc",
+    "boutique velo electrique maroc",
+    "showroom pickalty",
+    "histoire pickalty",
+    "service après-vente velo maroc",
+    "mobilité durable maroc",
+    "pickalty bikes"
   ],
 };
 

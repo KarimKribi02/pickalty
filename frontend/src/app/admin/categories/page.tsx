@@ -153,7 +153,7 @@ export default function AdminCategoriesPage() {
                             setFormData({ name: '', description: '', isActive: true, parentId: null });
                             setIsModalOpen(true);
                         }}
-                        className="bg-primary hover:opacity-90 text-white px-6 py-3 rounded-lg font-bold text-[14px] flex items-center gap-2 shadow-lg shadow-primary/10 transition-all active:scale-95"
+                        className="bg-primary hover:opacity-90 text-black px-6 py-3 rounded-lg font-bold text-[14px] flex items-center gap-2 shadow-lg shadow-primary/10 transition-all active:scale-95"
                     >
                         <span className="material-symbols-outlined text-[20px]">add</span>
                         Add New Category
@@ -305,7 +305,7 @@ export default function AdminCategoriesPage() {
                                         <button
                                             key={i}
                                             onClick={() => setCurrentPage(page as number)}
-                                            className={`size-8 rounded-lg font-bold text-[13px] transition-all ${currentPage === page ? 'bg-primary text-white shadow-lg shadow-primary/10' : 'text-slate-500 hover:bg-slate-100'}`}
+                                            className={`size-8 rounded-lg font-bold text-[13px] transition-all ${currentPage === page ? 'bg-primary text-black shadow-lg shadow-primary/10' : 'text-slate-500 hover:bg-slate-100'}`}
                                         >
                                             {page}
                                         </button>
@@ -418,7 +418,7 @@ export default function AdminCategoriesPage() {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="flex-1 px-6 py-3 bg-primary text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
+                                        className="flex-1 px-6 py-3 bg-primary text-black rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:brightness-110 disabled:opacity-50 transition-all active:scale-95"
                                     >
                                         {isSubmitting ? 'Traitement...' : (editingCategory ? 'Mettre à jour' : 'Créer la Catégorie')}
                                     </button>

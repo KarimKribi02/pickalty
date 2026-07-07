@@ -5,10 +5,10 @@ export class Setting {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ default: 'Droguerie Paris Central' })
+  @Column({ default: 'Pickalty Paris Central' })
   storeName: string;
 
-  @Column({ default: 'support@droguerie.com' })
+  @Column({ default: 'support@pickalty.com' })
   supportEmail: string;
 
   @Column({ default: '+33 1 23 45 67 89' })

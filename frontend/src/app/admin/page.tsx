@@ -143,7 +143,7 @@ export default function AdminDashboardPage() {
                               <p className="text-xs font-bold text-slate-900 truncate">{order.customerName}</p>
                               <p className="text-[10px] text-slate-500 truncate">#{String(order.id).padStart(4, '0')} • {Number(order.totalPrice).toFixed(2)} MAD</p>
                             </div>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 group-hover:bg-primary group-hover:text-white transition-colors uppercase">
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 group-hover:bg-primary group-hover:text-black transition-colors uppercase">
                               {order.status}
                             </span>
                           </Link>
@@ -306,7 +306,7 @@ export default function AdminDashboardPage() {
             <p className="text-xs text-slate-500 font-medium">
               {loading ? 'Loading...' : `Showing ${recentOrders.length} of ${orderStats?.total ?? 0} orders`}
             </p>
-            <Link href="/admin/orders" className="px-3 py-1 text-xs bg-primary text-white rounded hover:opacity-90 transition-opacity">View All</Link>
+            <Link href="/admin/orders" className="px-3 py-1 text-xs bg-primary text-black rounded hover:opacity-90 transition-opacity">View All</Link>
           </div>
         </div>
 

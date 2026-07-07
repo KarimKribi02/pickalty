@@ -19,66 +19,62 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://moltrottinette.com"),
+  metadataBase: new URL("https://pickalty.ma"),
 
   title: {
-    default: "MOL Trottinette – Vente & Réparation Trottinette Électrique au Maroc",
-    template: "%s | MOL Trottinette",
+    default: "Pickalty – Vente de Vélos & Vélos Électriques Premium au Maroc",
+    template: "%s | Pickalty",
   },
 
   description:
-    "MOL Trottinette : Le spécialiste de la trottinette électrique au Maroc. Vente, entretien et réparation de marques premium : Dualtron, Ducati, Ecoxtream, Urban Glide, OKAI. Livraison express à Marrakech et partout au Maroc.",
+    "Pickalty : Le spécialiste du vélo et vélo électrique premium au Maroc. Vente, accessoires, pièces détachées et entretien de marques mondiales : Trek, Giant, Specialized, Cannondale, Cube. Livraison rapide partout au Maroc.",
 
   keywords: [
-    // Marrakech / Local
-    "trottinette électrique marrakech",
-    "magasin trottinette marrakech",
-    "réparation trottinette marrakech",
-    "vente trottinette marrakech",
-    "mol trottinette marrakech",
-    "showroom trottinette marrakech",
-    "entretien trottinette marrakech",
-    // marques
-    "dualtron",
-    "ducati trottinette",
-    "ecoxtream",
-    "evoscoot",
-    "hezzo",
-    "joyor",
-    "kukirin",
-    "max wheel",
-    "okai",
-    "rock-i",
-    "urban glide",
+    "vélo électrique maroc",
+    "vélo électrique casablanca",
+    "vélos électriques maroc",
+    "achat vélo maroc",
+    "vtt maroc",
+    "vélo de ville maroc",
+    "vélo pliant maroc",
+    "accessoires cyclisme maroc",
+    "pickalty",
+    "trek maroc",
+    "giant maroc",
+    "specialized maroc",
+    "cube maroc",
+    "cannondale maroc",
+    "orbea maroc",
+    "pièces détachées vélo maroc"
   ],
 
   openGraph: {
     type: "website",
     locale: "fr_MA",
-    url: "https://moltrottinette.com",
-    siteName: "MOL Trottinette",
-    title: "MOL Trottinette",
+    url: "https://pickalty.ma",
+    siteName: "Pickalty",
+    title: "Pickalty",
     description:
-      "Large choix de trottinettes électriques au Maroc. Dualtron, Teverun, Kaabo. Livraison rapide.",
+      "Large choix de vélos et vélos électriques premium au Maroc. Trek, Giant, Specialized, Cannondale, Cube. Livraison rapide.",
     images: [
       {
-        url: "/og-image.jpg", // 1200×630px — zidha f /public
+        url: "/og-image.jpg", // 1200×630px
         width: 1200,
         height: 630,
-        alt: "MOL Trottinette",
+        alt: "Pickalty",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "MOL Trottinette",
-    description: "Large choix de trottinettes électriques au Maroc.",
+    title: "Pickalty",
+    description: "Large choix de vélos et vélos électriques premium au Maroc.",
     images: ["/og-image.jpg"],
   },
 
   alternates: {
-    canonical: "https://moltrottinette.com",
+    canonical: "https://pickalty.ma",
   },
 
   robots: {
@@ -101,10 +97,9 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
-                  document.documentElement.classList.add(theme);
+                  document.documentElement.classList.add('light');
+                  document.documentElement.classList.remove('dark');
+                  localStorage.setItem('theme', 'light');
                 } catch(e) {}
               })();
             `,
@@ -120,22 +115,22 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
-              "name": "MOL Trottinette",
-              "image": "https://moltrottinette.com/icon.png",
-              "@id": "https://moltrottinette.com",
-              "url": "https://moltrottinette.com",
-              "telephone": "+212676499929",
+              "name": "Pickalty",
+              "image": "https://pickalty.ma/icon.png",
+              "@id": "https://pickalty.ma",
+              "url": "https://pickalty.ma",
+              "telephone": "+212612345678",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Marrakech, Maroc",
-                "addressLocality": "Marrakech",
-                "postalCode": "40000",
+                "streetAddress": "123 Rue de la Technologie, Casablanca, Maroc",
+                "addressLocality": "Casablanca",
+                "postalCode": "20000",
                 "addressCountry": "MA"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 31.6295,
-                "longitude": -7.9811
+                "latitude": 33.5731,
+                "longitude": -7.5898
               },
               "openingHoursSpecification": {
                 "@type": "OpeningHoursSpecification",
@@ -148,11 +143,11 @@ export default function RootLayout({
                   "Saturday"
                 ],
                 "opens": "09:00",
-                "closes": "19:00"
+                "closes": "20:00"
               },
               "sameAs": [
-                "https://www.facebook.com/moltrottinette",
-                "https://www.instagram.com/moltrottinette"
+                "https://www.facebook.com/pickalty",
+                "https://www.instagram.com/pickalty"
               ]
             })
           }}
@@ -163,10 +158,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "url": "https://moltrottinette.com",
+              "url": "https://pickalty.ma",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://moltrottinette.com/produits?search={search_term_string}",
+                "target": "https://pickalty.ma/produits?search={search_term_string}",
                 "query-input": "required name=search_term_string"
               }
             })

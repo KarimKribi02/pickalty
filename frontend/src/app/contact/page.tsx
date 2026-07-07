@@ -1,4 +1,4 @@
-    'use client';
+'use client';
 
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, MessageCircle, Clock, ShieldCheck, Headphones, CheckCircle2, XCircle } from 'lucide-react';
@@ -21,7 +21,7 @@ export default function ContactPage() {
 
     const coordPhone = settings?.phoneNumber || process.env.NEXT_PUBLIC_COORDONNEES_PHONE || "+212 522 XX XX XX";
     const coordPhoneHours = settings?.workingHours || process.env.NEXT_PUBLIC_COORDONNEES_PHONE_HOURS || "Lun-Sam 8h à 19h";
-    const coordEmail = settings?.supportEmail || process.env.NEXT_PUBLIC_COORDONNEES_EMAIL || "contact@moltrottinette.ma";
+    const coordEmail = settings?.supportEmail || process.env.NEXT_PUBLIC_COORDONNEES_EMAIL || "contact@pickalty.ma";
     const coordEmailDesc = process.env.NEXT_PUBLIC_COORDONNEES_EMAIL_DESC || "Réponse sous 24h ouvrées";
 
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -81,20 +81,20 @@ export default function ContactPage() {
     };
 
     return (
-        <div className="flex-1 flex flex-col bg-[#070707] min-h-screen">
+        <div className="flex-1 flex flex-col bg-[#F8F8F8] min-h-screen">
             {/* Header Section */}
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="bg-[#070707] border-b border-white/5 pt-20 pb-16"
+              className="bg-[#F8F8F8] border-b border-slate-200 pt-20 pb-16"
             >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight uppercase italic">
-                        Contactez <span className="text-[#99cc00]">Nous</span>
+                    <h1 className="text-4xl md:text-5xl font-black text-[#111111] mb-6 tracking-tight uppercase italic">
+                        Contactez <span className="text-primary">Nous</span>
                     </h1>
-                    <p className="text-lg text-slate-400 max-w-2xl mx-auto font-medium leading-relaxed italic">
-                        Une question sur nos trottinettes ou besoin d'un conseil technique pour votre nouvelle monture ? Nos experts sont à votre écoute 7j/7.
+                    <p className="text-lg text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed italic">
+                        Une question sur nos vélos ou besoin d'un conseil technique pour votre futur E-Bike ? Nos experts sont à votre écoute 7j/7.
                     </p>
                 </div>
             </motion.div>
@@ -105,9 +105,9 @@ export default function ContactPage() {
                       initial={{ opacity: 0, x: -30 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.8, delay: 0.2 }}
-                      className="bg-[#111] rounded-[40px] shadow-xl shadow-black/50 border border-white/5 p-8 md:p-12 transition-all hover:shadow-2xl relative overflow-hidden"
+                      className="bg-white rounded-[40px] shadow-md border border-slate-200 p-8 md:p-12 transition-all hover:shadow-lg relative overflow-hidden"
                     >
-                        <h3 className="text-2xl font-black text-white mb-8 uppercase italic tracking-tight underline decoration-[#99cc00]/20 decoration-4 underline-offset-8">
+                      <h3 className="text-2xl font-black text-[#111111] mb-8 uppercase italic tracking-tight underline decoration-primary/20 decoration-4 underline-offset-8">
                             Envoyez-nous un message
                         </h3>
                         
@@ -130,53 +130,53 @@ export default function ContactPage() {
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-3">
-                                    <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Nom Complet</label>
+                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Nom Complet</label>
                                     <input 
                                         name="name"
                                         required
-                                        className="w-full h-14 px-6 rounded-2xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all outline-none font-medium text-white" 
+                                        className="w-full h-14 px-6 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all outline-none font-medium text-[#111111]" 
                                         placeholder="Votre nom" 
                                         type="text" 
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Adresse Email</label>
+                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Adresse Email</label>
                                     <input 
                                         name="email"
                                         required
-                                        className="w-full h-14 px-6 rounded-2xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all outline-none font-medium text-white" 
+                                        className="w-full h-14 px-6 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all outline-none font-medium text-[#111111]" 
                                         placeholder="email@exemple.com" 
                                         type="email" 
                                     />
                                 </div>
                             </div>
                             <div className="space-y-3">
-                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Sujet</label>
+                                <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Sujet</label>
                                 <input 
                                     name="_subject"
                                     required
-                                    className="w-full h-14 px-6 rounded-2xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all outline-none font-medium text-white" 
+                                    className="w-full h-14 px-6 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all outline-none font-medium text-[#111111]" 
                                     placeholder="De quoi souhaitez-vous discuter ?" 
                                     type="text" 
                                 />
                             </div>
                             <div className="space-y-3">
-                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Votre Message</label>
+                                <label className="text-xs font-black text-slate-500 uppercase tracking-widest pl-2">Votre Message</label>
                                 <textarea 
                                     name="message"
                                     required
-                                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 focus:bg-white/10 focus:border-[#99cc00] focus:ring-4 focus:ring-[#99cc00]/5 transition-all outline-none resize-none font-medium text-white" 
+                                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-6 py-4 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all outline-none resize-none font-medium text-[#111111]" 
                                     placeholder="Dites-nous tout..." 
                                     rows={6}
                                 ></textarea>
                             </div>
                             <button 
                                 disabled={status === 'loading'}
-                                className="w-full h-16 bg-[#99cc00] hover:bg-[#b4f500] disabled:bg-[#99cc00]/70 disabled:cursor-not-allowed disabled:scale-100 text-black font-black rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-[#99cc00]/20 flex items-center justify-center gap-3 uppercase tracking-widest text-sm" 
+                                className="w-full h-16 bg-primary hover:bg-accent disabled:bg-primary/70 disabled:cursor-not-allowed disabled:scale-100 text-white font-black rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-3 uppercase tracking-widest text-sm cursor-pointer" 
                                 type="submit"
                             >
                                 {status === 'loading' ? (
-                                    <div className="w-6 h-6 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                                 ) : (
                                     <>
                                         <Send size={20} />
@@ -194,19 +194,19 @@ export default function ContactPage() {
                       transition={{ duration: 0.8, delay: 0.4 }}
                       className="space-y-10"
                     >
-                        <div className="bg-[#111] border border-white/5 rounded-[40px] p-10 text-white relative overflow-hidden shadow-2xl">
-                            <div className="absolute top-0 right-0 w-64 h-64 bg-[#99cc00] opacity-10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
-                            <h3 className="text-xl font-black mb-10 uppercase italic tracking-tight border-l-4 border-[#99cc00] pl-4">Coordonnées</h3>
+                        <div className="bg-white border border-slate-200 rounded-[40px] p-10 text-[#111111] relative overflow-hidden shadow-md">
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-primary opacity-5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                            <h3 className="text-xl font-black mb-10 uppercase italic tracking-tight border-l-4 border-primary pl-4">Coordonnées</h3>
                             
                             <div className="space-y-8">
                                 <div className="flex gap-5 group">
-                                    <div className="shrink-0 h-14 w-14 bg-white/5 rounded-2xl flex items-center justify-center text-[#99cc00] border border-white/10 group-hover:bg-[#99cc00] group-hover:text-black transition-all">
+                                    <div className="shrink-0 h-14 w-14 bg-slate-50 rounded-2xl flex items-center justify-center text-primary border border-slate-200 group-hover:bg-primary group-hover:text-white transition-all">
                                         <Phone size={24} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.2em] mb-1">Téléphone</p>
-                                        <p className="text-lg font-bold text-white">{coordPhone}</p>
-                                        <div className="text-xs text-slate-400 font-medium italic">
+                                        <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Téléphone</p>
+                                        <p className="text-lg font-bold text-[#111111]">{coordPhone}</p>
+                                        <div className="text-xs text-slate-500 font-medium italic">
                                             {coordPhoneHours.split('\n').map((line, idx) => (
                                                 <p key={idx}>{line.trim()}</p>
                                             ))}
@@ -215,38 +215,38 @@ export default function ContactPage() {
                                 </div>
 
                                 <div className="flex gap-5 group">
-                                    <div className="shrink-0 h-14 w-14 bg-white/5 rounded-2xl flex items-center justify-center text-[#99cc00] border border-white/10 group-hover:bg-[#99cc00] group-hover:text-black transition-all">
+                                    <div className="shrink-0 h-14 w-14 bg-slate-50 rounded-2xl flex items-center justify-center text-primary border border-slate-200 group-hover:bg-primary group-hover:text-white transition-all">
                                         <Mail size={24} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.2em] mb-1">Email</p>
-                                        <p className="text-lg font-bold text-white">{coordEmail}</p>
-                                        <p className="text-xs text-slate-400 font-medium italic">{coordEmailDesc}</p>
+                                        <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Email</p>
+                                        <p className="text-lg font-bold text-[#111111]">{coordEmail}</p>
+                                        <p className="text-xs text-slate-550 font-medium italic">{coordEmailDesc}</p>
                                     </div>
                                 </div>
 
                                 <div className="flex gap-5 group">
-                                    <div className="shrink-0 h-14 w-14 bg-white/5 rounded-2xl flex items-center justify-center text-[#99cc00] border border-white/10 group-hover:bg-[#99cc00] group-hover:text-black transition-all">
+                                    <div className="shrink-0 h-14 w-14 bg-slate-50 rounded-2xl flex items-center justify-center text-primary border border-slate-200 group-hover:bg-primary group-hover:text-white transition-all">
                                         <MapPin size={24} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black text-[#99cc00] uppercase tracking-[0.2em] mb-1">Adresse</p>
-                                        <p className="text-lg font-bold text-white">{storeAddressLine1}</p>
-                                        <p className="text-xs text-slate-400 font-medium italic">{storeAddressLine2}</p>
+                                        <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Adresse</p>
+                                        <p className="text-lg font-bold text-[#111111]">{storeAddressLine1}</p>
+                                        <p className="text-xs text-slate-555 font-medium italic">{storeAddressLine2}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         {/* Trust Badge Card */}
-                        <div className="bg-[#111] p-8 rounded-[32px] border border-white/5 shadow-xl shadow-black/50 relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-20 h-20 bg-[#99cc00]/5 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-700"></div>
+                        <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-700"></div>
                             <div className="flex items-center gap-3 mb-4">
-                                <ShieldCheck className="text-[#99cc00]" size={28} />
-                                <h4 className="font-black text-white uppercase italic tracking-tight">Expertise MOL</h4>
+                                <ShieldCheck className="text-primary" size={28} />
+                                <h4 className="font-black text-[#111111] uppercase italic tracking-tight">Expertise MOL</h4>
                             </div>
-                            <p className="text-[15px] text-slate-400 font-medium leading-relaxed italic">
-                                Nos experts en mobilité urbaine sont à votre disposition pour des conseils personnalisés sur le choix de votre trottinette et son entretien.
+                            <p className="text-[15px] text-slate-500 font-medium leading-relaxed italic">
+                                Nos experts en cyclisme et mobilité urbaine sont à votre disposition pour des conseils personnalisés sur le choix de votre vélo ou E-Bike.
                             </p>
                         </div>
 
@@ -255,15 +255,15 @@ export default function ContactPage() {
                             href={`https://wa.me/${(settings?.phoneNumber || process.env.NEXT_PUBLIC_WHATSAPP_ASSISTANCE_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '')}?text=${encodeURIComponent("Bonjour, je souhaite discuter avec un expert.")}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between p-6 bg-[#25D366]/5 border border-[#25D366]/20 rounded-3xl group hover:bg-[#25D366] transition-all"
+                            className="flex items-center justify-between p-6 bg-[#25D366]/10 border border-[#25D366]/25 rounded-3xl group hover:bg-[#25D366] transition-all"
                         >
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-[#25D366] rounded-2xl flex items-center justify-center text-white shadow-lg shadow-[#25D366]/20 group-hover:bg-white group-hover:text-[#25D366]">
+                                <div className="w-12 h-12 bg-[#25D366] rounded-2xl flex items-center justify-center text-white shadow-sm group-hover:bg-white group-hover:text-[#25D366]">
                                     <MessageCircle size={24} />
                                 </div>
                                 <div className="text-left">
                                     <p className="text-sm font-black text-[#25D366] uppercase group-hover:text-white">Assistance WhatsApp</p>
-                                    <p className="text-xs text-slate-400 font-bold group-hover:text-white/80">Support technique direct</p>
+                                    <p className="text-xs text-slate-500 font-bold group-hover:text-white/90">Support technique direct</p>
                                 </div>
                             </div>
                             <div className="text-slate-400 group-hover:text-white transition-colors">
@@ -279,7 +279,7 @@ export default function ContactPage() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="mt-24 rounded-[48px] overflow-hidden shadow-2xl border-8 border-[#111] relative h-[500px] w-full bg-slate-900 group"
+                    className="mt-24 rounded-[48px] overflow-hidden shadow-lg border-8 border-white relative h-[500px] w-full bg-slate-100 group"
                 >
                     <iframe 
                         src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
@@ -295,7 +295,7 @@ export default function ContactPage() {
                         href={`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="absolute top-6 left-6 bg-[#111] hover:bg-black text-[#1a73e8] font-semibold py-2.5 px-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/5 flex items-center gap-2 text-sm transition-transform hover:scale-105 active:scale-95"
+                        className="absolute top-6 left-6 bg-white hover:bg-slate-50 text-[#1a73e8] font-semibold py-2.5 px-5 rounded-xl shadow-md border border-slate-200 flex items-center gap-2 text-sm transition-transform hover:scale-105 active:scale-95"
                     >
                         Open in Maps
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>

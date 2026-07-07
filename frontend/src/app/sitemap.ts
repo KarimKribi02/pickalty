@@ -4,7 +4,7 @@ import { api } from './lib/api';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://moltrottinette.com';
+  const baseUrl = 'https://pickalty.ma';
 
   // 1. Static Routes — pages li khssek itla3o f Google ghir
   const staticRoutes = [

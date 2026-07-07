@@ -56,14 +56,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     return (
         <ProtectedRoute allowedRoles={['super_admin', 'admin', 'manager']}>
-            <div className="light bg-[#F8FAFC] text-slate-900 antialiased min-h-screen" style={{ '--primary': '#99cc00' } as React.CSSProperties}>
+            <div className="light bg-[#F8FAFC] text-slate-900 antialiased min-h-screen" style={{ '--primary': '#1B7A37' } as React.CSSProperties}>
                 {/* Mobile Header with Burger Menu */}
-                <header className="lg:hidden h-16 bg-slate-950 border-b border-white/5 flex items-center justify-between px-4 z-[40] sticky top-0">
+                <header className="lg:hidden h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 z-[40] sticky top-0">
                     <button 
                         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                        className="w-10 h-10 flex items-center justify-center text-white hover:text-white transition-colors"
+                        className="w-10 h-10 flex items-center justify-center text-slate-800 hover:text-primary transition-colors"
                     >
-                        <span className="material-symbols-outlined text-[28px] text-white font-bold">
+                        <span className="material-symbols-outlined text-[28px] text-slate-850 font-bold">
                             {isSidebarOpen ? 'close' : 'menu'}
                         </span>
                     </button>
@@ -81,14 +81,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     {/* Backdrop for mobile */}
                     {isSidebarOpen && (
                         <div 
-                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[45] lg:hidden animate-in fade-in duration-300"
+                            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[45] lg:hidden animate-in fade-in duration-300"
                             onClick={() => setIsSidebarOpen(false)}
                         />
                     )}
 
-                    {/* Fixed Sidebar - Now Dark */}
-                    <aside className={`fixed lg:static inset-y-0 left-0 w-72 flex-shrink-0 bg-slate-950 flex flex-col h-full z-[50] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-                        <div className="p-8 border-b border-white/5">
+                    {/* Fixed Sidebar - Now Light */}
+                    <aside className={`fixed lg:static inset-y-0 left-0 w-72 flex-shrink-0 bg-white border-r border-slate-200 flex flex-col h-full z-[50] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                        <div className="p-8 border-b border-slate-100">
                             <Link href="/" className="flex items-center gap-3 group">
                                 <div className="relative shrink-0 w-32 h-12">
                                     <img
@@ -98,7 +98,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                     />
                                 </div>
                             </Link>
-                            <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.3em] mt-3 pl-1">Management Portal</p>
+                            <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] mt-3 pl-1">Management Portal</p>
                         </div>
 
                         <nav className="flex-1 px-4 space-y-1 overflow-y-auto no-scrollbar py-6 custom-scrollbar">
@@ -109,8 +109,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                         key={item.href}
                                         href={item.href}
                                         className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group relative ${isActive
-                                            ? 'bg-primary text-black'
-                                            : 'text-white/40 hover:text-white hover:bg-white/5'
+                                            ? 'bg-primary text-black shadow-md shadow-primary/20'
+                                            : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                                             }`}
                                     >
                                         <span className={`material-symbols-outlined text-[22px] transition-colors ${isActive ? 'fill-1' : 'group-hover:text-primary'}`}>
@@ -120,29 +120,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                             {item.label}
                                         </span>
                                         {isActive && (
-                                            <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-black/30" />
+                                            <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-white/50" />
                                         )}
                                     </Link>
                                 );
                             })}
                         </nav>
 
-                        <div className="p-6 mt-auto border-t border-white/5 bg-black/20">
-                            <div className="bg-white/5 rounded-2xl p-4 flex items-center gap-4 border border-white/5">
+                        <div className="p-6 mt-auto border-t border-slate-150 bg-slate-50/50">
+                            <div className="bg-slate-100 rounded-2xl p-4 flex items-center gap-4 border border-slate-200">
                                 <div className="size-10 rounded-xl bg-primary flex items-center justify-center text-black font-black text-sm uppercase shadow-lg shadow-primary/20">
                                     {initials}
                                 </div>
                                 <div className="flex flex-col overflow-hidden">
-                                    <span className="text-[13px] font-black text-white truncate uppercase tracking-tight">
+                                    <span className="text-[13px] font-black text-slate-800 truncate uppercase tracking-tight">
                                         {user?.fullName || 'Admin User'}
                                     </span>
-                                    <span className="text-[10px] text-white/30 truncate uppercase tracking-widest font-bold">
+                                    <span className="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">
                                         {user?.role || 'manager'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={logout}
-                                    className="ml-auto w-10 h-10 flex items-center justify-center rounded-xl text-white/20 hover:text-red-500 hover:bg-red-500/10 transition-all"
+                                    className="ml-auto w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-all"
                                     title="Se déconnecter"
                                 >
                                     <span className="material-symbols-outlined text-[20px]">logout</span>

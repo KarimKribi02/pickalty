@@ -347,7 +347,7 @@ export default function AdminBlogPage() {
                                 });
                                 setIsModalOpen(true);
                             }}
-                            className="w-full md:w-auto bg-primary hover:opacity-90 text-white px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-primary/20 transition-all active:scale-95 uppercase tracking-wider"
+                            className="w-full md:w-auto bg-primary hover:opacity-90 text-black px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-primary/20 transition-all active:scale-95 uppercase tracking-wider"
                         >
                             <Plus size={20} />
                             Écrire un article
@@ -360,7 +360,7 @@ export default function AdminBlogPage() {
                                 setTipForm({ content: '', authorName: '', authorRole: 'Expert Outillage', isActive: true });
                                 setIsTipModalOpen(true);
                             }}
-                            className="w-full md:w-auto bg-[#14532D] hover:bg-[#166534] text-white px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-green-900/10 transition-all active:scale-95 uppercase tracking-wider"
+                            className="w-full md:w-auto bg-[#14532D] hover:bg-[#166534] text-black px-8 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-3 shadow-xl shadow-green-900/10 transition-all active:scale-95 uppercase tracking-wider"
                         >
                             <Plus size={20} />
                             Nouvelle Astuce
@@ -844,7 +844,7 @@ export default function AdminBlogPage() {
                                                         className="hidden"
                                                     />
                                                     <div className="h-6 w-px bg-slate-200 mx-2" />
-                                                    <button type="button" onClick={() => setShowPreview(!showPreview)} className={`px-4 py-1.5 rounded-xl text-[11px] font-black uppercase transition-all border shadow-sm ${showPreview ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-white'}`}>
+                                                    <button type="button" onClick={() => setShowPreview(!showPreview)} className={`px-4 py-1.5 rounded-xl text-[11px] font-black uppercase transition-all border shadow-sm ${showPreview ? 'bg-primary text-black border-primary' : 'bg-white text-primary border-primary/20 hover:bg-primary hover:text-black'}`}>
                                                         {showPreview ? 'Éditeur' : 'Aperçu'}
                                                     </button>
                                                 </div>
@@ -950,7 +950,7 @@ export default function AdminBlogPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => setForm({ ...form, status: 'Published' })}
-                                                            className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Published' ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-600'}`}
+                                                            className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all ${form.status === 'Published' ? 'bg-primary text-black shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-600'}`}
                                                         >
                                                             Publié
                                                         </button>
@@ -974,7 +974,7 @@ export default function AdminBlogPage() {
                                                     />
                                                     <div className="flex flex-wrap gap-2 mt-3">
                                                         {form.tags.map(tag => (
-                                                            <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.1em] shadow-lg">
+                                                            <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-black rounded-xl text-[10px] font-black uppercase tracking-[0.1em] shadow-lg">
                                                                 {tag}
                                                                 <button
                                                                     type="button"
@@ -1007,7 +1007,7 @@ export default function AdminBlogPage() {
                                         const formEl = document.getElementById('blog-post-form') as HTMLFormElement;
                                         formEl.requestSubmit();
                                     }}
-                                    className="flex-1 py-4.5 bg-primary text-white rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
+                                    className="flex-1 py-4.5 bg-primary text-black rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
                                 >
                                     {isSubmitting ? 'Traitement...' : (editingPost ? 'Mettre à jour l\'Article' : 'Publier Maintenant')}
                                     {!isSubmitting && <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">rocket_launch</span>}
@@ -1081,7 +1081,7 @@ export default function AdminBlogPage() {
                                 </div>
                                 <div className="flex items-center gap-4 p-5 bg-emerald-50 border border-emerald-100 rounded-2xl">
                                     <div className={`size-6 rounded-md border-2 flex items-center justify-center transition-all ${tipForm.isActive ? 'bg-emerald-600 border-emerald-600' : 'bg-white border-slate-300'}`}>
-                                        {tipForm.isActive && <span className="material-symbols-outlined text-white text-sm font-black">check</span>}
+                                        {tipForm.isActive && <span className="material-symbols-outlined text-black text-sm font-black">check</span>}
                                     </div>
                                     <input
                                         type="checkbox"
@@ -1101,7 +1101,7 @@ export default function AdminBlogPage() {
                                     <button
                                         disabled={isSubmitting}
                                         type="submit"
-                                        className="flex-[2] py-4 bg-emerald-600 text-white rounded-2xl text-[12px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-900/20 hover:bg-emerald-700 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
+                                        className="flex-[2] py-4 bg-emerald-600 text-black rounded-2xl text-[12px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-900/20 hover:bg-emerald-700 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 group"
                                     >
                                         {isSubmitting ? (
                                             <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

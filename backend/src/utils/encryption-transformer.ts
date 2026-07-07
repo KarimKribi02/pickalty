@@ -5,7 +5,7 @@ import * as fs from 'fs';
 // Try multiple locations for .env
 const envPaths = [
     path.resolve(process.cwd(), '.env'),
-    path.resolve(process.cwd(), 'backend/droguerie-backend/.env'),
+    path.resolve(process.cwd(), 'backend/pickalty-backend/.env'),
     path.resolve(__dirname, '../../../.env'),
     path.resolve(__dirname, '../../.env'),
 ];

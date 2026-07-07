@@ -16,7 +16,7 @@ async function resetDatabase() {
   });
 
   try {
-    const dbName = process.env.DB_NAME || 'droguerie_db';
+    const dbName = process.env.DB_NAME || 'pickalty_db';
     console.log(`Attempting to reset database: ${dbName}`);
     
     // Drop and Recreate

@@ -21,41 +21,21 @@ export function useTheme() {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [theme, setTheme] = useState<Theme>('light');
 
-    // On mount: read saved preference or system preference
+    // On mount: force light mode at root
     useEffect(() => {
-        const saved = localStorage.getItem('theme') as Theme | null;
-        if (saved === 'dark' || saved === 'light') {
-            setTheme(saved);
-            applyTheme(saved);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setTheme('dark');
-            applyTheme('dark');
-        }
+        const root = document.documentElement;
+        root.classList.add('light');
+        root.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
     }, []);
 
-    function applyTheme(t: Theme) {
-        const root = document.documentElement;
-        if (t === 'dark') {
-            root.classList.add('dark');
-            root.classList.remove('light');
-        } else {
-            root.classList.add('light');
-            root.classList.remove('dark');
-        }
-    }
-
     function toggleTheme() {
-        const next: Theme = theme === 'light' ? 'dark' : 'light';
-        setTheme(next);
-        applyTheme(next);
-        localStorage.setItem('theme', next);
+        // Theme is locked to light mode
     }
 
     return (
-        <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ThemeContext.Provider value={{ theme: 'light', toggleTheme }}>
             {children}
         </ThemeContext.Provider>
     );
 }
-
-

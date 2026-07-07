@@ -102,7 +102,7 @@ export default function AdminTestimonialsPage() {
                         setEditingTestimonial({ name: '', role: '', content: '', initial: '', tag: '', date: 'Il y a quelques jours', active: true });
                         setIsModalOpen(true);
                     }}
-                    className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-primary/20"
+                    className="bg-primary hover:bg-primary/90 text-black px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-primary/20"
                 >
                     <span className="material-symbols-outlined text-[20px]">add</span>
                     Nouveau Témoignage
@@ -141,7 +141,7 @@ export default function AdminTestimonialsPage() {
                                     <div className="flex items-center gap-2 w-full md:w-auto shrink-0 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6 justify-center md:justify-end">
                                         <button
                                             onClick={() => toggleActive(testimonial)}
-                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${testimonial.active ? 'bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white'}`}
+                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${testimonial.active ? 'bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-black' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-black'}`}
                                             title={testimonial.active ? 'Désactiver' : 'Activer'}
                                         >
                                             <span className="material-symbols-outlined text-[20px]">{testimonial.active ? 'visibility_off' : 'visibility'}</span>
@@ -151,14 +151,14 @@ export default function AdminTestimonialsPage() {
                                                 setEditingTestimonial(testimonial);
                                                 setIsModalOpen(true);
                                             }}
-                                            className="w-10 h-10 rounded-full bg-slate-50 text-slate-600 hover:bg-slate-800 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                            className="w-10 h-10 rounded-full bg-slate-50 text-slate-600 hover:bg-slate-800 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                             title="Modifier"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">edit</span>
                                         </button>
                                         <button
                                             onClick={() => handleDelete(testimonial.id)}
-                                            className="w-10 h-10 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                            className="w-10 h-10 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                             title="Supprimer"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">delete</span>
@@ -296,7 +296,7 @@ export default function AdminTestimonialsPage() {
                                     </button>
                                     <button
                                         type="submit"
-                                        className="flex-1 px-6 py-4 bg-primary text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 transition-all active:scale-95"
+                                        className="flex-1 px-6 py-4 bg-primary text-black rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:brightness-110 transition-all active:scale-95"
                                     >
                                         Enregistrer
                                     </button>

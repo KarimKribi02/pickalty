@@ -52,7 +52,7 @@ export default function ScrollToTop() {
             className="fixed bottom-20 right-6 lg:bottom-10 lg:right-10 z-[100] group outline-none transition-all duration-300 transform hover:scale-110 active:scale-95 print:hidden"
             aria-label="Scroll to top"
         >
-            <div className="relative flex items-center justify-center w-14 h-14 bg-[#111] border border-white/10 rounded-full shadow-2xl hover:shadow-[#99cc00]/10 transition-all backdrop-blur-xl">
+            <div className="relative flex items-center justify-center w-14 h-14 bg-white border border-slate-200 rounded-full shadow-xl hover:shadow-primary/10 transition-all backdrop-blur-xl">
                 <svg
                     height={radius * 2}
                     width={radius * 2}
@@ -60,7 +60,7 @@ export default function ScrollToTop() {
                 >
                     {/* Background circle */}
                     <circle
-                        stroke="rgba(255,255,255,0.05)"
+                        stroke="rgba(0,0,0,0.05)"
                         fill="transparent"
                         strokeWidth={strokeWidth}
                         r={normalizedRadius}
@@ -69,7 +69,7 @@ export default function ScrollToTop() {
                     />
                     {/* Progress circle */}
                     <circle
-                        stroke="#99cc00"
+                        stroke="#1B7A37"
                         fill="transparent"
                         strokeWidth={strokeWidth}
                         strokeDasharray={circumference + ' ' + circumference}
@@ -83,7 +83,7 @@ export default function ScrollToTop() {
                 </svg>
                 
                 <ArrowUp 
-                    className="w-5 h-5 text-[#99cc00] relative z-10 transition-transform duration-300 group-hover:-translate-y-1" 
+                    className="w-5 h-5 text-primary relative z-10 transition-transform duration-300 group-hover:-translate-y-1" 
                     strokeWidth={2.5}
                 />
             </div>

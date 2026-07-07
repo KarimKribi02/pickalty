@@ -222,21 +222,21 @@ export default function AdminMessagesPage() {
                                     <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                                         <button 
                                             onClick={() => handleUpdateStatus(selectedMessage.id, 'replied')}
-                                            className="bg-primary hover:bg-primary/90 text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20 w-full sm:w-auto"
+                                            className="bg-primary hover:bg-primary/90 text-black px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20 w-full sm:w-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">reply</span>
                                             Marquer comme Répondu
                                         </button>
                                         <button 
                                             onClick={() => handleUpdateStatus(selectedMessage.id, 'archived')}
-                                            className="bg-slate-800 hover:bg-slate-900 text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
+                                            className="bg-slate-800 hover:bg-slate-900 text-black px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">archive</span>
                                             Archiver
                                         </button>
                                         <button 
                                             onClick={() => handleDelete(selectedMessage.id)}
-                                            className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:ml-auto"
+                                            className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-black px-6 py-3 md:py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all w-full sm:ml-auto"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">delete</span>
                                             Supprimer

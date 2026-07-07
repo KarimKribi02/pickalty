@@ -238,7 +238,7 @@ export default function AdminSettingsPage() {
                                         ) : (
                                             <div className="flex flex-col items-center">
                                                 <span className="material-symbols-outlined text-[#10B981] text-2xl mb-1">spa</span>
-                                                <span className="text-[6px] font-bold text-slate-300 tracking-wider uppercase">Droguerie</span>
+                                                <span className="text-[6px] font-bold text-slate-300 tracking-wider uppercase">Pickalty</span>
                                             </div>
                                         )}
                                         {isUploading && (
@@ -254,7 +254,7 @@ export default function AdminSettingsPage() {
                                                 <button 
                                                     onClick={() => fileInputRef.current?.click()}
                                                     disabled={isUploading}
-                                                    className="h-9 px-6 rounded-lg bg-primary hover:opacity-90 text-white text-[13px] font-bold transition-opacity disabled:opacity-50"
+                                                    className="h-9 px-6 rounded-lg bg-primary hover:opacity-90 text-black text-[13px] font-bold transition-opacity disabled:opacity-50"
                                                 >
                                                     {isUploading ? 'Uploading...' : 'Changer Logo'}
                                                 </button>
@@ -290,7 +290,7 @@ export default function AdminSettingsPage() {
                                         ) : (
                                             <div className="flex flex-col items-center opacity-20">
                                                 <span className="material-symbols-outlined text-black text-2xl mb-1">spa</span>
-                                                <span className="text-[6px] font-bold text-black tracking-wider uppercase">Droguerie</span>
+                                                <span className="text-[6px] font-bold text-black tracking-wider uppercase">Pickalty</span>
                                             </div>
                                         )}
                                         {isUploading && (
@@ -313,7 +313,7 @@ export default function AdminSettingsPage() {
                                                 <button 
                                                     onClick={() => document.getElementById('dark-logo-input')?.click()}
                                                     disabled={isUploading}
-                                                    className="h-9 px-6 rounded-lg bg-slate-900 hover:bg-black text-white text-[13px] font-bold transition-opacity disabled:opacity-50"
+                                                    className="h-9 px-6 rounded-lg bg-slate-900 hover:bg-black text-black text-[13px] font-bold transition-opacity disabled:opacity-50"
                                                 >
                                                     {isUploading ? 'Uploading...' : 'Changer Logo Sombre'}
                                                 </button>
@@ -349,7 +349,7 @@ export default function AdminSettingsPage() {
                     <button 
                         onClick={handleSave}
                         disabled={isSaving}
-                        className="h-12 px-8 rounded-xl bg-primary hover:opacity-90 text-white font-black text-[14px] transition-opacity shadow-lg shadow-primary/20 disabled:opacity-50 flex items-center gap-2"
+                        className="h-12 px-8 rounded-xl bg-primary hover:opacity-90 text-black font-black text-[14px] transition-opacity shadow-lg shadow-primary/20 disabled:opacity-50 flex items-center gap-2"
                     >
                         {isSaving && <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                         {isSaving ? 'Saving...' : 'Save Changes'}

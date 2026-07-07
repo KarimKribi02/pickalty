@@ -74,7 +74,7 @@ export default function ProductRating({
                     <Star 
                         key={s} 
                         size={starSize} 
-                        className={`${s <= Math.round(stats.avg) ? 'fill-[#FFB800] text-[#FFB800]' : 'fill-slate-100 text-slate-100'}`} 
+                        className={`${s <= Math.round(stats.avg) ? 'fill-[#FFB800] text-[#FFB800]' : 'fill-slate-100 text-slate-900'}`} 
                         strokeWidth={s <= Math.round(stats.avg) ? 0 : 1.5}
                     />
                 ))}

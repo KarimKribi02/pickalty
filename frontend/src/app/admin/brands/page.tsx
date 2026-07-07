@@ -110,7 +110,7 @@ export default function AdminBrandsPage() {
                 </div>
                 <button
                     onClick={() => { resetForm(); setShowForm(true); }}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-lg font-semibold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-primary text-black rounded-lg font-semibold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all"
                 >
                     <span className="material-symbols-outlined text-[20px]">add</span>
                     Nouvelle Marque
@@ -205,7 +205,7 @@ export default function AdminBrandsPage() {
                                     <button
                                         type="submit"
                                         disabled={uploading}
-                                        className="flex-1 py-3.5 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-90 disabled:opacity-50 transition-all uppercase tracking-wider"
+                                        className="flex-1 py-3.5 bg-primary text-black rounded-xl font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-90 disabled:opacity-50 transition-all uppercase tracking-wider"
                                     >
                                         {editingBrand ? 'Enregistrer les modifications' : 'Créer la marque'}
                                     </button>

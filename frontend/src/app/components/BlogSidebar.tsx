@@ -9,7 +9,6 @@ interface BlogListingSidebarProps {
     recentPosts?: BlogPost[];
     activeTag?: string | null;
     onTagClick?: (tag: string) => void;
-    // New props for article details
     author?: {
         name: string;
         role: string;
@@ -82,10 +81,10 @@ export default function BlogListingSidebar({
         <aside className="w-full lg:w-[360px] shrink-0 space-y-8 lg:sticky lg:top-28">
             {/* Table of Contents — Only for Articles */}
             {toc && toc.length > 0 && (
-                <div className="bg-[#111] rounded-[24px] p-8 border border-white/5 transition-all hover:border-white/10">
+                <div className="bg-white rounded-[24px] p-8 border border-slate-200 shadow-sm transition-all hover:border-primary/20">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="w-1 h-6 rounded-full bg-[#99cc00]" />
-                        <h4 className="text-[15px] font-black text-white uppercase tracking-tight">
+                        <div className="w-1 h-6 rounded-full bg-primary" />
+                        <h4 className="text-[15px] font-black text-[#111111] uppercase tracking-tight">
                             Sommaire
                         </h4>
                     </div>
@@ -94,7 +93,7 @@ export default function BlogListingSidebar({
                             <a 
                                 key={idx}
                                 href={`#${item.id}`}
-                                className="block py-2 text-[14px] font-bold text-slate-500 hover:text-[#99cc00] hover:translate-x-1 transition-all"
+                                className="block py-2 text-[14px] font-bold text-slate-500 hover:text-primary hover:translate-x-1 transition-all"
                             >
                                 <span className="opacity-30 mr-2">0{idx + 1}.</span> {item.text}
                             </a>
@@ -105,20 +104,20 @@ export default function BlogListingSidebar({
 
             {/* Author Profile Card — Only for Articles */}
             {author && (
-                <div className="bg-[#111] rounded-[24px] p-8 border border-white/5 transition-all hover:border-white/10">
+                <div className="bg-white rounded-[24px] p-8 border border-slate-200 shadow-sm transition-all hover:border-primary/20">
                     <div className="flex flex-col items-center text-center">
                         <div className="relative mb-6">
-                            <div className="size-24 rounded-full bg-white/5 p-1.5 border border-white/10">
-                                <div className="size-full rounded-full bg-[#99cc00] flex items-center justify-center text-black text-3xl font-black uppercase">
+                            <div className="size-24 rounded-full bg-slate-50 p-1.5 border border-slate-200">
+                                <div className="size-full rounded-full bg-primary flex items-center justify-center text-white text-3xl font-black uppercase">
                                     {author.name.charAt(0)}
                                 </div>
                             </div>
-                            <div className="absolute -bottom-1 -right-1 size-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#99cc00] shadow-sm">
+                            <div className="absolute -bottom-1 -right-1 size-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-primary shadow-sm">
                                 <span className="material-symbols-outlined text-[16px] font-black">verified</span>
                             </div>
                         </div>
-                        <h4 className="text-[18px] font-black text-white uppercase tracking-tight mb-1">{author.name}</h4>
-                        <span className="text-[11px] font-black text-[#99cc00] uppercase tracking-[0.2em] mb-4">{author.role}</span>
+                        <h4 className="text-[18px] font-black text-[#111111] uppercase tracking-tight mb-1">{author.name}</h4>
+                        <span className="text-[11px] font-black text-primary uppercase tracking-[0.2em] mb-4">{author.role}</span>
                         <p className="text-[14px] font-medium text-slate-500 leading-relaxed">
                             {author.bio}
                         </p>
@@ -126,15 +125,15 @@ export default function BlogListingSidebar({
                 </div>
             )}
 
-            {/* Newsletter Pro Card — New Dual-Theme Design */}
-            <div className={`rounded-[32px] overflow-hidden border transition-all hover:border-white/10 group ${
+            {/* Newsletter Pro Card */}
+            <div className={`rounded-[32px] overflow-hidden border transition-all hover:border-primary/20 group shadow-sm ${
                 variant === 'dark' 
-                ? 'bg-black border-white/5 p-10 pt-12 pb-12' 
-                : 'bg-[#111] border-white/5'
+                ? 'bg-slate-900 border-slate-800 p-10 pt-12 pb-12' 
+                : 'bg-white border-slate-200'
             }`}>
                 {/* Visual Header Block — Only for Light Variant */}
                 {variant === 'light' && (
-                    <div className="h-32 bg-gradient-to-br from-[#99cc00] to-[#b4f500] relative overflow-hidden">
+                    <div className="h-32 bg-gradient-to-br from-primary to-accent relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full translate-x-1/2 -translate-y-1/2 blur-2xl" />
                         <div className="absolute bottom-0 left-0 w-24 h-24 bg-black/10 rounded-full -translate-x-1/2 translate-y-1/2 blur-xl" />
                     </div>
@@ -142,15 +141,15 @@ export default function BlogListingSidebar({
 
                 <div className={`${variant === 'light' ? 'p-8 pt-10' : ''} text-center`}>
                     <h4 className={`text-[22px] font-black uppercase tracking-tight mb-4 font-montserrat ${
-                        variant === 'dark' ? 'text-white' : 'text-white'
+                        variant === 'dark' ? 'text-white' : 'text-[#111111]'
                     }`}>
                         Newsletter MOL
                     </h4>
                     <p className={`text-[14px] font-medium leading-relaxed mb-10 ${
-                        variant === 'dark' ? 'text-white/60' : 'text-slate-500'
+                        variant === 'dark' ? 'text-slate-300' : 'text-slate-500'
                     }`}>
                         {variant === 'dark' ? 'Recevez nos meilleurs conseils chaque semaine.' : 'Recevez nos meilleurs articles chaque semaine.'} <br />
-                        <span className={`${variant === 'dark' ? 'text-white/40' : 'text-slate-400 font-bold'}`}>
+                        <span className={`${variant === 'dark' ? 'text-slate-400 font-bold' : 'text-slate-400 font-bold'}`}>
                             {variant === 'dark' ? '+12 000 abonnés.' : 'Rejoignez 12 000+ passionnés.'}
                         </span>
                     </p>
@@ -160,10 +159,10 @@ export default function BlogListingSidebar({
                             <input
                                 className={`w-full rounded-2xl border px-6 py-4.5 text-[15px] font-bold outline-none transition-all text-center ${
                                     variant === 'dark'
-                                    ? 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:bg-white/10 focus:ring-4 focus:ring-[#99cc00]/20 focus:border-[#99cc00]/40'
-                                    : 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:bg-white/10 focus:ring-4 focus:ring-[#99cc00]/20 focus:border-[#99cc00]/40'
+                                    ? 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:bg-white/10 focus:ring-4 focus:ring-primary/20 focus:border-primary'
+                                    : 'bg-slate-50 border-slate-200 text-[#111111] placeholder-slate-400 focus:bg-white focus:ring-4 focus:ring-primary/5 focus:border-primary'
                                 }`}
-                                placeholder={variant === 'dark' ? 'votre@email.com' : 'Votre email'}
+                                placeholder="votre@email.com"
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -174,26 +173,24 @@ export default function BlogListingSidebar({
                         <button
                             type="submit"
                             disabled={newsletterStatus === 'loading'}
-                            className="w-full rounded-2xl bg-[#99cc00] py-4.5 text-[13px] font-black text-black uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#b4f500] hover:scale-[1.02] shadow-xl shadow-[#99cc00]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-60"
+                            className="w-full rounded-2xl bg-primary py-4.5 text-[13px] font-black text-white uppercase tracking-[0.2em] transition-all duration-300 hover:bg-accent hover:scale-[1.02] shadow-lg shadow-primary/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                         >
                             {newsletterStatus === 'loading' ? (
-                                <div className="h-5 w-5 border-[3px] border-black border-t-transparent rounded-full animate-spin" />
+                                <div className="h-5 w-5 border-[3px] border-white border-t-transparent rounded-full animate-spin" />
                             ) : (
                                 variant === 'dark' ? "S'ABONNER" : "S'ABONNER GRATUITEMENT"
                             )}
                         </button>
                     </form>
                     
-                    {/* Status messages adjusted for each theme */}
+                    {/* Status messages */}
                     {newsletterStatus === 'success' && (
                         <div className={`mt-6 flex items-center gap-3 rounded-2xl px-5 py-4 border animate-in fade-in slide-in-from-top-2 duration-300 ${
                             variant === 'dark'
                             ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-                            : 'text-emerald-600 bg-emerald-50 border-emerald-100'
+                            : 'text-emerald-650 bg-emerald-50 border-emerald-100'
                         }`}>
-                            <div className={`h-8 w-8 rounded-full flex items-center justify-center text-white shrink-0 shadow-lg ${
-                                variant === 'dark' ? 'bg-emerald-500 shadow-emerald-500/10' : 'bg-emerald-500 shadow-emerald-500/20'
-                            }`}>
+                            <div className="h-8 w-8 rounded-full flex items-center justify-center text-white shrink-0 shadow-md bg-emerald-500">
                                 <Check size={16} strokeWidth={3} />
                             </div>
                             <span className="text-[12px] font-black text-left leading-tight">{newsletterMessage.toUpperCase()}</span>
@@ -203,11 +200,9 @@ export default function BlogListingSidebar({
                         <div className={`mt-6 flex items-center gap-3 rounded-2xl px-5 py-4 border animate-in fade-in slide-in-from-top-2 duration-300 ${
                             variant === 'dark'
                             ? 'text-rose-400 bg-rose-500/10 border-rose-500/20'
-                            : 'text-rose-600 bg-rose-50 border-rose-100'
+                            : 'text-rose-650 bg-rose-50 border-rose-100'
                         }`}>
-                            <div className={`h-8 w-8 rounded-full flex items-center justify-center text-white shrink-0 shadow-lg ${
-                                variant === 'dark' ? 'bg-rose-500 shadow-rose-500/10' : 'bg-rose-500 shadow-rose-500/20'
-                            }`}>
+                            <div className="h-8 w-8 rounded-full flex items-center justify-center text-white shrink-0 shadow-md bg-rose-500">
                                 <AlertCircle size={16} strokeWidth={3} />
                             </div>
                             <span className="text-[12px] font-black text-left leading-tight">{newsletterMessage.toUpperCase()}</span>
@@ -216,12 +211,12 @@ export default function BlogListingSidebar({
                 </div>
             </div>
 
-            {/* Tags section — Using article specific tags if available, otherwise popular ones */}
+            {/* Tags section */}
             {(articleTags || tags.length > 0) && (
-                <div className="bg-[#111] rounded-[24px] p-8 border border-white/5 transition-all hover:border-white/10">
+                <div className="bg-white rounded-[24px] p-8 border border-slate-200 shadow-sm transition-all hover:border-primary/20">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="w-1 h-6 rounded-full bg-[#99cc00]" />
-                        <h4 className="text-[15px] font-black text-white uppercase tracking-tight">
+                        <div className="w-1 h-6 rounded-full bg-primary" />
+                        <h4 className="text-[15px] font-black text-[#111111] uppercase tracking-tight">
                             {articleTags ? 'Mots-clés Article' : 'Tags Populaires'}
                         </h4>
                     </div>
@@ -231,7 +226,6 @@ export default function BlogListingSidebar({
                             const allTags = (articleTags || tags.map(t => t.tag))
                                 .map(clean)
                                 .filter(t => t.length > 0);
-                            // Fixed slice to keep sidebar height balanced
                             const visibleTags = allTags.slice(0, 12);
                             
                             return (
@@ -240,10 +234,10 @@ export default function BlogListingSidebar({
                                         <button
                                             key={idx}
                                             onClick={() => onTagClick?.(t)}
-                                            className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all border ${
+                                            className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all border cursor-pointer ${
                                                 activeTag === t 
-                                                    ? 'bg-[#99cc00] text-black border-[#99cc00] shadow-lg shadow-[#99cc00]/15' 
-                                                    : 'bg-white/5 text-slate-500 hover:bg-[#99cc00]/5 hover:text-[#99cc00] border-white/10 hover:border-[#99cc00]/15'
+                                                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/15' 
+                                                    : 'bg-slate-50 text-slate-500 hover:bg-primary/5 hover:text-primary border-slate-200 hover:border-primary/15'
                                             }`}
                                         >
                                             #{t}
@@ -258,8 +252,8 @@ export default function BlogListingSidebar({
 
             {/* Recent Posts */}
             {recentPosts.length > 0 && (
-                <div className="bg-[#111] rounded-[24px] p-8 border border-white/5 transition-all hover:border-white/10">
-                    <h4 className="text-[15px] font-black text-white uppercase tracking-wider mb-6">
+                <div className="bg-white rounded-[24px] p-8 border border-slate-200 shadow-sm transition-all hover:border-primary/20">
+                    <h4 className="text-[15px] font-black text-[#111111] uppercase tracking-wider mb-6">
                         Recent Posts
                     </h4>
                     <div className="space-y-5">
@@ -269,21 +263,21 @@ export default function BlogListingSidebar({
                                 href={`/blog/post/${post.slug}`}
                                 className="flex items-start gap-4 group"
                             >
-                                <div className="w-[72px] h-[72px] rounded-md overflow-hidden shrink-0 bg-white/5 border border-white/10">
+                                <div className="w-[72px] h-[72px] rounded-md overflow-hidden shrink-0 bg-slate-50 border border-slate-200">
                                     {post.imageUrl ? (
                                         <img
                                             src={post.imageUrl.startsWith('http') ? post.imageUrl : `${process.env.NEXT_PUBLIC_API_URL}${post.imageUrl}`}
                                             alt={post.title}
-                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                         />
                                     ) : (
                                         <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
-                                            <span className="text-slate-300 text-[18px] font-black">{post.title.charAt(0)}</span>
+                                            <span className="text-slate-350 text-[18px] font-black">{post.title.charAt(0)}</span>
                                         </div>
                                     )}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <h5 className="text-[14px] font-bold text-white leading-snug line-clamp-2 group-hover:text-[#99cc00] transition-colors">
+                                    <h5 className="text-[14px] font-bold text-[#111111] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                                         {post.title}
                                     </h5>
                                     <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1.5 block">
@@ -296,22 +290,22 @@ export default function BlogListingSidebar({
                 </div>
             )}
 
-            {/* Astuce du Moment — Dynamic — Hidden on detail pages if hideTip is true */}
+            {/* Astuce du Moment */}
             {activeTip && !hideTip && (
-                <div className="bg-[#111] rounded-[32px] p-9 text-white shadow-2xl relative overflow-hidden group border border-white/5">
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-[#99cc00] opacity-[0.06] rounded-full translate-x-[20%] -translate-y-[20%] blur-3xl group-hover:opacity-[0.12] transition-opacity" />
+                <div className="bg-white rounded-[32px] p-9 text-[#111111] shadow-md border border-slate-200 relative overflow-hidden group hover:border-primary/20 transition-all duration-300">
+                    <div className="absolute top-0 right-0 w-40 h-40 bg-primary opacity-[0.05] rounded-full translate-x-[20%] -translate-y-[20%] blur-3xl group-hover:opacity-[0.10] transition-opacity" />
                     
                     <div className="relative z-10">
-                        <span className="text-[13px] font-black uppercase tracking-[0.3em] text-[#99cc00] mb-6 block drop-shadow-[0_0_10px_rgba(153,204,0,0.3)]">
+                        <span className="text-[13px] font-black uppercase tracking-[0.3em] text-primary mb-6 block">
                             Astuce du Moment
                         </span>
-                        <p className="text-[17px] font-medium text-white/90 leading-relaxed mb-8">
+                        <p className="text-[17px] font-medium text-slate-700 leading-relaxed mb-8">
                             {activeTip.content}
                         </p>
-                        <div className="border-t border-white/10 pt-6">
-                            <p className="text-[14px] font-medium text-white/40">
-                                Par <span className="text-[#99cc00] font-bold">{activeTip.authorName},</span>{' '}
-                                <span className="text-white/30">{activeTip.authorRole}</span>
+                        <div className="border-t border-slate-100 pt-6">
+                            <p className="text-[14px] font-medium text-slate-500">
+                                Par <span className="text-primary font-bold">{activeTip.authorName},</span>{' '}
+                                <span className="text-slate-400">{activeTip.authorRole}</span>
                             </p>
                         </div>
                     </div>

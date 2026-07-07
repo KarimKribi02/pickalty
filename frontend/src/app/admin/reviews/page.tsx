@@ -87,14 +87,14 @@ export default function AdminReviewsPage() {
                                 onClick={() => setActiveTab(tab.key)}
                                 className={`flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-[13px] uppercase tracking-wider transition-all whitespace-nowrap ${
                                     activeTab === tab.key
-                                        ? 'bg-slate-800 text-white shadow-md'
+                                        ? 'bg-slate-800 text-black shadow-md'
                                         : 'bg-white text-slate-500 hover:text-slate-700 hover:bg-slate-100'
                                 }`}
                             >
                                 <span className="material-symbols-outlined text-[18px]">{tab.icon}</span>
                                 {tab.label}
                                 {activeTab === tab.key && tab.key === 'pending' && reviews.length > 0 && (
-                                    <span className="bg-primary text-white px-2 py-0.5 rounded-full text-[10px]">
+                                    <span className="bg-primary text-black px-2 py-0.5 rounded-full text-[10px]">
                                         {reviews.length}
                                     </span>
                                 )}
@@ -134,14 +134,14 @@ export default function AdminReviewsPage() {
                                             <>
                                                 <button
                                                     onClick={() => handleUpdateStatus(review.id, 'approved')}
-                                                    className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                                    className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                                     title="Approuver"
                                                 >
                                                     <span className="material-symbols-outlined text-[20px]">check</span>
                                                 </button>
                                                 <button
                                                     onClick={() => handleUpdateStatus(review.id, 'rejected')}
-                                                    className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                                    className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                                     title="Rejeter"
                                                 >
                                                     <span className="material-symbols-outlined text-[20px]">close</span>
@@ -151,7 +151,7 @@ export default function AdminReviewsPage() {
                                         {activeTab === 'approved' && (
                                             <button
                                                 onClick={() => handleUpdateStatus(review.id, 'rejected')}
-                                                className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                                className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                                 title="Retirer (Rejeter)"
                                             >
                                                 <span className="material-symbols-outlined text-[20px]">block</span>
@@ -160,7 +160,7 @@ export default function AdminReviewsPage() {
                                         {activeTab === 'rejected' && (
                                             <button
                                                 onClick={() => handleUpdateStatus(review.id, 'approved')}
-                                                className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                                className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                                 title="Restaurer (Approuver)"
                                             >
                                                 <span className="material-symbols-outlined text-[20px]">settings_backup_restore</span>
@@ -168,7 +168,7 @@ export default function AdminReviewsPage() {
                                         )}
                                         <button
                                             onClick={() => handleDelete(review.id)}
-                                            className="w-10 h-10 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                            className="w-10 h-10 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-black flex items-center justify-center transition-all shadow-sm"
                                             title="Supprimer définitivement"
                                         >
                                             <span className="material-symbols-outlined text-[20px]">delete_forever</span>
